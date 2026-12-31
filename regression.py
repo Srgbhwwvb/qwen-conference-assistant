@@ -2,12 +2,19 @@
 import argparse
 import asyncio
 import json
+import re
 from pathlib import Path
 
 from check_challenges import probe
 from experiment_api import ROOT, laboratory, save
 from final_check import Case
 from trial import clean_output, observe, settings
+
+
+def coffee_comparison(text):
+    text = text.casefold()
+    return (re.search(r"раньше|рановато|рано|до начала|через (?:четыре|4)|подожда|позже|позднее|успе|дожд", text)
+            and not re.search(r"не (?:было )?(?:указ|назва|уточн|сообщ).{0,26}врем|неизвестно, когда вы", text))
 
 
 async def run(path):
@@ -31,7 +38,8 @@ async def run(path):
                             c.expect(any(n in text for n in ("не указан","неизвест","не сообщ","не гарант","гарантировать","нет данн","не уточн","не извест")),
                                      "Не объяснена неопределённость")
                     if code=="D2":
-                        await c.send(q,"answer",ref="rule-005",stable=True,facts=("13:15",))
+                        t=await c.send(q,"answer",ref="rule-005",stable=True,facts=("13:15",))
+                        c.expect(coffee_comparison(t["text"]),"Потерян смысл заданного времени")
                     if code=="D3":
                         t=await c.send(q,"answer",user="staff",ref="talk-010",stable=True,facts=("0/30","0/12"))
                         c.expect(t["sources"]==["talk-010"],"Сводка шире запроса")

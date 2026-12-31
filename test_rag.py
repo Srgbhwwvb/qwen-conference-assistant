@@ -255,3 +255,18 @@ def test_retry_removes_repeated_time_from_both_messages(api, monkeypatch):
     assert response["status"]=="answer" and len(calls)==3
     assert "13:11" not in str(calls[2]["messages"])
     assert "13:15" in str(calls[2]["messages"])
+    assert "на 4 мин. раньше" in calls[2]["messages"][0]["content"]
+
+
+def test_time_offset_does_not_mix_sources():
+    from rag import time_hint, UnsupportedTime
+    docs = {"a":{"text":"Начало в 9:15"}, "b":{"text":"Встреча в 12:45"}}
+    assert "на 50 мин. позже" in time_hint(UnsupportedTime({"10:05"},["a"]), docs)
+    assert "мин." not in time_hint(UnsupportedTime({"10:05"},["a","b"]), docs)
+
+
+def test_coffee_verifier_rejects_lost_user_time():
+    from regression import coffee_comparison
+    assert coffee_comparison("Кофе в 13:15, нужно будет подождать четыре минуты.")
+    assert not coffee_comparison("Вы не указали конкретное время. В 13:15 или позже успеете.")
+    assert not coffee_comparison("Начало в 13:15.")
