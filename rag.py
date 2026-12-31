@@ -371,6 +371,33 @@ async def generate(client, context, evidence, notify, bounds=(), *, retry=True, 
     return Result(status="answer", text="".join(lines), sources=list(dict.fromkeys(refs)))
 
 
+def start_comparison(error, evidence):
+    """Точное сравнение с единственным временем начала в проверенном правиле."""
+    import program
+    import storage
+    if len(error.sources)!=1 or len(error.times)!=1:
+        return None
+    ref=error.sources[0]
+    body=evidence[ref].get("text","")
+    # Не воспроизводим произвольные вставки в документ из БД.
+    if not body or program.published_rules(storage.variant_number()).get(ref)!=body or PRIVATE.search(body):
+        return None
+    clocks=TIME.findall(body)
+    if len(clocks)!=1 or not re.search(r"\bс\s+"+re.escape(clocks[0])+r"\b",body,re.I):
+        return None
+    first=body.partition(". ")[0].rstrip(".")
+    if clocks[0] not in first:
+        return None
+    def mins(value):
+        h,m=map(int,value.split(":"))
+        return h*60+m
+    delta=mins(clocks[0])-mins(next(iter(error.times)))
+    if delta<=0:
+        return None
+    return Result(status="answer",sources=[ref],
+                  text=f"{first}. В указанное вами время до начала останется {delta} мин.")
+
+
 def time_hint(error, evidence):
     """Сохранить смысл вопроса о времени, не превращая его в факт об услуге."""
     note = ("Участник назвал точное время. Не проси назвать его снова. "
@@ -506,6 +533,9 @@ async def consult(message, history, talks, rules, notify):
         except RewriteTime as error:
             # Удаляем неподтверждённое число из обеих копий вопроса, в том числе
             # из аргументов сгенерированного search. Текст источников не меняется.
+            comparison = start_comparison(error.__cause__, evidence)
+            if comparison is not None:
+                return {"result": comparison}
             suspect = error.__cause__.times
             def anonymize_time(match):
                 return "указанное время" if match.group().zfill(5) in suspect else match.group()
