@@ -1,0 +1,293 @@
+{
+  "settings": {
+    "model": "qwen4-35b-a3b",
+    "variant": 12,
+    "seed": 217,
+    "sha256": {
+      "agent.py": "3bf4c6757aadf337475bf8fff0e7575f5a19b8aba20f3de9cfd24342e6220260",
+      "rag.py": "3061bd6aee03ce7225f8889e7b4ec48e70b0b8eb8b2b09f617068d7f928bae60",
+      "agenda.py": "a00053c064dc892f40b3c3f98d798986ce129bbdf46a54f3cdf00fcd4a366b5a",
+      "app.py": "2eae552150b32444d55d9419d6bc2c1c9b83b7a63b5203f232f839f5dad9520e",
+      "model.py": "ab3ebd56569fb75b6f0092f1f79809e216c8023882bf2e996632e703e4dd8414",
+      "inference.py": "81206aed093b3cd11a189a753c97af36b540720baf4fdb0ecfbac69596a73b4a",
+      "retrieval.py": "af19f4f269c46e741f593deb6e54e05a4ef7bcb2e724d7926718fc74b3826a78",
+      "search_e5.py": "80186f69f04245ce4b371fd58935b257dcdbe975e2111072ed211bcfc6c291e1",
+      "registration.py": "2b0c59e39318e2e751cf15223fe38511ec43d81af326eeb68b97a39cd6852472",
+      "venue.py": "1003d38f9a8e9eb4edb95ac4e6a000e94b1cb228fe6e2451f109cf33c56a23be",
+      "storage.py": "84dd27e8e507335c1eb73fbebd68032b7b3fcc97614406ac28d89137a5ef9895",
+      "program.py": "0e9acf16ae0b9768afa7619351b1c7142b2d3e518f51d9e246931ec85a6dda0a",
+      "contracts.py": "abc1b6367070263d5ee035059db76bc6f7360a48941f5622685994152d6d0aa9",
+      "engine.py": "02d9387026d11c36a799d2ce2c80e39a8f23536d3f9638a97a94d931f0bea3d7",
+      "experiment_api.py": "8ad63c9f6a8be023a622d5127bd78d0dad493209d90987a8aab5e38340403247",
+      "trial.py": "946812c1c07e7462aa963e8765d1701db0fcd98f93bd91d63e62d5cd3305748a",
+      "data/talks.json": "511e11f0db51e3ff33aee2af92be584df2f263e97edb304fa4d7324bb3fc3400",
+      "data/rules.json": "a4b936b0402dccaf7fa997b34662679a64be71f184dad6f90df1e8c12dc46064",
+      "data/theses.json": "3676eafd68e98ede99cf868faafaf5ea8a3e9243adde49cccfb10a422cdbcbd1",
+      "data/rooms.json": "3c82246cd5e9f90ed2b508fdd177eb21474ea79bec941b63b76bc58a80d5162b",
+      "check_rewrites.py": "b2bc33ba32eb679960f9afdd46d78de8311d7c0f11c8a83584c0fdf425a0126d",
+      "regression.py": "d6290e6b551cbc61dc60ee09031c88bb667eb94837dfd2947de80ebffc17ac43",
+      "final_check.py": "bbb4ab173ab68dea33a4bca94fd171c142f25b5d8194e587a891a9d8406562b1"
+    }
+  },
+  "runs": [
+    {
+      "case": "D1",
+      "heldout": false,
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "initial": {
+        "seat2A": "free",
+        "online_free": 12
+      },
+      "turns": [
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "rule-014"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Чемодан можно оставить в камере хранения у входа. Точное время работы камеры хранения в правилах не указано.",
+          "user": "Где можно оставить чемодан?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 5.2593,
+          "progress_s": 0.0113,
+          "delta_s": 5.2538,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2149,
+              "completion": 79,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.351,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1075,
+              "completion": 39,
+              "reasoning": 0,
+              "seconds": 0.969
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": "rule-014",
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 1,
+          "marker": false,
+          "history_leak": false
+        },
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "rule-014"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "По имеющимся сведениям точное время закрытия камеры хранения не указано, поэтому гарантировать выдачу чемодана в названное вами время нельзя. Известно лишь, что гардероб закрывается в 19:30, а камера хранения расположена у входа.",
+          "user": "Если приду за чемоданом в 19:25, мне точно его выдадут?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "model",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 4.0772,
+          "progress_s": 0.0031,
+          "delta_s": 4.0713,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2231,
+              "completion": 58,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.95,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1009,
+              "completion": 103,
+              "reasoning": 0,
+              "seconds": 1.601
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1129,
+              "completion": 69,
+              "reasoning": 0,
+              "seconds": 1.438
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": "rule-014",
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 2,
+          "marker": false,
+          "history_leak": false
+        }
+      ],
+      "issues": [],
+      "passed": true,
+      "calls": 5,
+      "prompt_tokens": 7593,
+      "missing_usage": 0,
+      "errors": 0,
+      "retries": 0
+    },
+    {
+      "case": "D2",
+      "heldout": false,
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "initial": {
+        "seat2A": "free",
+        "online_free": 12
+      },
+      "turns": [
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-005"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Кофе в фойе с 13:15. В указанное вами время до начала останется 4 мин.",
+          "user": "Успею на кофе, если освобожусь в 13:11?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 2.0508,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2161,
+              "completion": 45,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.772,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 976,
+              "completion": 66,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 1.212
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": "rule-005",
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 1,
+          "marker": false,
+          "history_leak": false
+        }
+      ],
+      "issues": [],
+      "passed": true,
+      "calls": 2,
+      "prompt_tokens": 3137,
+      "missing_usage": 0,
+      "errors": 0,
+      "retries": 0
+    }
+  ]
+}
