@@ -77,7 +77,10 @@ def final():
     for (code, stream, spec), r in zip(scenarios(True), runs, strict=True):
         assert r["case"]==code and r["heldout"]==(int(code[1:])>7)
         assert r["goal"]==spec["goal"] and r["expected"]==spec["expected"]
-        assert r["turns"] and all(t["route"]==("SSE" if stream else "REST") for t in r["turns"])
+        if not r["turns"]:
+            assert not r["passed"] and r["calls"]==0 and r["issues"][0]["step"]==0
+            print(code,"Остановлен до отправки по исходной занятости")
+        assert all(t["route"]==("SSE" if stream else "REST") for t in r["turns"])
         assert r["passed"] == (not r["issues"])
         if r["passed"]:
             for t in r["turns"]:
@@ -89,8 +92,18 @@ def final():
             print(code,r["issues"])
     assert data["summary"]==summary(runs)
     print("Итог",data["summary"])
-    response = next(r for r in runs if r["case"]=="S2")["turns"][-1]
-    print("Отдельная сверка S2 без изменения оценки", inspect_load(response))
+    for code in ("S2","S8"):
+        response = next(r for r in runs if r["case"]==code)["turns"][-1]
+        print("Отдельная сверка без изменения оценки", code, inspect_load(response))
+    additional = read("supplement")["runs"]
+    assert [r["case"] for r in additional]==["Q11","S11"]
+    assert len({r["revision"] for r in runs+additional})==1
+    assert additional[0]["free_before"]["talk-011"]=={"hall":0,"online":0}
+    assert additional[1]["free_before"]["talk-014"]["hall"]==0
+    for r in additional:
+        assert r["additional"] and not r["heldout"] and r["turns"]
+        assert r["passed"] == (not r["issues"])
+        print("Дополнительно",r["case"],r["passed"],r["free_before"],r["free_after"])
 
 
 if __name__=="__main__":
