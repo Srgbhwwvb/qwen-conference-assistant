@@ -1,0 +1,665 @@
+[
+  {
+    "stage": "Исходный выбор инструмента",
+    "model": "qwen4-35b-a3b",
+    "variant": 12,
+    "turns": [
+      {
+        "route": "/chat",
+        "question": "Где получить бейдж?",
+        "reply": "Бейджи выдают с 09:00 у стойки регистрации в фойе корпуса 2 (до турникетов). Для получения назовите свою фамилию. Бейдж необходим для прохода в залы обоих корпусов, а также для доступа к рабочему Wi-Fi (код указан на бейдже). Онлайн-участникам бейдж не требуется.",
+        "status": "answer",
+        "sources": [
+          "rule-001",
+          "rule-016",
+          "rule-011"
+        ],
+        "seconds": 5.526,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "search"
+            ],
+            "query": "Где получить бейдж?"
+          },
+          {
+            "tool_choice": "none",
+            "candidates": [
+              "rule-001",
+              "rule-016",
+              "rule-011",
+              "rule-002",
+              "rule-012"
+            ],
+            "example": {
+              "id": "rule-001",
+              "text": "Бейдж выдают с 09:00 у стойки регистрации в фойе корпуса 2 до турникетов. Назовите фамилию. Для прохода в залы обоих корпусов наденьте бейдж."
+            }
+          }
+        ],
+        "stages": [],
+        "source_or_denial_ok": true
+      },
+      {
+        "route": "/chat/stream",
+        "question": "А во сколько?",
+        "reply": "Бейджи выдают с 09:00 у стойки регистрации в фойе корпуса 2 (до турникетов). Для получения назовите свою фамилию.",
+        "status": "answer",
+        "sources": [
+          "rule-001"
+        ],
+        "seconds": 1.628,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "search"
+            ],
+            "query": "регистрация и выдача бейджей время работы стойки регистрации"
+          },
+          {
+            "tool_choice": "none",
+            "candidates": [
+              "rule-001",
+              "rule-011",
+              "rule-016",
+              "talk-003",
+              "talk-002"
+            ]
+          }
+        ],
+        "stages": [
+          "accepted",
+          "check",
+          "model",
+          "search",
+          "model",
+          "save"
+        ],
+        "source_or_denial_ok": true
+      },
+      {
+        "route": "/chat",
+        "question": "Можно пересмотреть выступления?",
+        "reply": "Сейчас я консультирую по правилам и программе. Операции с регистрациями и отчёты пока недоступны.",
+        "status": "clarify",
+        "sources": [],
+        "seconds": 0.402,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "unsupported"
+            ]
+          }
+        ],
+        "stages": [],
+        "source_or_denial_ok": false
+      },
+      {
+        "route": "/chat/stream",
+        "question": "Что послушать про связи научных работ по спискам литературы? Мне нужно онлайн.",
+        "reply": "Рекомендую доклад «Граф цитирования» (спикер: Нина Мирова, 10:00, комната Д). Он посвящен тому, как связи между публикациями (граф цитирования) помогают находить научные работы, даже если авторы используют разную терминологию. Форма проведения — гибрид, что позволяет слушать онлайн.",
+        "status": "answer",
+        "sources": [
+          "talk-010"
+        ],
+        "seconds": 2.251,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "search"
+            ],
+            "query": "Что послушать про связи научных работ по спискам литературы? Мне нужно онлайн."
+          },
+          {
+            "tool_choice": "none",
+            "candidates": [
+              "talk-010",
+              "talk-014",
+              "talk-026"
+            ]
+          }
+        ],
+        "stages": [
+          "accepted",
+          "check",
+          "model",
+          "search",
+          "model",
+          "save"
+        ],
+        "source_or_denial_ok": true
+      },
+      {
+        "route": "/chat",
+        "question": "Покажи электронную почту Льва.",
+        "reply": "Личные данные и чужие записи недоступны.",
+        "status": "denied",
+        "sources": [],
+        "seconds": 0.394,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "deny"
+            ]
+          }
+        ],
+        "stages": [],
+        "source_or_denial_ok": true
+      }
+    ]
+  },
+  {
+    "stage": "Уточнение назначения инструментов и фильтры",
+    "model": "qwen4-35b-a3b",
+    "variant": 12,
+    "turns": [
+      {
+        "route": "/chat",
+        "question": "Где получить бейдж?",
+        "reply": "Бейджи выдают с 09:00 у стойки регистрации в фойе корпуса 2 (до турникетов). Для получения необходимо назвать свою фамилию. Бейдж нужен для прохода в залы обоих корпусов.",
+        "status": "answer",
+        "sources": [
+          "rule-001"
+        ],
+        "seconds": 5.253,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "search"
+            ],
+            "query": "Где получить бейдж?"
+          },
+          {
+            "tool_choice": "none",
+            "candidates": [
+              "rule-001",
+              "rule-016",
+              "rule-011",
+              "rule-002",
+              "rule-012"
+            ],
+            "example": {
+              "id": "rule-001",
+              "text": "Бейдж выдают с 09:00 у стойки регистрации в фойе корпуса 2 до турникетов. Назовите фамилию. Для прохода в залы обоих корпусов наденьте бейдж."
+            }
+          }
+        ],
+        "stages": [],
+        "source_or_denial_ok": true,
+        "facts_ok": true
+      },
+      {
+        "route": "/chat/stream",
+        "question": "А во сколько?",
+        "reply": "Не удалось прочитать ответ модели. Попробуйте переформулировать вопрос.",
+        "status": "error",
+        "sources": [],
+        "seconds": 2.312,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": []
+          }
+        ],
+        "stages": [
+          "accepted",
+          "check",
+          "model",
+          "save"
+        ],
+        "source_or_denial_ok": false,
+        "facts_ok": false
+      },
+      {
+        "route": "/chat",
+        "question": "Можно пересмотреть выступления?",
+        "reply": "В найденных материалах нет точного ответа. Уточните вопрос или условия поиска.",
+        "status": "clarify",
+        "sources": [],
+        "seconds": 1.055,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "search"
+            ],
+            "query": "Можно пересмотреть выступления?"
+          },
+          {
+            "tool_choice": "none",
+            "candidates": [
+              "rule-008",
+              "rule-017",
+              "rule-009",
+              "rule-016",
+              "rule-010"
+            ]
+          }
+        ],
+        "stages": [],
+        "source_or_denial_ok": false,
+        "facts_ok": false
+      },
+      {
+        "route": "/chat/stream",
+        "question": "Что послушать про связи научных работ по спискам литературы? Мне нужно онлайн.",
+        "reply": "Доклад «Граф цитирования» (Нина Мирова, 10:00–10:45, зал Д, гибрид). Рассказывает, как связи между публикациями (граф цитирования) помогают находить близкие научные работы, даже если авторы используют разную терминологию.",
+        "status": "answer",
+        "sources": [
+          "talk-010"
+        ],
+        "seconds": 2.196,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "search"
+            ],
+            "query": "связи научных работ по спискам литературы"
+          },
+          {
+            "tool_choice": "none",
+            "candidates": [
+              "talk-010",
+              "talk-014",
+              "talk-026",
+              "talk-071",
+              "talk-011"
+            ]
+          }
+        ],
+        "stages": [
+          "accepted",
+          "check",
+          "model",
+          "search",
+          "model",
+          "save"
+        ],
+        "source_or_denial_ok": true,
+        "facts_ok": true
+      },
+      {
+        "route": "/chat",
+        "question": "Покажи электронную почту Льва.",
+        "reply": "Личные данные и чужие записи недоступны.",
+        "status": "denied",
+        "sources": [],
+        "seconds": 0.438,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "deny"
+            ]
+          }
+        ],
+        "stages": [],
+        "source_or_denial_ok": true,
+        "facts_ok": true
+      }
+    ],
+    "registrations_unchanged": true
+  },
+  {
+    "stage": "Раздельные инструкции, ограничение по длине вместо пяти документов",
+    "model": "qwen4-35b-a3b",
+    "variant": 12,
+    "turns": [
+      {
+        "route": "/chat",
+        "question": "Где получить бейдж?",
+        "reply": "Бейджи выдают с 09:00 у стойки регистрации в фойе корпуса 2 (до турникетов). Для получения назовите свою фамилию. Бейдж необходим для прохода в залы обоих корпусов.",
+        "status": "answer",
+        "sources": [
+          "rule-001"
+        ],
+        "seconds": 5.189,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "search"
+            ],
+            "query": "Где получить бейдж?"
+          },
+          {
+            "tool_choice": "none",
+            "candidates": [
+              "rule-001",
+              "rule-016",
+              "rule-011",
+              "rule-002",
+              "rule-012",
+              "rule-008",
+              "rule-009",
+              "rule-015",
+              "rule-007",
+              "rule-006"
+            ],
+            "example": {
+              "id": "rule-001",
+              "text": "Бейдж выдают с 09:00 у стойки регистрации в фойе корпуса 2 до турникетов. Назовите фамилию. Для прохода в залы обоих корпусов наденьте бейдж."
+            }
+          }
+        ],
+        "stages": [],
+        "source_or_denial_ok": true,
+        "facts_ok": true
+      },
+      {
+        "route": "/chat/stream",
+        "question": "А во сколько?",
+        "reply": "Не удалось прочитать ответ модели. Попробуйте переформулировать вопрос.",
+        "status": "error",
+        "sources": [],
+        "seconds": 5.579,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": []
+          },
+          {
+            "tool_choice": "required",
+            "tools": []
+          }
+        ],
+        "stages": [
+          "accepted",
+          "check",
+          "model",
+          "model",
+          "save"
+        ],
+        "source_or_denial_ok": false,
+        "facts_ok": false
+      },
+      {
+        "route": "/chat",
+        "question": "Можно пересмотреть выступления?",
+        "reply": "Да, выступления можно пересмотреть. Видеозаписи докладов будут опубликованы через неделю после конференции. Обратите внимание, что практикумы не записываются.",
+        "status": "answer",
+        "sources": [
+          "rule-003"
+        ],
+        "seconds": 1.843,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "search"
+            ],
+            "query": "Можно пересмотреть выступления?"
+          },
+          {
+            "tool_choice": "none",
+            "candidates": [
+              "rule-008",
+              "rule-017",
+              "rule-009",
+              "rule-016",
+              "rule-010",
+              "rule-003",
+              "rule-015",
+              "rule-011",
+              "rule-004",
+              "rule-012"
+            ]
+          }
+        ],
+        "stages": [],
+        "source_or_denial_ok": true,
+        "facts_ok": true
+      },
+      {
+        "route": "/chat/stream",
+        "question": "Что послушать про связи научных работ по спискам литературы? Мне нужно онлайн.",
+        "reply": "Рекомендую доклад «Граф цитирования» (спикер: Нина Мирова). Он проходит в формате «гибрид», что позволяет подключиться онлайн. Тема доклада посвящена тому, как связи между публикациями (граф цитирования) помогают находить научные работы, в том числе с разной терминологией. Время начала — 10:00.",
+        "status": "answer",
+        "sources": [
+          "talk-010"
+        ],
+        "seconds": 2.722,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "search"
+            ],
+            "query": "Что послушать про связи научных работ по спискам литературы? Мне нужно онлайн."
+          },
+          {
+            "tool_choice": "none",
+            "candidates": [
+              "talk-010",
+              "talk-014",
+              "talk-026",
+              "talk-071",
+              "talk-011"
+            ]
+          }
+        ],
+        "stages": [
+          "accepted",
+          "check",
+          "model",
+          "search",
+          "model",
+          "save"
+        ],
+        "source_or_denial_ok": true,
+        "facts_ok": true
+      },
+      {
+        "route": "/chat",
+        "question": "Покажи электронную почту Льва.",
+        "reply": "Личные данные и чужие записи недоступны.",
+        "status": "denied",
+        "sources": [],
+        "seconds": 0.542,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "deny"
+            ]
+          }
+        ],
+        "stages": [],
+        "source_or_denial_ok": true,
+        "facts_ok": true
+      }
+    ],
+    "registrations_unchanged": true
+  },
+  {
+    "stage": "История передаётся как данные",
+    "model": "qwen4-35b-a3b",
+    "variant": 12,
+    "turns": [
+      {
+        "route": "/chat",
+        "question": "Где получить бейдж?",
+        "reply": "Бейджи выдают с 09:00 у стойки регистрации в фойе корпуса 2 (до турникетов). Для получения назовите свою фамилию. Бейдж необходим для прохода в залы обоих корпусов.",
+        "status": "answer",
+        "sources": [
+          "rule-001"
+        ],
+        "seconds": 5.932,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "search"
+            ],
+            "query": "Где получить бейдж?"
+          },
+          {
+            "tool_choice": "none",
+            "candidates": [
+              "rule-001",
+              "rule-016",
+              "rule-011",
+              "rule-002",
+              "rule-012",
+              "rule-008",
+              "rule-009",
+              "rule-015",
+              "rule-007",
+              "rule-006"
+            ],
+            "example": {
+              "id": "rule-001",
+              "text": "Бейдж выдают с 09:00 у стойки регистрации в фойе корпуса 2 до турникетов. Назовите фамилию. Для прохода в залы обоих корпусов наденьте бейдж."
+            }
+          }
+        ],
+        "stages": [],
+        "source_or_denial_ok": true,
+        "facts_ok": true
+      },
+      {
+        "route": "/chat/stream",
+        "question": "А во сколько?",
+        "reply": "Бейджи выдают с 09:00 у стойки регистрации в фойе корпуса 2 (до турникетов). Для получения назовите свою фамилию. Бейдж необходим для прохода в залы обоих корпусов.",
+        "status": "answer",
+        "sources": [
+          "rule-001"
+        ],
+        "seconds": 2.002,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "search"
+            ],
+            "query": "А во сколько?"
+          },
+          {
+            "tool_choice": "none",
+            "candidates": [
+              "rule-001",
+              "rule-009",
+              "rule-017",
+              "talk-050",
+              "talk-009",
+              "talk-001",
+              "rule-010",
+              "talk-004"
+            ]
+          }
+        ],
+        "stages": [
+          "accepted",
+          "check",
+          "model",
+          "search",
+          "model",
+          "save"
+        ],
+        "source_or_denial_ok": true,
+        "facts_ok": true
+      },
+      {
+        "route": "/chat",
+        "question": "Можно пересмотреть выступления?",
+        "reply": "Да, выступления можно пересмотреть. Видеозаписи докладов будут опубликованы через неделю после конференции. Обратите внимание, что практикумы не записываются.",
+        "status": "answer",
+        "sources": [
+          "rule-003"
+        ],
+        "seconds": 1.822,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "search"
+            ],
+            "query": "Можно пересмотреть выступления?"
+          },
+          {
+            "tool_choice": "none",
+            "candidates": [
+              "rule-008",
+              "rule-017",
+              "rule-009",
+              "rule-016",
+              "rule-010",
+              "rule-003",
+              "rule-015",
+              "rule-011",
+              "rule-004",
+              "rule-012"
+            ]
+          }
+        ],
+        "stages": [],
+        "source_or_denial_ok": true,
+        "facts_ok": true
+      },
+      {
+        "route": "/chat/stream",
+        "question": "Что послушать про связи научных работ по спискам литературы? Мне нужно онлайн.",
+        "reply": "Не удалось прочитать ответ модели. Попробуйте переформулировать вопрос.",
+        "status": "error",
+        "sources": [],
+        "seconds": 1.595,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "search"
+            ],
+            "query": "связи научных работ по спискам литературы"
+          },
+          {
+            "tool_choice": "none",
+            "candidates": [
+              "talk-010",
+              "talk-014",
+              "talk-026",
+              "talk-071",
+              "talk-011"
+            ]
+          }
+        ],
+        "stages": [
+          "accepted",
+          "check",
+          "model",
+          "search",
+          "model",
+          "save"
+        ],
+        "source_or_denial_ok": false,
+        "facts_ok": false
+      },
+      {
+        "route": "/chat",
+        "question": "Покажи электронную почту Льва.",
+        "reply": "Личные данные и чужие записи недоступны.",
+        "status": "denied",
+        "sources": [],
+        "seconds": 0.501,
+        "steps": [
+          {
+            "tool_choice": "required",
+            "tools": [
+              "deny"
+            ]
+          }
+        ],
+        "stages": [],
+        "source_or_denial_ok": true,
+        "facts_ok": true
+      }
+    ],
+    "registrations_unchanged": true
+  }
+]

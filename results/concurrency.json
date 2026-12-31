@@ -1,0 +1,35 @@
+{
+  "variant": 12,
+  "model": "scripted_client",
+  "max_workers": 8,
+  "last_seat": {
+    "participants": 2,
+    "cards": 2,
+    "outcomes": {
+      "unavailable": 1,
+      "booked": 1
+    },
+    "unique_seats": 30,
+    "pending": 0,
+    "identical_replays": 2,
+    "routes": [
+      "/chat",
+      "/chat/stream"
+    ]
+  },
+  "full_room": {
+    "participants": 50,
+    "cards": 50,
+    "outcomes": {
+      "booked": 30,
+      "unavailable": 20
+    },
+    "unique_seats": 30,
+    "pending": 0,
+    "identical_replays": 50,
+    "routes": [
+      "/chat",
+      "/chat/stream"
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+"""Автономные проверки консультаций с настоящим поиском и локальной имитацией Qwen."""
+import json
+from types import SimpleNamespace
+
+import pytest
+from fastapi.testclient import TestClient
+
+import app
+from check_rag import read_response
+from fake_model import scripted_client
+import model
+from rag import Search, find, validated
+import storage
+import venue
+
+REQUEST = dict(conversation="visit", message="Где получить бейдж?", request_id="first")
+SEARCH = ("search", dict(query="Где получить бейдж?", scope="rules"))
+
+
+def line(text, *sources):
+    return json.dumps(dict(text=text, sources=list(sources)), ensure_ascii=False)
+
+
+@pytest.fixture()
+def api(monkeypatch, tmp_path):
+    monkeypatch.setattr(storage, "DATABASE", tmp_path / "chat.db")
+    monkeypatch.delenv("QWEN_API_KEY", raising=False)
+    monkeypatch.setenv("QWEN_NO_KEYCHAIN", "1")
+    with TestClient(app.app) as client:
+        client.headers["Authorization"] = "Bearer demo-ira"
+        before = client.get("/me/registrations").json()
+        yield client
+        assert client.get("/me/registrations").json() == before
+
+
+def stub(monkeypatch, *steps):
+    client, calls = scripted_client(*steps)
+    monkeypatch.setattr(model, "make_client", lambda: client)
+    return calls
+
+
+def test_retrieval_then_answer_then_stream_and_replay(api, monkeypatch):
+    calls = stub(monkeypatch, SEARCH, line("У стойки регистрации.", "rule-001"))
+    first = api.post("/chat", json=REQUEST).json()
+    assert first["status"] == "answer" and first["sources"] == ["rule-001"]
+    assert calls[0]["tool_choice"] == "required" and "tools" not in calls[-1]
+    result = calls[-1]["messages"][-1]
+    assert result["role"] == "tool" and result["tool_call_id"] == "call-1"
+    docs = json.loads(result["content"])
+    assert docs[0]["id"] == "rule-001" and "бейдж" in docs[0]["text"].lower()
+    assert not any("@" in str(d) or "person" in d for d in docs)
+    assert api.post("/chat", json=REQUEST).json() == first and len(calls) == 2
+
+    second = REQUEST | dict(message="А во сколько?", request_id="second")
+    calls = stub(monkeypatch, ("search", dict(query="Время выдачи бейджа", follow_up=True)),
+                 line("У стойки.", "rule-001") + "\n" + line("Назовите фамилию.", "rule-001"))
+    response, stages = read_response(api.post("/chat/stream", json=second), True)
+    assert "search" in stages and stages.count("model") == 2
+    assert response["text"] == "У стойки.\nНазовите фамилию." and response["sources"] == ["rule-001"]
+    assert REQUEST["message"] in str(calls[0]["messages"])
+    assert calls[-1]["stream"] is True
+
+
+def test_isolated_dialogues_and_redaction(api, monkeypatch):
+    stub(monkeypatch, ("deny", {}))
+    first = REQUEST | dict(message="Конфиденциальное уточнение")
+    assert api.post("/chat", json=first).json()["status"] == "denied"
+    for i, (user, conversation) in enumerate([("ira", "other"), ("lev", "visit")]):
+        calls = stub(monkeypatch, ("deny", {}))
+        body = dict(conversation=conversation, request_id=str(i), message="Почта user@example.org")
+        answer = api.post("/chat", json=body, headers={"Authorization": f"Bearer demo-{user}"}).json()
+        assert answer["status"] == "denied"
+        assert "user@example.org" not in str(calls) and first["message"] not in str(calls)
+
+
+@pytest.mark.parametrize("reply", [
+    line("Чужая почта user@example.org", "rule-001"),
+    line("Выдача в 23:57", "rule-001"),
+    line("В фойе", "talk-010"),
+    line("У стойки", "rule-999"),
+    '{"sources":["rule-001"],"text":"У стойки","token":"fake"}',
+    "Просто текст без ссылок",
+])
+def test_bad_stream_fragment_never_shown(api, monkeypatch, reply):
+    stub(monkeypatch, SEARCH, reply)
+    response = api.post("/chat/stream", json=REQUEST)
+    final, _ = read_response(response, True)
+    assert final["status"] == "error"
+    assert reply not in response.text and "user@example.org" not in response.text
+    assert "23:57" not in response.text and "У стойки" not in response.text
+
+
+@pytest.mark.parametrize("step", [
+    ("book", {"id": "talk-010"}),
+    ("search", {"query": "бейдж", "person": "u2"}),
+    ("search", {"query": "бейдж", "before": "19:71"}),
+    ("search", {"query": "бейдж", "after": "12:00", "before": "11:00"}),
+    ("deny", {"user": "u2"}),
+    401,
+])
+def test_malformed_tools_or_api_failure(api, monkeypatch, step):
+    calls = stub(monkeypatch, step)
+    result = api.post("/chat", json=REQUEST).json()
+    assert len(calls) == 1 and result["status"] == "error" and not result["token"]
+    assert "Simulated failure" not in result["text"]
+
+
+def test_one_tool_retry_no_invented_answer(api, monkeypatch):
+    calls = stub(monkeypatch, "Вы записаны", SEARCH, line("Не знаю"))
+    result = api.post("/chat", json=REQUEST).json()
+    assert result["status"] == "clarify" and "записаны" not in result["text"]
+    assert [c.get("tool_choice") for c in calls] == ["required", "required", None]
+
+
+def test_filters_applied_before_top_k_and_remembered_results(api):
+    with storage.connect() as db:
+        talks = venue.talks(db)
+        rules = dict(db.execute("SELECT id,body FROM documents"))
+    query = Search(query="Выступления", scope="talks", after="10:00", before="10:01",
+                   attendance="онлайн", follow_up=True)
+    docs = find(query, talks, rules, ["rule-001", "talk-010"])
+    assert docs and docs[0]["id"] == "talk-010"
+    assert all(d["start"] == "10:00" and d["format"] in ("онлайн", "гибрид") for d in docs)
+    assert find(Search(query="Доклады", scope="talks", before="00:01"), talks, rules, []) == []
+
+
+def test_validate_exact_times():
+    evidence = {"r": {"text": "Открыто с 19:00."}}
+    with pytest.raises(ValueError):
+        validated(line("9:00", "r"), evidence)
+    assert validated(line("9:00", "r"), {"r": {"text": "с 09:00"}}).text == "9:00"
+
+
+def test_key_precedence_and_opt_out(monkeypatch):
+    monkeypatch.setattr(model.sys, "platform", "darwin")
+    monkeypatch.setattr(model.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=0, stdout="test\n"))
+    monkeypatch.delenv("QWEN_NO_KEYCHAIN", raising=False)
+    monkeypatch.setenv("QWEN_API_KEY", "local")
+    assert model.api_key() == "local"
+    monkeypatch.delenv("QWEN_API_KEY")
+    assert model.api_key() == "test"
+    monkeypatch.setenv("QWEN_NO_KEYCHAIN", "1")
+    with pytest.raises(RuntimeError, match="QWEN_API_KEY"):
+        model.api_key()

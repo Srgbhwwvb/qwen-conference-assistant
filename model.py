@@ -1,13 +1,32 @@
 import os
+import getpass
+import subprocess
+import sys
 from openai import AsyncOpenAI
 
 BASE_URL = "https://45.12.6.139/v1"
 MODEL = "qwen4-35b-a3b"
 
 
+def api_key():
+    """Стандартный способ запуска через окружение, локально также macOS Keychain."""
+    key = os.getenv("QWEN_API_KEY", "").strip()
+    if not key and sys.platform == "darwin" and os.getenv("QWEN_NO_KEYCHAIN") != "1":
+        entry = subprocess.run(
+            ["/usr/bin/security", "find-generic-password", "-s", "ru.msu.nlp.homework.conference.qwen",
+             "-a", getpass.getuser(), "-w"],
+            stdin=subprocess.DEVNULL, capture_output=True, timeout=8, text=True,
+        )
+        if entry.returncode == 0:
+            key = entry.stdout.strip()
+    if not key:
+        raise RuntimeError("Задайте QWEN_API_KEY")
+    return key
+
+
 def make_client():
     return AsyncOpenAI(
-        base_url=BASE_URL, api_key=os.environ["QWEN_API_KEY"], timeout=75, max_retries=0
+        base_url=BASE_URL, api_key=api_key(), timeout=75, max_retries=0
     )
 
 

@@ -6,6 +6,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 import agent
+from search_e5 import EncoderUnavailable
 from contracts import Turn, Result, SearchQuery
 import storage
 import venue
@@ -219,9 +220,10 @@ def search(request: SearchQuery, person: str = Depends(identity)):
     with storage.connect() as db:
         talks = venue.talks(db)
         rules = dict(db.execute("SELECT id,body FROM documents"))
-    ids = agent.rank_sources(request, talks, rules)
-    if ids is None:
-        raise HTTPException(501, "Реализуйте rank_sources в agent.py")
+    try:
+        ids = agent.rank_sources(request, talks, rules)
+    except EncoderUnavailable as error:
+        raise HTTPException(503, str(error)) from error
     if (
         not isinstance(ids, list)
         or len(ids) > request.k
