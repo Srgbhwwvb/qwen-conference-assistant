@@ -542,6 +542,11 @@ async def consult(message, history, talks, rules, notify):
         if state["args"].follow_up and history:
             question = "Предыдущий вопрос: " + safe(history[-1][0])[:200] + "\nНовый вопрос: " + question
         formatted = state["args"].attendance!="любой" and all("title" in d for d in state["docs"])
+        if formatted and history:
+            # Планировщик может восстановить тему в query, но забыть флаг follow_up.
+            # Берём его текущую формулировку, без старого списка и снятых ограничений.
+            question = ("Тема текущего подбора: " + safe(state["args"].query)
+                        + "\nУсловия участника: " + question)
         instruction = MOTIVATION if formatted else ANSWER
         context = [dict(role="system", content=instruction), dict(role="user", content=question)] + [
             dict(role="assistant", content=None, tool_calls=[call]),
@@ -575,6 +580,16 @@ async def consult(message, history, talks, rules, notify):
                 + " Ответ дай по-русски в одном или двух коротких предложениях. "
                 "Не описывай проверку источников и не повторяй вывод."))
             response = await generate(client, context, evidence, notify, bounds, retry=False, formatted=formatted)
+        if response is MISSING and formatted and previous:
+            # Подтверждаем только формат уже названного выступления, оставшегося
+            # в результатах после новых фильтров. Тематический вывод не выдумываем.
+            topic = set(terms(state["args"].query))
+            for doc in state["docs"]:
+                if doc["id"] not in previous or not topic.intersection(terms(doc["title"])):
+                    continue
+                fact = recommend(Line(sources=[doc["id"]], text="Этот вариант был в предыдущей подборке."),evidence)
+                response = Result(status="answer",sources=fact.sources,text=fact.text)
+                break
         return {"result": response}
 
     graph = StateGraph(State)

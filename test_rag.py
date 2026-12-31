@@ -371,3 +371,29 @@ def test_original_topic_is_scoped_and_never_uses_reference_ids(api):
     assert "клики" in result[0].text.lower()
     assert original_topic(initial[:1],query,ts,{},{"talk-009"})==initial[:1]
     assert original_topic(initial,"клики",ts,{},set(ts))==initial
+
+
+@pytest.mark.parametrize("stream",[False,True])
+def test_restored_topic_even_without_follow_up_flag(api,monkeypatch,stream):
+    stub(monkeypatch,("search",dict(query="Что послушать про поиск?",scope="talks")),
+         line("Поиск без разметки и Поиск по двуязычным словарям", "talk-001","talk-060"))
+    start=api.post("/chat",json=REQUEST | dict(message="Что послушать про поиск?")).json()
+    assert start["sources"]==["talk-001","talk-060"]
+    calls=stub(monkeypatch,("search",dict(query="доклады про поиск",scope="talks",attendance="онлайн")),
+               line("Нет сведений"))
+    raw=api.post("/chat/stream" if stream else "/chat",
+                 json=REQUEST|dict(request_id="again",message="Я могу участвовать только онлайн"))
+    answer,_=read_response(raw,stream)
+    assert "доклады про поиск" in calls[1]["messages"][1]["content"]
+    assert answer["status"]=="answer" and answer["sources"]==["talk-060"]
+    assert "смотреть онлайн" in answer["text"] and "Поиск без разметки" not in raw.text
+
+
+def test_prior_talk_is_not_a_fallback_for_an_unrelated_topic(api,monkeypatch):
+    stub(monkeypatch,("search",dict(query="Поиск по формулам",scope="talks")),
+         line("Поиск по формулам","talk-012"))
+    api.post("/chat",json=REQUEST | dict(message="Поиск по формулам"))
+    stub(monkeypatch,("search",dict(query="космонавтика",scope="talks",attendance="онлайн")),
+         line("Нет сведений"))
+    answer=api.post("/chat",json=REQUEST|dict(request_id="other",message="А про космонавтику онлайн?")).json()
+    assert answer["status"]=="clarify" and not answer["sources"]

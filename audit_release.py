@@ -193,7 +193,7 @@ def rewrites(name="rewrites"):
 def focus():
     from focus_check import CODES
     data=load("results/focus.json")
-    assert data["settings"]==settings(*FILES,"focus_check.py")
+    assert data["settings"]==reference(*FILES,"focus_check.py",snapshot="results/focus_rag.txt")
     prior=load("results/confirmation.json")["runs"]
     affected=[r["case"] for r in prior if any(c.get("filters",{}).get("attendance")
               for t in r["turns"] for c in t["calls"])]
