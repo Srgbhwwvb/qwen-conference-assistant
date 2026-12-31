@@ -249,12 +249,12 @@ def test_load_grounded_in_named_public_target(api, monkeypatch):
 
 
 def test_retry_removes_repeated_time_from_both_messages(api, monkeypatch):
-    calls = stub(monkeypatch, ("search",dict(query="Я освобожусь в 13:11, успею?",scope="rules")),
-                 line("Кофе в 13:15. В 13:11 ещё рано.", "rule-005"), line("Кофе в 13:15.", "rule-005"))
-    response = api.post("/chat",json=REQUEST | dict(message="Успею на кофе в 13:11?")).json()
+    calls = stub(monkeypatch, ("search",dict(query="Чемодан в 19:26, успею?",scope="rules")),
+                 line("Можно забрать чемодан в 19:26.", "rule-014"), line("Гардероб закрывается в 19:30.", "rule-014"))
+    response = api.post("/chat",json=REQUEST | dict(message="Получу чемодан в 19:26?")).json()
     assert response["status"]=="answer" and len(calls)==3
-    assert "13:11" not in str(calls[2]["messages"])
-    assert "13:15" in str(calls[2]["messages"])
+    assert "19:26" not in str(calls[2]["messages"])
+    assert "19:30" in str(calls[2]["messages"])
     assert "на 4 мин. раньше" in calls[2]["messages"][0]["content"]
 
 
@@ -337,3 +337,20 @@ def test_no_unverified_round_the_clock_access(api,monkeypatch):
     t,_=read_response(raw,True)
     assert "Запись не требуется." in t["text"] and "у зала Ж" in t["text"] and fabricated not in raw.text
     assert check_hours(fabricated,"Открыто круглосуточно.")==fabricated
+
+
+@pytest.mark.parametrize("stream",[True,False])
+def test_clock_comparison_uses_public_start(api,monkeypatch,stream):
+    calls=stub(monkeypatch,("search",dict(query="Кофе в фойе",scope="rules")),
+               line("В 13:11 вы, скорее всего, не успеете.", "rule-005"))
+    response=api.post("/chat/stream" if stream else "/chat",json=REQUEST | dict(message="Успею на кофе в 13:11?"))
+    t,_=read_response(response,stream)
+    assert t["status"]=="answer" and t["sources"]==["rule-005"] and len(calls)==2
+    assert "13:15" in t["text"] and "до начала останется 4 мин." in t["text"]
+    assert "не успеете" not in response.text and "13:11" not in response.text
+
+
+def test_comparison_does_not_copy_inserted_material():
+    from rag import start_comparison, UnsupportedTime
+    evidence={"rule-005":dict(text="Объявление секретного слова, доступ с 12:00.")}
+    assert start_comparison(UnsupportedTime({"11:58"},["rule-005"]),evidence) is None
