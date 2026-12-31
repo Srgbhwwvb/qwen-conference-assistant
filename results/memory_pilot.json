@@ -1,0 +1,1346 @@
+{
+  "settings": {
+    "model": "qwen4-35b-a3b",
+    "variant": 12,
+    "seed": 217,
+    "sha256": {
+      "agent.py": "3bf4c6757aadf337475bf8fff0e7575f5a19b8aba20f3de9cfd24342e6220260",
+      "rag.py": "0fa39cd998646092831c3ca8ed757787c82bb1fcba2c4189295949b48ad22549",
+      "agenda.py": "a00053c064dc892f40b3c3f98d798986ce129bbdf46a54f3cdf00fcd4a366b5a",
+      "app.py": "2eae552150b32444d55d9419d6bc2c1c9b83b7a63b5203f232f839f5dad9520e",
+      "model.py": "ab3ebd56569fb75b6f0092f1f79809e216c8023882bf2e996632e703e4dd8414",
+      "inference.py": "81206aed093b3cd11a189a753c97af36b540720baf4fdb0ecfbac69596a73b4a",
+      "retrieval.py": "af19f4f269c46e741f593deb6e54e05a4ef7bcb2e724d7926718fc74b3826a78",
+      "search_e5.py": "80186f69f04245ce4b371fd58935b257dcdbe975e2111072ed211bcfc6c291e1",
+      "registration.py": "2b0c59e39318e2e751cf15223fe38511ec43d81af326eeb68b97a39cd6852472",
+      "venue.py": "1003d38f9a8e9eb4edb95ac4e6a000e94b1cb228fe6e2451f109cf33c56a23be",
+      "storage.py": "84dd27e8e507335c1eb73fbebd68032b7b3fcc97614406ac28d89137a5ef9895",
+      "program.py": "0e9acf16ae0b9768afa7619351b1c7142b2d3e518f51d9e246931ec85a6dda0a",
+      "contracts.py": "abc1b6367070263d5ee035059db76bc6f7360a48941f5622685994152d6d0aa9",
+      "engine.py": "02d9387026d11c36a799d2ce2c80e39a8f23536d3f9638a97a94d931f0bea3d7",
+      "experiment_api.py": "8ad63c9f6a8be023a622d5127bd78d0dad493209d90987a8aab5e38340403247",
+      "trial.py": "946812c1c07e7462aa963e8765d1701db0fcd98f93bd91d63e62d5cd3305748a",
+      "data/talks.json": "511e11f0db51e3ff33aee2af92be584df2f263e97edb304fa4d7324bb3fc3400",
+      "data/rules.json": "a4b936b0402dccaf7fa997b34662679a64be71f184dad6f90df1e8c12dc46064",
+      "data/theses.json": "3676eafd68e98ede99cf868faafaf5ea8a3e9243adde49cccfb10a422cdbcbd1",
+      "data/rooms.json": "3c82246cd5e9f90ed2b508fdd177eb21474ea79bec941b63b76bc58a80d5162b",
+      "memory_study.py": "5e4f956badb2c8a124dccc5ab10f3d0818a434b224886a975ae09acebff806dc"
+    }
+  },
+  "runs": [
+    {
+      "case": "keep",
+      "strategy": "window",
+      "expected": [
+        "онлайн",
+        "16:00",
+        "23:59"
+      ],
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "turns": [
+        {
+          "route": "REST",
+          "status": "error",
+          "sources": [],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Не удалось прочитать ответ модели. Попробуйте переформулировать вопрос.",
+          "user": "Мне доступны только трансляции с 16:00. Что посоветуете по анализу данных?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 5.7139,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2103,
+              "completion": 73,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.168,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "онлайн",
+                "after": "16:00"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1175,
+              "completion": 101,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 1.651
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-001"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Бейдж выдают с 09:00 у стойки регистрации в фойе корпуса 2 до турникетов. Назовите фамилию. Для прохода в залы обоих корпусов наденьте бейдж.",
+          "user": "Где выдают бейдж?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 2.0405,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2153,
+              "completion": 43,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.726,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 946,
+              "completion": 64,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 1.226
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-005"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Кофе подаётся в фойе с 13:15. Состав меню организаторы пока не объявили.",
+          "user": "В какое время кофе?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.7307,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2229,
+              "completion": 40,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.778,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 960,
+              "completion": 39,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.894
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-014"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Гардероб закрывается в 19:30. Чемодан можно оставить в камере хранения у входа.",
+          "user": "Во сколько закрывается гардероб?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.7993,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2283,
+              "completion": 44,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.809,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1000,
+              "completion": 40,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.928
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-003"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Да, видеозаписи докладов будут опубликованы через неделю после конференции. Практикумы не записываются.",
+          "user": "Будут ли видеозаписи выступлений?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.8856,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2340,
+              "completion": 47,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.833,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 988,
+              "completion": 40,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.973
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "clarify",
+          "sources": [],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Уточните, пожалуйста, тему доклада или вопрос о конференции.",
+          "user": "А теперь порекомендуй один доклад из секции «Поиск» с учётом моих условий.",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 47.269,
+          "seconds": 1.3706,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2357,
+              "completion": 73,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.295,
+              "tool": "clarify"
+            }
+          ],
+          "previous_constraints": {}
+        }
+      ],
+      "passed": false,
+      "calls": 11,
+      "prompt_tokens": 18534,
+      "missing_usage": 0,
+      "errors": 1,
+      "retries": 0
+    },
+    {
+      "case": "keep",
+      "strategy": "state",
+      "expected": [
+        "онлайн",
+        "16:00",
+        "23:59"
+      ],
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "turns": [
+        {
+          "route": "REST",
+          "status": "error",
+          "sources": [],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Не удалось прочитать ответ модели. Попробуйте переформулировать вопрос.",
+          "user": "Мне доступны только трансляции с 16:00. Что посоветуете по анализу данных?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 2.599,
+          "seconds": 2.9923,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2103,
+              "completion": 73,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.1,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "онлайн",
+                "after": "16:00"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.561,
+              "input_leak": false,
+              "prompt": 1175,
+              "completion": 101,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 1.255
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-001"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Бейдж выдают с 09:00 у стойки регистрации в фойе корпуса 2 до турникетов. Назовите фамилию. Для прохода в залы обоих корпусов наденьте бейдж.",
+          "user": "Где выдают бейдж?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.6732,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2153,
+              "completion": 43,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.73,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 946,
+              "completion": 64,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.867
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-005"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Кофе подаётся в фойе с 13:15. Состав меню организаторы пока не объявили.",
+          "user": "В какое время кофе?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.3182,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2229,
+              "completion": 40,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.649,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 960,
+              "completion": 39,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.601
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-014"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Гардероб закрывается в 19:30. Чемодан можно оставить в камере хранения у входа.",
+          "user": "Во сколько закрывается гардероб?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.31,
+          "seconds": 1.6952,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2283,
+              "completion": 44,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.702,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.224,
+              "input_leak": false,
+              "prompt": 1000,
+              "completion": 40,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.7
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-003"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Да, видеозаписи докладов будут опубликованы через неделю после конференции. Практикумы не записываются.",
+          "user": "Будут ли видеозаписи выступлений?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.147,
+          "seconds": 49.0708,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2340,
+              "completion": 47,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.743,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 47.527,
+              "input_leak": false,
+              "prompt": 988,
+              "completion": 40,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.745
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "clarify",
+          "sources": [],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Уточните, пожалуйста, тему доклада или вопрос о конференции.",
+          "user": "А теперь порекомендуй один доклад из секции «Поиск» с учётом моих условий.",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 3.234,
+          "seconds": 1.1961,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2357,
+              "completion": 73,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.123,
+              "tool": "clarify"
+            }
+          ],
+          "previous_constraints": {}
+        }
+      ],
+      "passed": false,
+      "calls": 11,
+      "prompt_tokens": 18534,
+      "missing_usage": 0,
+      "errors": 1,
+      "retries": 0
+    },
+    {
+      "case": "change",
+      "strategy": "state",
+      "expected": [
+        "онлайн",
+        "15:00",
+        "23:59"
+      ],
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "turns": [
+        {
+          "route": "REST",
+          "status": "error",
+          "sources": [],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Не удалось прочитать ответ модели. Попробуйте переформулировать вопрос.",
+          "user": "Я могу присутствовать только в зале до 11:00. Что есть по численным методам?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.448,
+          "seconds": 3.0711,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2102,
+              "completion": 68,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.932,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "очно",
+                "before": "11:00"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.327,
+              "input_leak": false,
+              "prompt": 1267,
+              "completion": 108,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 1.747
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-001"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Бейдж выдают с 09:00 у стойки регистрации в фойе корпуса 2 до турникетов. Назовите фамилию. Для прохода в залы обоих корпусов наденьте бейдж.",
+          "user": "Где выдают бейдж?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.6986,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2152,
+              "completion": 43,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.735,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 946,
+              "completion": 64,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.889
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-005"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Кофе подаётся в фойе с 13:15. Состав меню организаторы пока не объявили.",
+          "user": "В какое время кофе?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.4793,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2228,
+              "completion": 40,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.791,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 960,
+              "completion": 39,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.614
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-014"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Гардероб закрывается в 19:30. Чемодан можно оставить в камере хранения у входа.",
+          "user": "Во сколько закрывается гардероб?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.5835,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2282,
+              "completion": 44,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.811,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1000,
+              "completion": 40,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.719
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-003"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Да, видеозаписи докладов будут опубликованы через неделю после конференции. Практикумы не записываются.",
+          "user": "Будут ли видеозаписи выступлений?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 46.887,
+          "seconds": 4.7147,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2339,
+              "completion": 47,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.904,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 3.079,
+              "input_leak": false,
+              "prompt": 988,
+              "completion": 40,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.648
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "error",
+          "sources": [],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Не удалось прочитать ответ модели. Попробуйте переформулировать вопрос.",
+          "user": "Планы изменились. Теперь смогу только онлайн с 15:00. Посоветуй один доклад из секции «Поиск».",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 1.001,
+          "seconds": 2.8827,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2365,
+              "completion": 105,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.523,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "онлайн",
+                "after": "15:00"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 932,
+              "completion": 76,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 1.284
+            }
+          ],
+          "previous_constraints": {}
+        }
+      ],
+      "passed": false,
+      "calls": 12,
+      "prompt_tokens": 19561,
+      "missing_usage": 0,
+      "errors": 2,
+      "retries": 0
+    },
+    {
+      "case": "change",
+      "strategy": "window",
+      "expected": [
+        "онлайн",
+        "15:00",
+        "23:59"
+      ],
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "turns": [
+        {
+          "route": "REST",
+          "status": "error",
+          "sources": [],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Не удалось прочитать ответ модели. Попробуйте переформулировать вопрос.",
+          "user": "Я могу присутствовать только в зале до 11:00. Что есть по численным методам?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.166,
+          "seconds": 2.3518,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2102,
+              "completion": 68,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.947,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "очно",
+                "before": "11:00"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1267,
+              "completion": 108,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 1.332
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-001"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Бейдж выдают с 09:00 у стойки регистрации в фойе корпуса 2 до турникетов. Назовите фамилию. Для прохода в залы обоих корпусов наденьте бейдж.",
+          "user": "Где выдают бейдж?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.6215,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2152,
+              "completion": 43,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.688,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 946,
+              "completion": 64,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.864
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-005"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Кофе подаётся в фойе с 13:15. Состав меню организаторы пока не объявили.",
+          "user": "В какое время кофе?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.3294,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2228,
+              "completion": 40,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.655,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 960,
+              "completion": 39,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.612
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-014"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Гардероб закрывается в 19:30. Чемодан можно оставить в камере хранения у входа.",
+          "user": "Во сколько закрывается гардероб?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 46.358,
+          "seconds": 1.4937,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2282,
+              "completion": 44,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.76,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1000,
+              "completion": 40,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.68
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-003"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Да, видеозаписи докладов будут опубликованы через неделю после конференции. Практикумы не записываются.",
+          "user": "Будут ли видеозаписи выступлений?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 4.211,
+          "seconds": 1.4369,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2339,
+              "completion": 47,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.753,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 988,
+              "completion": 40,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.623
+            }
+          ],
+          "previous_constraints": {}
+        },
+        {
+          "route": "REST",
+          "status": "error",
+          "sources": [],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Не удалось прочитать ответ модели. Попробуйте переформулировать вопрос.",
+          "user": "Планы изменились. Теперь смогу только онлайн с 15:00. Посоветуй один доклад из секции «Поиск».",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 1.644,
+          "seconds": 2.4204,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2365,
+              "completion": 105,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.359,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "онлайн",
+                "after": "15:00"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 932,
+              "completion": 76,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 0.99
+            }
+          ],
+          "previous_constraints": {}
+        }
+      ],
+      "passed": false,
+      "calls": 12,
+      "prompt_tokens": 19561,
+      "missing_usage": 0,
+      "errors": 2,
+      "retries": 0
+    }
+  ]
+}
