@@ -94,16 +94,19 @@ def transitions(run,talks,db):
         assert first["start"]>=run["before"] and first["id"] in last["sources"] and first["start"] in last["text"]
 
 
-def reference(*files):
+def reference(*files, snapshot="results/release_rag.txt"):
     expected=settings(*files)
-    snapshot="results/release_rag.txt"
     expected["sha256"]["rag.py"]=digest([snapshot])[snapshot]
     return expected
 
 
+def repeated(*files):
+    return reference(*files,snapshot="results/confirmation_rag.txt")
+
+
 def release(name="release"):
     data=load("results/"+name+".json")
-    assert data["settings"]==(reference(*FILES) if name=="release" else settings(*FILES))
+    assert data["settings"]==(reference(*FILES) if name=="release" else repeated(*FILES))
     assert data["preflight"]==preflight()
     runs=data["runs"]
     assert data["summary"]==summary(runs) and len(runs)==30
@@ -168,7 +171,7 @@ def clock_answer(text):
 def rewrites(name="rewrites"):
     from check_rewrites import readable
     data=load("results/"+name+".json")
-    version=reference if name=="rewrites" else settings
+    version=reference if name=="rewrites" else repeated
     assert data["settings"]==version("check_rewrites.py","regression.py","final_check.py")
     assert [r["case"] for r in data["runs"]]==["D1","D2"]
     for r in data["runs"]:
@@ -187,11 +190,37 @@ def rewrites(name="rewrites"):
                 assert check
 
 
+def focus():
+    from focus_check import CODES
+    data=load("results/focus.json")
+    assert data["settings"]==settings(*FILES,"focus_check.py")
+    prior=load("results/confirmation.json")["runs"]
+    affected=[r["case"] for r in prior if any(c.get("filters",{}).get("attendance")
+              for t in r["turns"] for c in t["calls"])]
+    assert affected==list(CODES)==[r["case"] for r in data["runs"]]
+    with TemporaryDirectory() as d,patch.object(storage,"DATABASE",Path(d)/"review.db"):
+        storage.prepare()
+        with storage.connect() as db:
+            talks=venue.talks(db)
+            for r in data["runs"]:
+                before=next(x for x in prior if x["case"]==r["case"])
+                assert [(t["user"],t["route"]) for t in before["turns"]]==[
+                    (t["user"],t["route"]) for t in r["turns"]]
+                assert r["passed"]==(not r["issues"])
+                assert all(r[k]==v for k,v in totals(r["turns"]).items())
+                if r["passed"]:
+                    transitions(r,talks,db)
+                    if r["candidates"]:
+                        assert set(r["turns"][0]["sources"])<=set(r["candidates"])
+                print("Уточнённый порядок",r["case"],r["passed"],r["issues"])
+
+
 if __name__=="__main__":
     regression()
     rewrites()
     rewrites("time_final")
     print("Первое прохождение новых целей")
     release()
-    print("Повторная проверка поставляемого приложения на уже известных целях")
+    print("Повторная проверка после исправления формата на уже известных целях")
     release("confirmation")
+    focus()

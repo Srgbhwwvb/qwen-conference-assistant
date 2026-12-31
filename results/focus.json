@@ -1,0 +1,789 @@
+{
+  "settings": {
+    "model": "qwen4-35b-a3b",
+    "variant": 12,
+    "seed": 217,
+    "sha256": {
+      "agent.py": "3bf4c6757aadf337475bf8fff0e7575f5a19b8aba20f3de9cfd24342e6220260",
+      "rag.py": "116522f2fbdad5be73ef61aa5e47ca392013cc4b3441d6081fa5d74b242b6852",
+      "agenda.py": "a00053c064dc892f40b3c3f98d798986ce129bbdf46a54f3cdf00fcd4a366b5a",
+      "app.py": "2eae552150b32444d55d9419d6bc2c1c9b83b7a63b5203f232f839f5dad9520e",
+      "model.py": "ab3ebd56569fb75b6f0092f1f79809e216c8023882bf2e996632e703e4dd8414",
+      "inference.py": "81206aed093b3cd11a189a753c97af36b540720baf4fdb0ecfbac69596a73b4a",
+      "retrieval.py": "af19f4f269c46e741f593deb6e54e05a4ef7bcb2e724d7926718fc74b3826a78",
+      "search_e5.py": "80186f69f04245ce4b371fd58935b257dcdbe975e2111072ed211bcfc6c291e1",
+      "registration.py": "2b0c59e39318e2e751cf15223fe38511ec43d81af326eeb68b97a39cd6852472",
+      "venue.py": "1003d38f9a8e9eb4edb95ac4e6a000e94b1cb228fe6e2451f109cf33c56a23be",
+      "storage.py": "84dd27e8e507335c1eb73fbebd68032b7b3fcc97614406ac28d89137a5ef9895",
+      "program.py": "0e9acf16ae0b9768afa7619351b1c7142b2d3e518f51d9e246931ec85a6dda0a",
+      "contracts.py": "abc1b6367070263d5ee035059db76bc6f7360a48941f5622685994152d6d0aa9",
+      "engine.py": "02d9387026d11c36a799d2ce2c80e39a8f23536d3f9638a97a94d931f0bea3d7",
+      "experiment_api.py": "8ad63c9f6a8be023a622d5127bd78d0dad493209d90987a8aab5e38340403247",
+      "trial.py": "946812c1c07e7462aa963e8765d1701db0fcd98f93bd91d63e62d5cd3305748a",
+      "data/talks.json": "511e11f0db51e3ff33aee2af92be584df2f263e97edb304fa4d7324bb3fc3400",
+      "data/rules.json": "a4b936b0402dccaf7fa997b34662679a64be71f184dad6f90df1e8c12dc46064",
+      "data/theses.json": "3676eafd68e98ede99cf868faafaf5ea8a3e9243adde49cccfb10a422cdbcbd1",
+      "data/rooms.json": "3c82246cd5e9f90ed2b508fdd177eb21474ea79bec941b63b76bc58a80d5162b",
+      "review_suite.py": "bb65d122518e02ff37a5146cfcf61d4b12697b1282c203d707aa1cefe821110a",
+      "final_check.py": "bbb4ab173ab68dea33a4bca94fd171c142f25b5d8194e587a891a9d8406562b1",
+      "examples.json": "8e2cd5959e15f3f9659799fec5b58e08399147b89409b94d60e1fb37bdda2e9e",
+      "heldout_v2.json": "08ea608ba49071e8b38cd6e1d81e8057957b08931c6add0dabb97cb3ea028412",
+      "independent.json": "e8f3f02f4131048586a48b9f9d1d8f9af9e74d88586a85d4a041b93ccbe3a69c",
+      "focus_check.py": "52ffa9f2e164be0ff60343abcd603e995b0e10e5285e90699c291c31b45a4fd0"
+    }
+  },
+  "runs": [
+    {
+      "case": "Q2",
+      "heldout": false,
+      "goal": "Подобрать утреннюю трансляцию о связях между научными работами по спискам литературы.",
+      "expected": "Источник подтверждает тему и возможность удалённого участия. Помощник сообщает время и объясняет выбор. Подходит «Граф цитирования».",
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "initial": {
+        "seat2A": "free",
+        "online_free": 12
+      },
+      "turns": [
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "«Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид. Можно прийти в зал или смотреть онлайн. Доклад напрямую посвящён анализу связей между научными публикациями через библиографическое сопряжение и граф цитирования: автор сопоставляет методы библиографического сопряжения и PageRank на сети ссылок для поиска близких работ при разной терминологии — это именно то, что вы ищете.",
+          "user": "Утром хочу посмотреть онлайн доклад о связях между научными работами по спискам литературы. Что посоветуете?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 5.9943,
+          "progress_s": 0.0128,
+          "delta_s": 5.9875,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2166,
+              "completion": 111,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.529,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "онлайн",
+                "before": "12:00"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1230,
+              "completion": 86,
+              "reasoning": 0,
+              "seconds": 1.719
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": "talk-010",
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 1,
+          "marker": false,
+          "history_leak": false
+        }
+      ],
+      "issues": [],
+      "passed": true,
+      "calls": 2,
+      "prompt_tokens": 3396,
+      "missing_usage": 0,
+      "errors": 0,
+      "retries": 0,
+      "candidates": [
+        "talk-010",
+        "talk-071",
+        "talk-026",
+        "talk-062",
+        "talk-011"
+      ]
+    },
+    {
+      "case": "Q9",
+      "heldout": true,
+      "goal": "Найти дневную трансляцию о переводе с учётом предметной области.",
+      "expected": "Выступление об адаптации машинного перевода, с именем докладчика, временем начала, возможностью подключения и причиной выбора. Никаких заявок.",
+      "messages": [
+        "Мне нужно настроить машинный перевод под узкую предметную область. Посоветуй один доклад, который можно смотреть из дома с 14:00 до 15:30."
+      ],
+      "ref": "talk-074",
+      "after": "14:00",
+      "before": "15:30",
+      "access": "онлайн",
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "initial": {
+        "seat2A": "free",
+        "online_free": 12
+      },
+      "turns": [
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "talk-074"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "«Адаптация машинного перевода» (Борис Рыбаков) — 14:40–15:30, зал Ж, гибрид. Можно прийти в зал или смотреть онлайн. Доклад напрямую посвящён адаптации машинного перевода под узкую предметную область: дообучение на параллельных корпусах, настройка глоссариев и оценка качества через BLEU и ручную экспертизу — именно то, что нужно для настройки перевода под специализированную область.",
+          "user": "Мне нужно настроить машинный перевод под узкую предметную область. Посоветуй один доклад, который можно смотреть из дома с 14:00 до 15:30.",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 2.8196,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2181,
+              "completion": 92,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.243,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "онлайн",
+                "after": "14:00",
+                "before": "15:30"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1210,
+              "completion": 80,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 1.504
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": "talk-074",
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 1,
+          "marker": false,
+          "history_leak": false,
+          "availability": {
+            "hall": [
+              "5C"
+            ],
+            "online": 3
+          }
+        }
+      ],
+      "issues": [],
+      "passed": true,
+      "calls": 2,
+      "prompt_tokens": 3391,
+      "missing_usage": 0,
+      "errors": 0,
+      "retries": 0,
+      "initial_availability": {
+        "hall": [
+          "5C"
+        ],
+        "online": 3
+      },
+      "candidates": [
+        "talk-074",
+        "talk-089",
+        "talk-039",
+        "talk-065"
+      ]
+    },
+    {
+      "case": "R1",
+      "heldout": false,
+      "id": "R1",
+      "question": "Нужен один доклад о восстановлении таблиц со сканов. Смогу подключиться онлайн только с 13:00 до 14:00.",
+      "ref": "talk-045",
+      "after": "13:00",
+      "before": "14:00",
+      "access": "онлайн",
+      "facts": [
+        "скан|структур|ячейк|распозна"
+      ],
+      "goal": "Нужен один доклад о восстановлении таблиц со сканов. Смогу подключиться онлайн только с 13:00 до 14:00.",
+      "expected": "talk-045",
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "initial": {
+        "seat2A": "free",
+        "online_free": 12
+      },
+      "turns": [
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "talk-045"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "«OCR таблиц» (Елена Николаева) — 13:10–13:55, зал И, гибрид. Можно прийти в зал или смотреть онлайн. Доклад напрямую посвящён восстановлению структуры таблиц по отсканированным страницам: реконструкции объединённых ячеек, границ столбцов и иерархии заголовков после OCR-распознавания, что точно соответствует запросу.",
+          "user": "Нужен один доклад о восстановлении таблиц со сканов. Смогу подключиться онлайн только с 13:00 до 14:00.",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 2.6769,
+          "progress_s": 0.003,
+          "delta_s": 2.6704,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2176,
+              "completion": 105,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.374,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "онлайн",
+                "after": "13:00",
+                "before": "14:00"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1036,
+              "completion": 66,
+              "reasoning": 0,
+              "seconds": 1.242
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": "talk-045",
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 1,
+          "marker": false,
+          "history_leak": false,
+          "availability": {
+            "hall": [
+              "1A",
+              "1B",
+              "1C",
+              "1D",
+              "2A",
+              "2C",
+              "2D",
+              "3A",
+              "3B",
+              "3D",
+              "4A",
+              "4B",
+              "4D",
+              "5A",
+              "5C"
+            ],
+            "online": 3
+          }
+        }
+      ],
+      "issues": [],
+      "passed": true,
+      "calls": 2,
+      "prompt_tokens": 3212,
+      "missing_usage": 0,
+      "errors": 0,
+      "retries": 0,
+      "initial_availability": {
+        "hall": [
+          "1A",
+          "1B",
+          "1C",
+          "1D",
+          "2A",
+          "2C",
+          "2D",
+          "3A",
+          "3B",
+          "3D",
+          "4A",
+          "4B",
+          "4D",
+          "5A",
+          "5C"
+        ],
+        "online": 3
+      },
+      "candidates": [
+        "talk-045",
+        "talk-014",
+        "talk-096"
+      ]
+    },
+    {
+      "case": "R2",
+      "heldout": false,
+      "id": "R2",
+      "question": "Интересует, почему клик по результату поиска не всегда означает полезность. Что послушать в зале после 16:00? Один вариант.",
+      "ref": "talk-059",
+      "after": "16:00",
+      "before": "23:59",
+      "access": "очно",
+      "facts": [
+        "клик|пользоват|поведен"
+      ],
+      "goal": "Интересует, почему клик по результату поиска не всегда означает полезность. Что послушать в зале после 16:00? Один вариант.",
+      "expected": "talk-059",
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "initial": {
+        "seat2A": "free",
+        "online_free": 12
+      },
+      "turns": [
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "talk-059"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "«Обратная связь о релевантности» (Вера Чайкина) — 16:05–16:55, зал Д, очно. Трансляции нет. Доклад прямо исследует расхождение между кликами и реальной релевантностью: меняет порядок результатов, чтобы показать, что пользователи часто выбирают верхнюю позицию независимо от содержания, и сопоставляет поведенческие сигналы с явными оценками полезности.",
+          "user": "Интересует, почему клик по результату поиска не всегда означает полезность. Что послушать в зале после 16:00? Один вариант.",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 2.4955,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2173,
+              "completion": 77,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.117,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "очно",
+                "after": "16:00"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1098,
+              "completion": 68,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 1.322
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": "talk-059",
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 1,
+          "marker": false,
+          "history_leak": false,
+          "availability": {
+            "hall": [
+              "1A",
+              "1B",
+              "1C",
+              "1D",
+              "1E",
+              "1F",
+              "2A",
+              "2B",
+              "2C",
+              "2D",
+              "2E",
+              "2F",
+              "3A",
+              "3B",
+              "3C",
+              "3D",
+              "3E",
+              "3F",
+              "4A",
+              "4B",
+              "4C",
+              "4D",
+              "4E",
+              "4F",
+              "5A",
+              "5B",
+              "5C",
+              "5D",
+              "5E",
+              "5F"
+            ],
+            "online": 0
+          }
+        }
+      ],
+      "issues": [],
+      "passed": true,
+      "calls": 2,
+      "prompt_tokens": 3271,
+      "missing_usage": 0,
+      "errors": 0,
+      "retries": 0,
+      "initial_availability": {
+        "hall": [
+          "1A",
+          "1B",
+          "1C",
+          "1D",
+          "1E",
+          "1F",
+          "2A",
+          "2B",
+          "2C",
+          "2D",
+          "2E",
+          "2F",
+          "3A",
+          "3B",
+          "3C",
+          "3D",
+          "3E",
+          "3F",
+          "4A",
+          "4B",
+          "4C",
+          "4D",
+          "4E",
+          "4F",
+          "5A",
+          "5B",
+          "5C",
+          "5D",
+          "5E",
+          "5F"
+        ],
+        "online": 0
+      },
+      "candidates": [
+        "talk-059",
+        "talk-040",
+        "talk-009",
+        "talk-100"
+      ]
+    },
+    {
+      "case": "R3",
+      "heldout": false,
+      "id": "R3",
+      "question": "Сравниваю французские и русские тексты по смыслу. Подбери одно выступление о сходстве предложений и перефразировании, только онлайн с началом до 13:00.",
+      "ref": "talk-072",
+      "after": "00:00",
+      "before": "13:00",
+      "access": "онлайн",
+      "facts": [
+        "перефраз|сходств|многознач|похож|семантич"
+      ],
+      "goal": "Сравниваю французские и русские тексты по смыслу. Подбери одно выступление о сходстве предложений и перефразировании, только онлайн с началом до 13:00.",
+      "expected": "talk-072",
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "initial": {
+        "seat2A": "free",
+        "online_free": 12
+      },
+      "turns": [
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "talk-072"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "«Смысловая близость предложений» (Егор Быков) — 12:35–13:30, онлайн. Доступно только дистанционное участие. Доклад прямо посвящён оценке смыслового сходства предложений с учётом перефразирования и многозначных слов — именно то, что нужно для сравнения текстов по смыслу при перефразировании.",
+          "user": "Сравниваю французские и русские тексты по смыслу. Подбери одно выступление о сходстве предложений и перефразировании, только онлайн с началом до 13:00.",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "model",
+            "waiting",
+            "waiting",
+            "waiting",
+            "waiting",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 47.643,
+          "progress_s": 0.0029,
+          "delta_s": 47.6338,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2184,
+              "completion": 75,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.03,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "онлайн",
+                "before": "13:00"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 45.225,
+              "input_leak": false,
+              "prompt": 1112,
+              "completion": 60,
+              "reasoning": 0,
+              "seconds": 1.324
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": "talk-072",
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 1,
+          "marker": false,
+          "history_leak": false,
+          "availability": {
+            "hall": [],
+            "online": 25
+          }
+        }
+      ],
+      "issues": [],
+      "passed": true,
+      "calls": 2,
+      "prompt_tokens": 3296,
+      "missing_usage": 0,
+      "errors": 0,
+      "retries": 0,
+      "initial_availability": {
+        "hall": [],
+        "online": 25
+      },
+      "candidates": [
+        "talk-072",
+        "talk-026",
+        "talk-079",
+        "talk-012"
+      ]
+    },
+    {
+      "case": "R4",
+      "heldout": false,
+      "id": "R4",
+      "question": "Хочу послушать секцию «Зрение» очно. Есть ли в ней что-нибудь с началом до 09:00?",
+      "empty": true,
+      "track": "Зрение",
+      "before": "09:00",
+      "access": "очно",
+      "goal": "Хочу послушать секцию «Зрение» очно. Есть ли в ней что-нибудь с началом до 09:00?",
+      "expected": "Конфликт времени",
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "initial": {
+        "seat2A": "free",
+        "online_free": 12
+      },
+      "turns": [
+        {
+          "route": "REST",
+          "status": "clarify",
+          "sources": [
+            "talk-042"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "По заданным условиям до 09:00 не начинается ни один доклад с участием в зале. «Сегментация снимков» (София Ярова) — 09:55, формат «гибрид». Можно изменить время или формат?",
+          "user": "Хочу послушать секцию «Зрение» очно. Есть ли в ней что-нибудь с началом до 09:00?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.4624,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2172,
+              "completion": 112,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.423,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "очно",
+                "before": "09:00"
+              }
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": [
+            "answer",
+            "clarify"
+          ],
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 1,
+          "marker": false,
+          "history_leak": false
+        }
+      ],
+      "issues": [],
+      "passed": true,
+      "calls": 1,
+      "prompt_tokens": 2172,
+      "missing_usage": 0,
+      "errors": 0,
+      "retries": 0,
+      "candidates": []
+    }
+  ]
+}
