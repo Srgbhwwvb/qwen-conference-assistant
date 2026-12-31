@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Помощник участника конференции «Математические методы анализа данных»</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="debug" role="group" aria-label="Настройки демонстрации">
+    <strong>Отладка</strong>
+    <label>Участник
+      <select id="person">
+        <option value="ira">Ира</option>
+        <option value="lev">Лев</option>
+        <option value="lin">Лин</option>
+        <option value="staff">Майя (организатор)</option>
+      </select>
+    </label>
+    <label><input id="stream" type="checkbox" checked> Поток SSE</label>
+  </div>
+  <main>
+    <header>
+      <div>
+        <div class="event">Научная конференция <span>22 января 2027</span></div>
+        <h1>Математические методы анализа данных</h1>
+      </div>
+      <button id="program" aria-haspopup="dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/>
+        </svg>Доклады и тезисы
+      </button>
+    </header>
+    <div class="layout">
+      <aside>
+        <button class="primary" id="reset">＋ Новый диалог</button>
+        <button id="mine">Мои записи</button>
+        <details id="history" open>
+          <summary>Мои диалоги</summary>
+          <div id="dialogs"></div>
+        </details>
+      </aside>
+      <section aria-labelledby="assistant">
+        <h2 id="assistant">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect width="32" height="32" rx="10" fill="#d9efe8" stroke="none"/>
+            <path d="M22 11V8H10l6 8-6 8h12v-3" stroke-linejoin="round"/>
+          </svg>
+          Помощник участника
+        </h2>
+        <article id="feed" role="log" aria-label="Переписка" aria-live="polite"></article>
+        <footer><span role="status" id="state"></span></footer>
+        <template id="confirmation">
+        <div id="decision">
+          <strong id="selection"></strong>
+          <div class="row">
+            <button id="accept" class="primary">Подтвердить</button>
+            <button id="release">Отменить выбор</button>
+          </div>
+        </div>
+        </template>
+        <form>
+          <input required maxlength="12000" id="question" aria-label="Сообщение помощнику" placeholder="Напишите сообщение…" autocomplete="off">
+          <button id="submit" type="submit">Отправить</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <dialog aria-labelledby="catalog">
+    <div class="toolbar">
+      <header>
+        <div><h2 id="catalog">Доклады и тезисы</h2>22 января 2027, время московское (UTC+3)</div>
+        <button id="close">Закрыть</button>
+      </header>
+      <label>Поиск по тексту расписания и тезисов без учёта регистра
+        <input type="search" id="filter" autofocus placeholder="Название, докладчик, время или термин">
+      </label>
+      <div class="row">
+        <select id="track" aria-label="Секция"><option value="">Все секции</option></select>
+        <select id="format" aria-label="Формат участия">
+          <option value="">Любой формат</option>
+          <option value="очно">Можно очно</option>
+          <option value="онлайн">Можно онлайн</option>
+          <option value="гибрид">Только гибридные</option>
+        </select>
+        <button id="clear">Сбросить</button>
+      </div>
+      <div id="total" role="status"></div>
+    </div>
+    <div id="list"></div>
+  </dialog>
+  <script type="module" src="/static/chat.js"></script>
+</body>
+</html>

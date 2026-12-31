@@ -1,0 +1,80 @@
+{
+  "А2": {
+    "width": 5,
+    "capacity": 25,
+    "address": "Научная улица, 8, корпус 2",
+    "floor": 1
+  },
+  "Б3": {
+    "width": 6,
+    "capacity": 30,
+    "address": "Научная улица, 8, корпус 2",
+    "floor": 1
+  },
+  "Б1": {
+    "width": 4,
+    "capacity": 20,
+    "address": "Научная улица, 8, корпус 2",
+    "floor": 1
+  },
+  "Г1": {
+    "width": 4,
+    "capacity": 20,
+    "address": "Научная улица, 8, корпус 2",
+    "floor": 1
+  },
+  "Б2": {
+    "width": 5,
+    "capacity": 25,
+    "address": "Научная улица, 8, корпус 2",
+    "floor": 1
+  },
+  "Г3": {
+    "width": 6,
+    "capacity": 30,
+    "address": "Научная улица, 8, корпус 2",
+    "floor": 1
+  },
+  "А3": {
+    "width": 6,
+    "capacity": 30,
+    "address": "Научная улица, 8, корпус 2",
+    "floor": 1
+  },
+  "Д": {
+    "width": 6,
+    "capacity": 30,
+    "address": "Научная улица, 8, корпус 2",
+    "floor": 1
+  },
+  "Е": {
+    "width": 4,
+    "capacity": 20,
+    "address": "Научная улица, 8, корпус 2",
+    "floor": 1
+  },
+  "Ж": {
+    "width": 5,
+    "capacity": 25,
+    "address": "Научная улица, 8, корпус 2",
+    "floor": 1
+  },
+  "З": {
+    "width": 6,
+    "capacity": 30,
+    "address": "Научная улица, 8, корпус 3",
+    "floor": 2
+  },
+  "И": {
+    "width": 4,
+    "capacity": 20,
+    "address": "Научная улица, 8, корпус 3",
+    "floor": 2
+  },
+  "К": {
+    "width": 5,
+    "capacity": 25,
+    "address": "Научная улица, 8, корпус 3",
+    "floor": 2
+  }
+}
