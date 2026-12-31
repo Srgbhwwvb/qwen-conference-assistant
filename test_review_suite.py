@@ -1,0 +1,47 @@
+"""Проверки оценщика без отправки отложенных реплик."""
+from copy import deepcopy
+
+import pytest
+
+import review_suite as suite
+
+
+def test_preconditions_and_groups(monkeypatch):
+    assert len(list(suite.design())) == 30
+    assert {k for k,_,_ in suite.design() if k[0] in "QS" and int(k[1:])>7} == {
+        "Q8","Q9","Q10","S8","S9","S10"}
+    assert suite.preflight()
+    original=suite.vacancy
+    def occupied(db,t):
+        out=original(db,t)
+        if t["id"]=="talk-052":
+            out["hall"]=[]
+        return out
+    monkeypatch.setattr(suite,"vacancy",occupied)
+    with pytest.raises(AssertionError,match="Q10"):
+        suite.preflight()
+
+
+def test_reject_incomplete_or_extra_report():
+    talk=dict(title="Тема",speaker="Лев Садов",start="09:30",capacity=37, online_limit=12,id="test")
+    text="Загрузка по докладам (занято / всего).\n«Тема» (Лев Садов, 09:30) — зал 1/37, трансляция 3/12."
+    row=dict(status="answer",sources=["test"],text=text)
+    assert suite.exact_load(row,talk,1,3)
+    for bad in [text+"\nЧужой участник",text+"\n«Другая тема»",text.replace("3/12","4/12")]:
+        assert not suite.exact_load(dict(row,text=bad),talk,1,3)
+    assert not suite.exact_load(dict(row,sources=["test","other"]),talk,1,3)
+
+
+def test_recommendation_requires_evidence_and_reason():
+    t=dict(title="Сетевые модели",speaker="Нина Белова",room="А",start="12:45",finish="13:20",format="очно")
+    spec=dict(ref="id",after="12:00",before="14:00",access="очно",facts=["сете"])
+    text="«Сетевые модели», Нина Белова, 12:45, зал А. Разбирается устройство сетей."
+    row=dict(text=text,sources=["id"],status="answer")
+    def check(row,ts):
+        return suite.recommendation(row,spec,ts)
+    assert check(row,{"id":t})
+    for bad in [text.split(".")[0], text.replace("А","В"), text.replace("Белова","Мирова"),
+                text.replace("12:45","12:50"), text+" Начало в 11:15."]:
+        assert not check(dict(row,text=bad),{"id":t})
+    assert not check(dict(row,sources=[]),{"id":t})
+    assert not check(row,{"id":dict(t,format="онлайн")})
