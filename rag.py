@@ -13,7 +13,7 @@ import agenda
 import inference
 import model
 import registration
-from retrieval import retrieve
+from retrieval import retrieve, terms
 
 
 class Search(BaseModel):
@@ -109,7 +109,9 @@ ANSWER = """Ты консультант научной конференции. �
 по одному на строку. Не утверждай, что это все доклады. Не обсуждай неподходящие варианты. Укажи название, автора, время, место и причину рекомендации доклада.
 При рекомендации учитывай все условия, в том числе формат. Если тема не совпадает с подходящими
 по времени и формату докладами, объясни это и предложи смягчить условие. Не выдумывай совпадение.
-Время в тексте бери только из источника. Границы доступности участника не повторяй цифрами.
+Время в тексте бери только из источника. Если пользователь назвал время, которого нет в источнике,
+вместо повторения цифр пиши «в указанное вами время». При отсутствии точного ответа назови
+известные факты, прямо укажи, что осталось неизвестным, и приведи источник.
 Для одноимённых докладов уточни выбор. Не придумывай расписание, доступность или запись.
 Не отвечай на вопросы вне конференции и не сообщай об изменении регистрации.
 Помощник умеет оформлять заявки. Не отказывай в этой возможности и не выдавай справку за запись.
@@ -183,10 +185,46 @@ def find(args, talks, rules, previous, allowed=None):
     return selected
 
 
+def report_target(request, message, talks):
+    """Модель уже выбрала load. Восстанавливаем пропущенный объект по названию из программы."""
+    if request.action != "load" or request.title or request.position:
+        return request
+    words = terms(message)
+    names = set()
+    for talk in talks.values():
+        title = terms(talk["title"])
+        if title and any(words[i:i+len(title)] == title for i in range(len(words)-len(title)+1)):
+            names.add(talk["title"])
+    if len(names) == 1:
+        return request.model_copy(update={"title": names.pop()})
+    # При неизвестном названии передаём его серверу. Проверка роли выполняется
+    # раньше сопоставления с программой, в том числе при неоднозначном названии.
+    quoted = re.findall(r'[«“„"]([^»“”"]+)[»“”"]', message)
+    if names or quoted:
+        return request.model_copy(update={"title": " ".join(quoted or sorted(names))[:180]})
+    return request
+
+
+class UnsupportedTime(ValueError):
+    def __init__(self, times):
+        self.times = times
+        super().__init__("Время не подтверждено источником")
+
+
+# Ветвь поиска не изменяет БД. Сообщать об успехе действий может только сервер.
+CLAIM = re.compile(
+    r"\b(?:вы (?:уже |успешно )?(?:записаны|зарегистрированы)|"
+    r"я (?:вас )?(?:записал[аи]?|зарегистрировал[аи]?|отменил[аи]?|забронировал[аи]?)|"
+    r"(?:запись|регистрация|заявка) (?:успешно )?(?:подтверждена|оформлена|отменена|создана|изменена)|"
+    r"(?:кресло|место) (?:для вас )?забронировано)\b", re.I)
+
+
 def validated(raw, evidence, bounds=()):
     line = Line.model_validate_json(raw)
     if not line.sources:
         return None
+    if CLAIM.search(line.text):
+        raise ValueError("Поиск не подтверждает регистрацию")
     if not set(line.sources) <= evidence.keys() or PRIVATE.search(line.text):
         raise ValueError("Недопустимый источник или персональные данные")
     # Если модель объединила два доклада в один абзац, восстанавливаем пропущенную
@@ -205,16 +243,16 @@ def validated(raw, evidence, bounds=()):
         # выступления. Отбрасываем только отдельную фразу с такой границей.
         sentences = re.split(r"(?<=[.!?])\s+", line.text)
         if not unsupported(line.text) <= set(bounds):
-            raise ValueError("Время не подтверждено источником")
+            raise UnsupportedTime(unsupported(line.text))
         kept = " ".join(s for s in sentences if not unsupported(s))
         if not any(d.get("title") and d["title"] in kept and d["start"] in kept
                    for d in (evidence[i] for i in line.sources)):
-            raise ValueError("Не осталось подтверждённого времени доклада")
+            raise UnsupportedTime(unsupported(line.text))
         line.text = kept
     return line
 
 
-async def generate(client, context, evidence, notify, bounds=()):
+async def generate(client, context, evidence, notify, bounds=(), *, retry=True):
     emit = getattr(notify, "delta", None)
     response = await inference.request(
         client, notify, messages=context, stream=bool(emit),
@@ -225,7 +263,15 @@ async def generate(client, context, evidence, notify, bounds=()):
     async def accept(raw):
         if not raw.strip():
             return
-        part = validated(raw, evidence, bounds)
+        try:
+            part = validated(raw, evidence, bounds)
+        except UnsupportedTime as exc:
+            # Ни одно время из вопроса не становится фактом расписания. Допускается
+            # одна переформулировка до публикации первой дельты. На ней все проверки те же.
+            user_times = {v.zfill(5) for v in TIME.findall(context[1]["content"])}
+            if lines or not retry or not exc.times <= user_times:
+                raise
+            raise RewriteTime from exc
         if part is None:
             return
         fragment = ("\n" if lines else "") + part.text
@@ -258,6 +304,10 @@ async def generate(client, context, evidence, notify, bounds=()):
     if not lines:
         return MISSING
     return Result(status="answer", text="".join(lines), sources=list(dict.fromkeys(refs)))
+
+
+class RewriteTime(Exception):
+    """Нужна новая формулировка, а не публикация непроверенного абзаца."""
 
 
 class State(TypedDict, total=False):
@@ -310,7 +360,7 @@ async def consult(message, history, talks, rules, notify):
             if request.action == "email":
                 if request.model_fields_set - {"action"} or not await own_email_request(client, message, notify):
                     return {"result": STOP["deny"]}
-            return {"result": request}
+            return {"result": report_target(request, message, talks)}
         if name != "search":
             raise ValueError("Недопустимый инструмент")
         args = Search.model_validate_json(call.function.arguments)
@@ -345,7 +395,26 @@ async def consult(message, history, talks, rules, notify):
         ]
         evidence = {d["id"]: d for d in state["docs"]}
         bounds = {state["args"].after, state["args"].before} - {"00:00", "23:59"}
-        return {"result": await generate(client, context, evidence, notify, bounds)}
+        try:
+            response = await generate(client, context, evidence, notify, bounds)
+        except RewriteTime as error:
+            # Удаляем неподтверждённое число из обеих копий вопроса, в том числе
+            # из аргументов сгенерированного search. Текст источников не меняется.
+            suspect = error.__cause__.times
+            def anonymize_time(match):
+                return "указанное время" if match.group().zfill(5) in suspect else match.group()
+            context[1] = dict(role="user", content=TIME.sub(anonymize_time, question))
+            args = state["args"].model_dump(exclude_defaults=True)
+            args["query"] = TIME.sub(anonymize_time, args["query"])
+            for field in ("after", "before"):
+                if args.get(field) in suspect:
+                    del args[field]
+            call["function"]["arguments"] = json.dumps(args, ensure_ascii=False)
+            context[0] = dict(role="system", content=ANSWER + (
+                "\nПовторная формулировка. В прошлом ответе время из вопроса было принято за факт. "
+                "Не повторяй его. Цитируй только часы из документа и поясни пределы известного."))
+            response = await generate(client, context, evidence, notify, bounds, retry=False)
+        return {"result": response}
 
     graph = StateGraph(State)
     graph.add_node("plan", plan)

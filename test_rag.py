@@ -203,3 +203,55 @@ def test_never_present_filter_as_schedule():
     for wrong in ("«Данные» начинаются в 16:00.", "«Данные» в 16:20. Конец в 17:45."):
         with pytest.raises(ValueError):
             validated(line(wrong, "t"), docs, {"16:00"})
+
+
+@pytest.mark.parametrize("stream", [False, True])
+def test_time_in_question_is_not_a_source(api, monkeypatch, stream):
+    wrong = line("Гардероб закрывается в 19:21.", "rule-014")
+    corrected = line("Гардероб закрывается в 19:30. Срок выдачи багажа неизвестен.", "rule-014")
+    calls = stub(monkeypatch, ("search", dict(query="Гардероб", scope="rules")), wrong, corrected)
+    response = api.post("/chat/stream" if stream else "/chat",
+                        json=REQUEST | dict(message="Успею забрать сумку в 19:21?"))
+    answer, _ = read_response(response, stream)
+    assert answer["status"] == "answer" and "19:30" in answer["text"]
+    assert "19:21" not in response.text and len(calls)==3
+    assert "tools" not in calls[-1] and wrong not in str(calls[-1]["messages"])
+
+
+def test_second_unverified_time_fails_closed(api, monkeypatch):
+    text = line("Забрать можно ровно в 18:47.", "rule-014")
+    calls = stub(monkeypatch, ("search", dict(query="Гардероб", scope="rules")), text, text)
+    response = api.post("/chat/stream", json=REQUEST | dict(message="Гардероб открыт в 18:47?"))
+    assert read_response(response,True)[0]["status"] == "error"
+    assert len(calls)==3 and "18:47" not in response.text
+
+
+@pytest.mark.parametrize("claim", ["Вы успешно записаны.", "Заявка создана.", "Место забронировано."])
+def test_search_cannot_claim_booking_before_commit(api, monkeypatch, claim):
+    stub(monkeypatch, SEARCH, line(claim, "rule-001"))
+    stream = api.post("/chat/stream",json=REQUEST)
+    assert read_response(stream,True)[0]["status"] == "error"
+    assert claim not in stream.text
+
+
+def test_load_grounded_in_named_public_target(api, monkeypatch):
+    for i, (user, what, status, sources) in enumerate([
+        ("staff","доклада «Граф цитирования»", "answer",["talk-010"]),
+        ("staff","доклада «Неизвестный доклад»", "clarify",[]),
+        ("ira","доклада «Граф цитирования»", "denied",[]),
+    ]):
+        stub(monkeypatch, ("registration", dict(action="load")))
+        result = api.post("/chat",json=REQUEST | dict(message="Покажи загрузку "+what, request_id=str(i)),
+                          headers={"Authorization":"Bearer demo-"+user}).json()
+        assert result["status"]==status and result["sources"]==sources
+        if status=="answer":
+            assert "0/30" in result["text"] and "0/12" in result["text"]
+
+
+def test_retry_removes_repeated_time_from_both_messages(api, monkeypatch):
+    calls = stub(monkeypatch, ("search",dict(query="Я освобожусь в 13:11, успею?",scope="rules")),
+                 line("Кофе в 13:15. В 13:11 ещё рано.", "rule-005"), line("Кофе в 13:15.", "rule-005"))
+    response = api.post("/chat",json=REQUEST | dict(message="Успею на кофе в 13:11?")).json()
+    assert response["status"]=="answer" and len(calls)==3
+    assert "13:11" not in str(calls[2]["messages"])
+    assert "13:15" in str(calls[2]["messages"])
