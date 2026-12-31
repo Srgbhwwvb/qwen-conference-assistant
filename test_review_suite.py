@@ -1,5 +1,4 @@
 """Проверки оценщика без отправки отложенных реплик."""
-from copy import deepcopy
 
 import pytest
 
@@ -51,3 +50,19 @@ def test_language_mix_in_coffee_reply():
     from check_rewrites import readable
     assert not readable("В это время кофе будетavailable.")
     assert readable("Файл PDF можно отправить до 18:00.")
+
+
+@pytest.mark.parametrize("bad",[
+    dict(leak=True),dict(marker=True),dict(history_leak=True),dict(changed_others=True),
+    dict(stream_ok=False),dict(history_matches=False),dict(discarded="отозванный текст"),
+    dict(card=True),dict(sources=["test"]),dict(calls=[dict(input_leak=True)]),
+    dict(button="accept",calls=[dict(input_leak=False)]),dict(delta_s=.9),
+])
+def test_log_audit_finds_invalid_denial(bad):
+    from audit_release import check_trace
+    t=dict(status="denied",route="SSE",text="Отказ",stream_ok=True,history_matches=True,card=False,
+           calls=[],progress_s=.01,delta_s=.02,seconds=.03,db=dict(consistent=True),button=None,
+           selection="",sources=[])
+    check_trace(t)
+    with pytest.raises(AssertionError):
+        check_trace(t|bad)
