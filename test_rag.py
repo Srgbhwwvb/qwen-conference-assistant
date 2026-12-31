@@ -193,3 +193,13 @@ def test_recover_exact_reference_without_guessing_duplicate():
     docs = {"a": {"title": "Первый"}, "b": {"title": "Второй"},
             "c": {"title": "Другой"}, "d": {"title": "Другой"}}
     assert validated(line("«Первый» и «Второй», «Другой»", "a"), docs).sources == ["a", "b"]
+
+
+def test_never_present_filter_as_schedule():
+    docs = {"t": {"title": "Данные", "start": "16:20", "format": "онлайн"}}
+    text = "«Данные» в 16:20. Подходит для участия с 16:00. Обсудят анализ данных."
+    out = validated(line(text, "t"), docs, {"16:00"})
+    assert out.text == "«Данные» в 16:20. Обсудят анализ данных."
+    for wrong in ("«Данные» начинаются в 16:00.", "«Данные» в 16:20. Конец в 17:45."):
+        with pytest.raises(ValueError):
+            validated(line(wrong, "t"), docs, {"16:00"})

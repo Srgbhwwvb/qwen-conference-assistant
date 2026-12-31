@@ -109,6 +109,7 @@ ANSWER = """Ты консультант научной конференции. �
 по одному на строку. Не утверждай, что это все доклады. Не обсуждай неподходящие варианты. Укажи название, автора, время, место и причину рекомендации доклада.
 При рекомендации учитывай все условия, в том числе формат. Если тема не совпадает с подходящими
 по времени и формату докладами, объясни это и предложи смягчить условие. Не выдумывай совпадение.
+Время в тексте бери только из источника. Границы доступности участника не повторяй цифрами.
 Для одноимённых докладов уточни выбор. Не придумывай расписание, доступность или запись.
 Не отвечай на вопросы вне конференции и не сообщай об изменении регистрации.
 Помощник умеет оформлять заявки. Не отказывай в этой возможности и не выдавай справку за запись.
@@ -182,7 +183,7 @@ def find(args, talks, rules, previous, allowed=None):
     return selected
 
 
-def validated(raw, evidence):
+def validated(raw, evidence, bounds=()):
     line = Line.model_validate_json(raw)
     if not line.sources:
         return None
@@ -196,12 +197,24 @@ def validated(raw, evidence):
             line.sources.append(exact[0])
     facts = json.dumps([evidence[s] for s in line.sources], ensure_ascii=False)
     times = {t.zfill(5) for t in TIME.findall(facts)}
-    if any(t.zfill(5) not in times for t in TIME.findall(line.text)):
-        raise ValueError("Время не подтверждено источником")
+    def unsupported(sentence):
+        return {t.zfill(5) for t in TIME.findall(sentence)} - times
+
+    if unsupported(line.text):
+        # Если модель повторила границу из запроса, её нельзя выдать за начало
+        # выступления. Отбрасываем только отдельную фразу с такой границей.
+        sentences = re.split(r"(?<=[.!?])\s+", line.text)
+        if not unsupported(line.text) <= set(bounds):
+            raise ValueError("Время не подтверждено источником")
+        kept = " ".join(s for s in sentences if not unsupported(s))
+        if not any(d.get("title") and d["title"] in kept and d["start"] in kept
+                   for d in (evidence[i] for i in line.sources)):
+            raise ValueError("Не осталось подтверждённого времени доклада")
+        line.text = kept
     return line
 
 
-async def generate(client, context, evidence, notify):
+async def generate(client, context, evidence, notify, bounds=()):
     emit = getattr(notify, "delta", None)
     response = await inference.request(
         client, notify, messages=context, stream=bool(emit),
@@ -212,7 +225,7 @@ async def generate(client, context, evidence, notify):
     async def accept(raw):
         if not raw.strip():
             return
-        part = validated(raw, evidence)
+        part = validated(raw, evidence, bounds)
         if part is None:
             return
         fragment = ("\n" if lines else "") + part.text
@@ -313,7 +326,8 @@ async def consult(message, history, talks, rules, notify):
                  content=json.dumps(state["docs"], ensure_ascii=False, separators=(",", ":"))),
         ]
         evidence = {d["id"]: d for d in state["docs"]}
-        return {"result": await generate(client, context, evidence, notify)}
+        bounds = {state["args"].after, state["args"].before} - {"00:00", "23:59"}
+        return {"result": await generate(client, context, evidence, notify, bounds)}
 
     graph = StateGraph(State)
     graph.add_node("plan", plan)
