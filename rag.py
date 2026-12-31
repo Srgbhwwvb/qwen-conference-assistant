@@ -456,7 +456,9 @@ async def consult(message, history, talks, rules, notify):
             context[0] = dict(role="system", content=ANSWER + (
                 "\nПовторная формулировка. В прошлом ответе время из вопроса было принято за факт. "
                 "Не повторяй его. Цитируй только часы из документа и поясни пределы известного. "
-                + time_hint(error.__cause__, evidence)))
+                + time_hint(error.__cause__, evidence)
+                + " Ответ дай по-русски в одном или двух коротких предложениях. "
+                "Не описывай проверку источников и не повторяй вывод."))
             response = await generate(client, context, evidence, notify, bounds, retry=False)
         return {"result": response}
 

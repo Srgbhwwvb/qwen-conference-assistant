@@ -45,3 +45,9 @@ def test_recommendation_requires_evidence_and_reason():
         assert not check(dict(row,text=bad),{"id":t})
     assert not check(dict(row,sources=[]),{"id":t})
     assert not check(row,{"id":dict(t,format="онлайн")})
+
+
+def test_language_mix_in_coffee_reply():
+    from check_rewrites import readable
+    assert not readable("В это время кофе будетavailable.")
+    assert readable("Файл PDF можно отправить до 18:00.")
