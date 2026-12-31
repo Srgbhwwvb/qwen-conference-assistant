@@ -397,3 +397,16 @@ def test_prior_talk_is_not_a_fallback_for_an_unrelated_topic(api,monkeypatch):
          line("Нет сведений"))
     answer=api.post("/chat",json=REQUEST|dict(request_id="other",message="А про космонавтику онлайн?")).json()
     assert answer["status"]=="clarify" and not answer["sources"]
+
+
+@pytest.mark.parametrize("stream",[False,True])
+def test_two_recommendations_in_one_paragraph(api,monkeypatch,stream):
+    reason="Первый доклад посвящён формулам. Второй разбирает работу со словарями."
+    stub(monkeypatch,("search",dict(query="доклады про поиск",scope="talks",attendance="онлайн")),
+         line(reason+" Оба требуют приехать в зал.","talk-012","talk-060"))
+    raw=api.post("/chat/stream" if stream else "/chat",json=REQUEST | dict(message="Поиск онлайн"))
+    answer,_=read_response(raw,stream)
+    assert answer["status"]=="answer" and answer["sources"]==["talk-012","talk-060"]
+    assert answer["text"].startswith("1. «Поиск по формулам»")
+    assert "2. «Поиск по двуязычным словарям»" in answer["text"]
+    assert reason in answer["text"] and "требуют приехать" not in raw.text

@@ -144,23 +144,32 @@ UNLIMITED = re.compile(r"\b(?:в любое время|круглосуточн�
 
 
 def recommend(line, evidence):
-    """Формат и расписание берём из данных. Ответ Qwen определяет выбор и обоснование."""
-    if len(line.sources)!=1:
-        raise ValueError("Ожидался один источник на рекомендацию")
-    t=evidence[line.sources[0]]
-    header=venue.describe(t)+"."
-    if t["format"]=="гибрид":
-        header+=" Можно прийти в зал или смотреть онлайн."
-    elif t["format"]=="онлайн":
-        header+=" Доступно только дистанционное участие."
-    else:
-        header+=" Трансляции нет."
-    if PRIVATE.search(header):
-        raise ValueError("Недопустимые метаданные доклада")
+    """Расписание берём из данных, выбор и обоснование — из ответа Qwen."""
+    sources=list(dict.fromkeys(line.sources))
+    if not 1<=len(sources)<=2:
+        raise ValueError("Ожидалось одно или два выступления")
+    headers=[]
+    titles=set()
+    for i,source in enumerate(sources,1):
+        t=evidence[source]
+        header=venue.describe(t)+"."
+        if t["format"]=="гибрид":
+            header+=" Можно прийти в зал или смотреть онлайн."
+        elif t["format"]=="онлайн":
+            header+=" Доступно только дистанционное участие."
+        else:
+            header+=" Трансляции нет."
+        if PRIVATE.search(header):
+            raise ValueError("Недопустимые метаданные доклада")
+        titles.add(t["title"].casefold())
+        headers.append(f"{i}. {header}" if len(sources)>1 else header)
+    # Модель может обосновать пару целиком в одном объекте. Сохраняем порядок
+    # ссылок для продолжения диалога и не приписываем общее объяснение одному докладу.
     reasons=[text for text in re.split(r"(?<=[.!?])\s+",line.text)
              if not LOGISTICS.search(text) and not TIME.search(text)
-             and t["title"].casefold()!=text.strip("«». ").casefold()]
-    return line.model_copy(update={"text":" ".join([header,*reasons])})
+             and text.strip("«». ").casefold() not in titles]
+    parts=["\n".join(headers)," ".join(reasons)]
+    return line.model_copy(update={"sources":sources,"text":"\n".join(parts).strip()})
 
 
 def check_hours(text, facts):
@@ -358,7 +367,9 @@ async def generate(client, context, evidence, notify, bounds=(), *, retry=True, 
         if part is None:
             return
         if formatted:
-            if len(lines)>=2 or set(part.sources).intersection(refs):
+            if len(refs)>=2 or set(part.sources).intersection(refs):
+                return
+            if refs and len(set(part.sources))>1:
                 return
             part=recommend(part,evidence)
         fragment = ("\n" if lines else "") + part.text
