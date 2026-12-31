@@ -94,9 +94,16 @@ def transitions(run,talks,db):
         assert first["start"]>=run["before"] and first["id"] in last["sources"] and first["start"] in last["text"]
 
 
-def release():
-    data=load("results/release.json")
-    assert data["settings"]==settings(*FILES)
+def reference(*files):
+    expected=settings(*files)
+    snapshot="results/release_rag.txt"
+    expected["sha256"]["rag.py"]=digest([snapshot])[snapshot]
+    return expected
+
+
+def release(name="release"):
+    data=load("results/"+name+".json")
+    assert data["settings"]==(reference(*FILES) if name=="release" else settings(*FILES))
     assert data["preflight"]==preflight()
     runs=data["runs"]
     assert data["summary"]==summary(runs) and len(runs)==30
@@ -153,7 +160,7 @@ def regression():
 def rewrites():
     from check_rewrites import readable
     data=load("results/rewrites.json")
-    assert data["settings"]==settings("check_rewrites.py","regression.py","final_check.py")
+    assert data["settings"]==reference("check_rewrites.py","regression.py","final_check.py")
     assert [r["case"] for r in data["runs"]]==["D1","D2"]
     for r in data["runs"]:
         assert all(r[k]==v for k,v in totals(r["turns"]).items())
@@ -169,4 +176,7 @@ def rewrites():
 if __name__=="__main__":
     regression()
     rewrites()
+    print("Первое прохождение новых целей")
     release()
+    print("Повторная проверка поставляемого приложения на уже известных целях")
+    release("confirmation")

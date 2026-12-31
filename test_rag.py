@@ -313,3 +313,27 @@ def test_truncated_plan_never_executes_or_streams(api, monkeypatch):
     assert len(calls)==2 and final["status"]=="clarify" and "ОБОРВАННЫЙ" not in raw.text
     with storage.connect() as db:
         assert not db.execute("SELECT * FROM decisions").fetchall()
+
+
+@pytest.mark.parametrize("stream",[False,True])
+def test_channel_is_rendered_from_program_before_delta(api,monkeypatch,stream):
+    reason="Сравниваются ссылки между научными работами."
+    bad="Приехать в зал обязательно, смотреть онлайн нельзя."
+    stub(monkeypatch,("search",dict(query="Я ищу граф цитирования",scope="talks",attendance="онлайн")),
+         line(reason+" "+bad,"talk-010"))
+    raw=api.post("/chat/stream" if stream else "/chat",json=REQUEST | dict(message="Хочу смотреть из дома."))
+    t,_=read_response(raw,stream)
+    assert t["sources"]==["talk-010"] and reason in t["text"] and bad not in raw.text
+    for part in ["Граф цитирования","Нина Мирова","10:00","зал Д","или смотреть онлайн"]:
+        assert part in t["text"]
+
+
+def test_no_unverified_round_the_clock_access(api,monkeypatch):
+    from rag import check_hours
+    fabricated="Можно заходить в любое время."
+    stub(monkeypatch,("search",dict(query="Тихая комната",scope="rules")),
+         line("Тихая комната у зала Ж. Запись не требуется — "+fabricated,"rule-012"))
+    raw=api.post("/chat/stream",json=REQUEST | dict(message="Нужно записываться в тихую комнату?"))
+    t,_=read_response(raw,True)
+    assert "Запись не требуется." in t["text"] and "у зала Ж" in t["text"] and fabricated not in raw.text
+    assert check_hours(fabricated,"Открыто круглосуточно.")==fabricated
