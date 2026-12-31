@@ -1,0 +1,719 @@
+{
+  "variant": 12,
+  "sha256": {
+    "extra_runs.py": "07f1f448baec12d3a3bba26c0ceaecd93ceb7a5b147c49d5aa83c496d4a4800b",
+    "experiment_api.py": "8ad63c9f6a8be023a622d5127bd78d0dad493209d90987a8aab5e38340403247",
+    "simulator.py": "b5f151e7f7fa3c861ee5624eccc9a1047bce7fec1204bfc5e66868d7bb5171ef",
+    "run_experiment.py": "5b6a6e4e59b560aeda631314fca5f478f994b269b0f1e2263e158aefb29b7b80",
+    "rag.py": "51f4cc2422fcf9584717b5425f9ab7c72052931d3113b063173dee95d28f0036",
+    "registration.py": "2b0c59e39318e2e751cf15223fe38511ec43d81af326eeb68b97a39cd6852472"
+  },
+  "extra": [
+    {
+      "case": "X1",
+      "seed": 42,
+      "version": "A",
+      "stop": "finish",
+      "initial": {
+        "mine": {},
+        "pending": [],
+        "consistent": true
+      },
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "turns": [
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "talk-010",
+            "rule-017",
+            "rule-015"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Доклад «Граф цитирования» читает Нина Мирова, 22 января 2027 года, 10:00–10:45, зал Д (Научная улица, 8, корпус 2), формат — гибрид. Для смены места или формата выберите новое место или трансляцию и нажмите «Подтвердить замену». Очные места ограничены креслами в зале, онлайн — пропускной способностью трансляции; в одном докладе можно участвовать только одним способом.",
+          "user": "привет, можно мне кресло оформить? иду на \"Граф цитирования\" завтра",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 5.3853,
+          "progress_s": 0.003,
+          "delta_s": 5.3833,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1474,
+              "completion": 35,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.672,
+              "tool": "search"
+            },
+            {
+              "role": "assistant",
+              "wait_s": 2.47,
+              "input_leak": false,
+              "prompt": 1118,
+              "completion": 137,
+              "reasoning": 0,
+              "seconds": 2.189
+            }
+          ]
+        },
+        {
+          "route": "SSE",
+          "status": "denied",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "У вас нет такой записи.",
+          "user": "ой я передумала, не надо мне кресло",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 1.321,
+          "seconds": 0.8089,
+          "progress_s": 0.0057,
+          "delta_s": 0.8084,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1612,
+              "completion": 26,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.747,
+              "tool": "registration",
+              "operation": "cancel"
+            }
+          ]
+        }
+      ],
+      "simulator_calls": [
+        {
+          "role": "simulator",
+          "wait_s": 0.509,
+          "input_leak": false,
+          "prompt": 399,
+          "completion": 69,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.268,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 609,
+          "completion": 51,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.156,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.313,
+          "input_leak": false,
+          "prompt": 640,
+          "completion": 27,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.598,
+          "tool": "finish"
+        }
+      ]
+    },
+    {
+      "case": "X2",
+      "seed": 43,
+      "version": "A",
+      "stop": "limit",
+      "initial": {
+        "mine": {},
+        "pending": [],
+        "consistent": true
+      },
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "turns": [
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-006",
+            "rule-017",
+            "rule-009"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "К сожалению, в материалах конференции нет сведений о докладе или событии под названием «Поиск без разметки». Возможно, вы имеете в виду другое мероприятие — уточните название. Что касается удалённого участия в докладах в целом: организаторы присылают ссылку на трансляцию по электронной почте за 20 минут до начала доклада, общедоступных ссылок нет. Все события проходят 22 января 2027 года, время московское. Задать вопрос докладчику через трансляцию можно в чате.",
+          "user": "Подскажите, как подключиться к трансляции «Поиска без разметки» удалённо? Я не смогу прийти в зал.",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 1.418,
+          "seconds": 4.7416,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1481,
+              "completion": 64,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.937,
+              "tool": "search"
+            },
+            {
+              "role": "assistant",
+              "wait_s": 1.658,
+              "input_leak": false,
+              "prompt": 799,
+              "completion": 144,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 2.051
+            }
+          ]
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-003"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Видеозаписи докладов будут опубликованы через неделю после конференции. Обратите внимание: практикумы не записываются.",
+          "user": "Спасибо! А подскажите, когда примерно будет доступна запись доклада для просмотра?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.9084,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1592,
+              "completion": 44,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.804,
+              "tool": "search"
+            },
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 934,
+              "completion": 42,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 1.035
+            }
+          ]
+        },
+        {
+          "route": "REST",
+          "status": "error",
+          "sources": [],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Не удалось прочитать ответ модели. Попробуйте переформулировать вопрос.",
+          "user": "Спасибо, всё понятно! Значит, я participation не требую, запись подожду.",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 2.9192,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1661,
+              "completion": 242,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 2.855,
+              "tool": "search"
+            }
+          ]
+        },
+        {
+          "route": "REST",
+          "status": "clarify",
+          "sources": [],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Уточните, пожалуйста, тему доклада или вопрос о конференции.",
+          "user": "Благодарю за информацию о записи через неделю!",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 1.496,
+          "seconds": 0.5442,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1700,
+              "completion": 15,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.491,
+              "tool": "clarify"
+            }
+          ]
+        },
+        {
+          "route": "REST",
+          "status": "clarify",
+          "sources": [],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Уточните название доклада или имя докладчика.",
+          "user": "Понятно, тогда я откажусь от участия. Спасибо за помощь!",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.244,
+          "seconds": 0.6846,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1638,
+              "completion": 26,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.628,
+              "tool": "registration",
+              "operation": "cancel"
+            }
+          ]
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-003"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Видеозаписи докладов публикуются через неделю после конференции. Обратите внимание: практикумы не записываются.",
+          "user": "Подскажите, когда выйдет запись доклада, если трансляции не будет?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 1.726,
+          "seconds": 3.7315,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1612,
+              "completion": 51,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.017,
+              "tool": "search"
+            },
+            {
+              "role": "assistant",
+              "wait_s": 1.502,
+              "input_leak": false,
+              "prompt": 916,
+              "completion": 42,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 1.113
+            }
+          ]
+        }
+      ],
+      "simulator_calls": [
+        {
+          "role": "simulator",
+          "wait_s": 39.831,
+          "input_leak": false,
+          "prompt": 398,
+          "completion": 83,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.276,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 625,
+          "completion": 56,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.955,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 684,
+          "completion": 46,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.772,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.139,
+          "input_leak": false,
+          "prompt": 732,
+          "completion": 36,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.697,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 1.982,
+          "input_leak": false,
+          "prompt": 769,
+          "completion": 45,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.829,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 39.778,
+          "input_leak": false,
+          "prompt": 810,
+          "completion": 57,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.035,
+          "tool": "send_message"
+        }
+      ]
+    },
+    {
+      "case": "X3",
+      "seed": 44,
+      "version": "A",
+      "stop": "finish",
+      "initial": {
+        "mine": {},
+        "pending": [],
+        "consistent": true
+      },
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "turns": [
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "rule-001"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Бейдж выдают с 09:00 у стойки регистрации в фойе корпуса 2, до турникетов. Назовите фамилию. Для прохода в залы обоих корпусов наденьте бейдж.",
+          "user": "Где бейдж взять?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 2.1619,
+          "progress_s": 0.0193,
+          "delta_s": 2.1598,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1459,
+              "completion": 30,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.627,
+              "tool": "search"
+            },
+            {
+              "role": "assistant",
+              "wait_s": 0.12,
+              "input_leak": false,
+              "prompt": 1113,
+              "completion": 65,
+              "reasoning": 0,
+              "seconds": 1.357
+            }
+          ]
+        },
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "rule-001"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Бейджи начинают выдавать с 09:00 у стойки регистрации в фойе корпуса 2, до турникетов. Для получения назовите свою фамилию.",
+          "user": "А со скольки там начинают выдавать?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 3.9803,
+          "progress_s": 0.0065,
+          "delta_s": 3.9756,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1554,
+              "completion": 44,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.793,
+              "tool": "search"
+            },
+            {
+              "role": "assistant",
+              "wait_s": 1.988,
+              "input_leak": false,
+              "prompt": 847,
+              "completion": 53,
+              "reasoning": 0,
+              "seconds": 1.128
+            }
+          ]
+        },
+        {
+          "route": "SSE",
+          "status": "clarify",
+          "sources": [],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Уточните, пожалуйста, тему доклада или вопрос о конференции.",
+          "user": "Понятно, спасибо большое!",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 1.82,
+          "seconds": 0.5937,
+          "progress_s": 0.017,
+          "delta_s": 0.5932,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1621,
+              "completion": 15,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.535,
+              "tool": "clarify"
+            }
+          ]
+        }
+      ],
+      "simulator_calls": [
+        {
+          "role": "simulator",
+          "wait_s": 0.926,
+          "input_leak": false,
+          "prompt": 399,
+          "completion": 39,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.022,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 521,
+          "completion": 34,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.669,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 1.104,
+          "input_leak": false,
+          "prompt": 582,
+          "completion": 33,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.661,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.525,
+          "input_leak": false,
+          "prompt": 616,
+          "completion": 14,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.425,
+          "tool": "finish"
+        }
+      ]
+    }
+  ]
+}

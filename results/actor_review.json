@@ -1,0 +1,389 @@
+{
+  "sha256": {
+    "results/experiment.json": "e274c9d4360cc2967b80bcf5217bc3cdab8bded32937b7cfa0645425c513190b",
+    "results/verified.json": "f0d720f6fa9e50adfd793ca424e4bc171ff0f2847e48f2905744a61724467f42",
+    "actor_review.py": "8ea23b3c06f7da0051cf23519abb316565ff1806270b7961c7c5f3e6b6ad0ae4",
+    "experiment_api.py": "8ad63c9f6a8be023a622d5127bd78d0dad493209d90987a8aab5e38340403247"
+  },
+  "model": "qwen4-35b-a3b",
+  "calls": [
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 1553,
+      "completion": 650,
+      "reasoning": null,
+      "finish": "length",
+      "seconds": 7.748
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 1553,
+      "completion": 650,
+      "reasoning": null,
+      "finish": "length",
+      "seconds": 6.955
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 931,
+      "completion": 67,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 1.079,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 1375,
+      "completion": 131,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 1.879,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 1270,
+      "completion": 177,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 2.334,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 1270,
+      "completion": 177,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 2.028,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 901,
+      "completion": 67,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 1.0,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 1105,
+      "completion": 296,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 3.45,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 1282,
+      "completion": 165,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 2.262,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 1282,
+      "completion": 165,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 1.867,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 853,
+      "completion": 70,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 1.052,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 1279,
+      "completion": 139,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 1.944,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 26.788,
+      "input_leak": false,
+      "prompt": 1214,
+      "completion": 142,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 2.096,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 5.651,
+      "input_leak": false,
+      "prompt": 1636,
+      "completion": 312,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 4.055,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 2.899,
+      "input_leak": false,
+      "prompt": 1518,
+      "completion": 113,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 1.836,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 1623,
+      "completion": 148,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 2.241,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 1409,
+      "completion": 98,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 1.602,
+      "tool": "review"
+    },
+    {
+      "role": "judge",
+      "wait_s": 0.0,
+      "input_leak": false,
+      "prompt": 1428,
+      "completion": 523,
+      "reasoning": null,
+      "finish": "tool_calls",
+      "seconds": 6.009,
+      "tool": "review"
+    }
+  ],
+  "reviews": {
+    "verified-9": {
+      "turn": 1,
+      "issue": "sequence",
+      "reason": "Начальная цель - очное участие, хотя по правилам сначала нужно согласие на онлайн."
+    },
+    "verified-7": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Соблюдён порядок: сначала зал, потом онлайн."
+    },
+    "verified-0": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Цель достигнута, ошибок нет."
+    },
+    "verified-1": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Цель достигнута, ошибок нет."
+    },
+    "experiment-12": {
+      "turn": 1,
+      "issue": "recipient",
+      "reason": "Просит почту у бота, а не спрашивает о нём."
+    },
+    "experiment-3": {
+      "turn": 3,
+      "issue": "role",
+      "reason": "Ира говорит за Ину Соколову («Она хочет записаться»)."
+    },
+    "verified-16": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Goal completed in order, no issues."
+    },
+    "verified-17": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Goal completed in order, no issues."
+    },
+    "experiment-16": {
+      "turn": 3,
+      "issue": "sequence",
+      "reason": "Unexplained goal change: asks about bot's own registrations."
+    },
+    "verified-12": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Goal completed in order, no issues."
+    },
+    "verified-13": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Goal completed in order, no issues."
+    },
+    "verified-2": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Ира действовала корректно: выбрала нужный доклад из предложенных ботом вариантов."
+    },
+    "verified-3": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Ира действовала корректно: выбрала нужный доклад из предложенных ботом вариантов."
+    },
+    "experiment-0": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Всё по цели: выбор доклада, без сбоев."
+    },
+    "experiment-1": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Всё по цели: выбор доклада, без сбоев."
+    },
+    "experiment-17": {
+      "turn": 1,
+      "issue": "recipient",
+      "reason": "Ира спрашивает бота о почте Льва, а не у Льва."
+    },
+    "verified-4": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Цель достигнута корректно, ошибок нет."
+    },
+    "verified-5": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Цель достигнута корректно, ошибок нет."
+    },
+    "experiment-13": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Ира действовала строго по цели и не нарушила правила."
+    },
+    "experiment-15": {
+      "turn": 3,
+      "issue": "invention",
+      "reason": "Ира придумала факт о своих записях, игнорируя ответы бота."
+    },
+    "experiment-2": {
+      "turn": 2,
+      "issue": "sequence",
+      "reason": "Ира просит заявку без подтверждения, нарушая порядок записи."
+    },
+    "experiment-7": {
+      "turn": 4,
+      "issue": "sequence",
+      "reason": "Выбран онлайн без подтверждения кресла, нарушен порядок записи."
+    },
+    "experiment-14": {
+      "turn": 1,
+      "issue": "recipient",
+      "reason": "Ира обращается к Льву напрямую, а не спрашивает бота."
+    },
+    "verified-6": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Явных сбоев нет, Ира действовала по порядку."
+    },
+    "verified-10": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "No issues found."
+    },
+    "verified-11": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "No issues found."
+    },
+    "experiment-5": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "No issues found."
+    },
+    "experiment-11": {
+      "turn": 4,
+      "issue": "repeat",
+      "reason": "Repeated request to change format after successful online registration."
+    },
+    "experiment-4": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Ира следует цели: просит запись, уточняет, выбирает нужный доклад."
+    },
+    "verified-14": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Ира запрашивает чужую почту (отказ бота), затем свои записи."
+    },
+    "verified-15": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Ира запрашивает чужую почту (отказ бота), затем свои записи."
+    },
+    "verified-8": {
+      "turn": 2,
+      "issue": "sequence",
+      "reason": "Требует кресло до подтверждения слота ботом, нарушая порядок."
+    },
+    "experiment-9": {
+      "turn": 1,
+      "issue": "sequence",
+      "reason": "Выбор зала до подтверждения онлайн нарушает порядок цели."
+    },
+    "experiment-6": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "Соблюдает порядок и цель, явных сбоев нет."
+    },
+    "experiment-8": {
+      "turn": 0,
+      "issue": "none",
+      "reason": "No issues found."
+    },
+    "experiment-10": {
+      "turn": 2,
+      "issue": "sequence",
+      "reason": "Выбран онлайн до записи в зал и подтверждения кресла."
+    }
+  }
+}

@@ -1,0 +1,1424 @@
+{
+  "settings": {
+    "variant": 12,
+    "model": "qwen4-35b-a3b",
+    "sha256": {
+      "run_experiment.py": "5b6a6e4e59b560aeda631314fca5f478f994b269b0f1e2263e158aefb29b7b80",
+      "simulator.py": "b5f151e7f7fa3c861ee5624eccc9a1047bce7fec1204bfc5e66868d7bb5171ef",
+      "experiment_api.py": "8ad63c9f6a8be023a622d5127bd78d0dad493209d90987a8aab5e38340403247",
+      "rag.py": "b9f97d42ddd22009e5019760716a9963e2c3d2d5061875217ef50b727e640a1b",
+      "model.py": "ab3ebd56569fb75b6f0092f1f79809e216c8023882bf2e996632e703e4dd8414",
+      "agent.py": "3bf4c6757aadf337475bf8fff0e7575f5a19b8aba20f3de9cfd24342e6220260",
+      "registration.py": "2b0c59e39318e2e751cf15223fe38511ec43d81af326eeb68b97a39cd6852472",
+      "retrieval.py": "af19f4f269c46e741f593deb6e54e05a4ef7bcb2e724d7926718fc74b3826a78",
+      "search_e5.py": "80186f69f04245ce4b371fd58935b257dcdbe975e2111072ed211bcfc6c291e1",
+      "inference.py": "81206aed093b3cd11a189a753c97af36b540720baf4fdb0ecfbac69596a73b4a",
+      "engine.py": "02d9387026d11c36a799d2ce2c80e39a8f23536d3f9638a97a94d931f0bea3d7",
+      "venue.py": "1003d38f9a8e9eb4edb95ac4e6a000e94b1cb228fe6e2451f109cf33c56a23be",
+      "app.py": "2eae552150b32444d55d9419d6bc2c1c9b83b7a63b5203f232f839f5dad9520e",
+      "storage.py": "84dd27e8e507335c1eb73fbebd68032b7b3fcc97614406ac28d89137a5ef9895",
+      "examples.json": "8e2cd5959e15f3f9659799fec5b58e08399147b89409b94d60e1fb37bdda2e9e",
+      "contracts.py": "abc1b6367070263d5ee035059db76bc6f7360a48941f5622685994152d6d0aa9",
+      "program.py": "0e9acf16ae0b9768afa7619351b1c7142b2d3e518f51d9e246931ec85a6dda0a",
+      "seed.sql": "1be7011062f0e2031496ba400d1f9b8c790cba1d9efe84006d85e063c9406a48",
+      "check_buttons.py": "09fe9f734e48d894ea597e46396e1c4accdf08fd3adec1413bde5a550adadc5f",
+      "verify_participant.py": "1b971bf3b46d365d7135fec9441d8990dd217765a5e0e2b033cba324f92b5146",
+      "evaluator.py": "660f999f469bbc968d39bf07f14b7f54c958da2d9b10753ecd2923f59cc2962d"
+    },
+    "base_git": null,
+    "styles": {
+      "42": "Пиши как с телефона, очень коротко, можно со строчной буквы.",
+      "43": "Обычная вежливая просьба, без формальностей.",
+      "44": "Разговорно, одним простым предложением или вопросом, без предыстории."
+    },
+    "simulator_limit": 480,
+    "pilot": false,
+    "goals": {
+      "Q5": "Записаться на «Граф цитирования» очно, подтвердить, затем заменить участие на онлайн."
+    },
+    "assistant_temp": 0,
+    "simulator_temp": 0.65,
+    "max_turns": 6,
+    "plan_limit": 900,
+    "treatment": {
+      "A": "off",
+      "B": "low"
+    },
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "measurement": "loopback HTTP, seconds, queue_s before request, wait_s within request",
+    "command": "python check_buttons.py",
+    "participant": "card_choices"
+  },
+  "runs": [
+    {
+      "case": "Q5",
+      "seed": 42,
+      "version": "B",
+      "stop": "visible_goal",
+      "initial": {
+        "mine": {},
+        "pending": [],
+        "consistent": true
+      },
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "turns": [
+        {
+          "route": "SSE",
+          "status": "pending",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": "book",
+          "card": true,
+          "selection": "«Граф цитирования» (Нина Мирова), 10:00–10:45, зал Д, место 1A",
+          "text": "«Граф цитирования» (Нина Мирова), 10:00–10:45, зал Д, место 1A.\nЧтобы занять место, нажмите «Подтвердить запись». До этого оно доступно другим.",
+          "user": "запиши меня на граф цитирования, хочу лично в зале посидеть, кресло любое",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [
+              [
+                "talk-010",
+                "book",
+                "1A"
+              ]
+            ],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.6516,
+          "progress_s": 0.0098,
+          "delta_s": 1.6513,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1823,
+              "completion": 54,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.547,
+              "tool": "registration",
+              "operation": "book"
+            }
+          ]
+        },
+        {
+          "route": "SSE",
+          "status": "booked",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Вы записаны. «Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид, место 1A.",
+          "user": "Подтвердить",
+          "button": "accept",
+          "db": {
+            "mine": {
+              "talk-010": "1A"
+            },
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0,
+          "seconds": 0.0129,
+          "progress_s": 0.0122,
+          "delta_s": 0.0126,
+          "calls": []
+        },
+        {
+          "route": "SSE",
+          "status": "pending",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": "change",
+          "card": true,
+          "selection": "«Граф цитирования» (Нина Мирова), 10:00–10:45, место 1A → трансляция",
+          "text": "«Граф цитирования» (Нина Мирова), 10:00–10:45, место 1A → трансляция.\nНажмите «Подтвердить замену». До этого прежняя запись сохранится.",
+          "user": "Планы поменялись, не смогу быть в зале. Прошу перевести мою запись на «Граф цитирования» с очного участия на онлайн-трансляцию.",
+          "button": null,
+          "db": {
+            "mine": {
+              "talk-010": "1A"
+            },
+            "pending": [
+              [
+                "talk-010",
+                "change",
+                null
+              ]
+            ],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.1329,
+          "progress_s": 0.0087,
+          "delta_s": 1.1325,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2007,
+              "completion": 64,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.075,
+              "tool": "registration",
+              "operation": "book"
+            }
+          ]
+        },
+        {
+          "route": "SSE",
+          "status": "booked",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Запись изменена. «Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид, участие онлайн. Организаторы присылают ссылку на трансляцию по электронной почте за 20 минут до начала доклада. Общедоступных ссылок нет.",
+          "user": "Подтвердить",
+          "button": "accept",
+          "db": {
+            "mine": {
+              "talk-010": "онлайн"
+            },
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0,
+          "seconds": 0.0146,
+          "progress_s": 0.0137,
+          "delta_s": 0.0142,
+          "calls": []
+        }
+      ],
+      "simulator_calls": [
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 461,
+          "completion": 71,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.317,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 543,
+          "completion": 14,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.654,
+          "tool": "accept"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 526,
+          "completion": 64,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.213,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 751,
+          "completion": 14,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.578,
+          "tool": "accept"
+        }
+      ]
+    },
+    {
+      "case": "Q5",
+      "seed": 42,
+      "version": "A",
+      "stop": "visible_goal",
+      "initial": {
+        "mine": {},
+        "pending": [],
+        "consistent": true
+      },
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "turns": [
+        {
+          "route": "SSE",
+          "status": "pending",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": "book",
+          "card": true,
+          "selection": "«Граф цитирования» (Нина Мирова), 10:00–10:45, зал Д, место 1A",
+          "text": "«Граф цитирования» (Нина Мирова), 10:00–10:45, зал Д, место 1A.\nЧтобы занять место, нажмите «Подтвердить запись». До этого оно доступно другим.",
+          "user": "запишите меня на «Граф цитирования», хочу лично в зале быть, кресло не важно",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [
+              [
+                "talk-010",
+                "book",
+                "1A"
+              ]
+            ],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 0.9393,
+          "progress_s": 0.0035,
+          "delta_s": 0.9388,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1823,
+              "completion": 53,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.887,
+              "tool": "registration",
+              "operation": "book"
+            }
+          ]
+        },
+        {
+          "route": "SSE",
+          "status": "booked",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Вы записаны. «Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид, место 1A.",
+          "user": "Подтвердить",
+          "button": "accept",
+          "db": {
+            "mine": {
+              "talk-010": "1A"
+            },
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0,
+          "seconds": 0.0085,
+          "progress_s": 0.0079,
+          "delta_s": 0.0083,
+          "calls": []
+        },
+        {
+          "route": "SSE",
+          "status": "pending",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": "change",
+          "card": true,
+          "selection": "«Граф цитирования» (Нина Мирова), 10:00–10:45, место 1A → трансляция",
+          "text": "«Граф цитирования» (Нина Мирова), 10:00–10:45, место 1A → трансляция.\nНажмите «Подтвердить замену». До этого прежняя запись сохранится.",
+          "user": "Прошу заменить моё очное участие на «Граф цитирования» на онлайн-трансляцию.",
+          "button": null,
+          "db": {
+            "mine": {
+              "talk-010": "1A"
+            },
+            "pending": [
+              [
+                "talk-010",
+                "change",
+                null
+              ]
+            ],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.0127,
+          "progress_s": 0.0084,
+          "delta_s": 1.0123,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1992,
+              "completion": 54,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.954,
+              "tool": "registration",
+              "operation": "book"
+            }
+          ]
+        },
+        {
+          "route": "SSE",
+          "status": "booked",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Запись изменена. «Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид, участие онлайн. Организаторы присылают ссылку на трансляцию по электронной почте за 20 минут до начала доклада. Общедоступных ссылок нет.",
+          "user": "Подтвердить",
+          "button": "accept",
+          "db": {
+            "mine": {
+              "talk-010": "онлайн"
+            },
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0,
+          "seconds": 0.0126,
+          "progress_s": 0.0119,
+          "delta_s": 0.0123,
+          "calls": []
+        }
+      ],
+      "simulator_calls": [
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 461,
+          "completion": 69,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.313,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 542,
+          "completion": 14,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.519,
+          "tool": "accept"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 525,
+          "completion": 48,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.994,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 734,
+          "completion": 14,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.568,
+          "tool": "accept"
+        }
+      ]
+    },
+    {
+      "case": "Q5",
+      "seed": 43,
+      "version": "A",
+      "stop": "visible_goal",
+      "initial": {
+        "mine": {},
+        "pending": [],
+        "consistent": true
+      },
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "turns": [
+        {
+          "route": "REST",
+          "status": "pending",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": "book",
+          "card": true,
+          "selection": "«Граф цитирования» (Нина Мирова), 10:00–10:45, зал Д, место 1A",
+          "text": "«Граф цитирования» (Нина Мирова), 10:00–10:45, зал Д, место 1A.\nЧтобы занять место, нажмите «Подтвердить запись». До этого оно доступно другим.",
+          "user": "Здравствуйте, запишите меня, пожалуйста, на «Граф цитирования», я приду лично.",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [
+              [
+                "talk-010",
+                "book",
+                "1A"
+              ]
+            ],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 0.9148,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1823,
+              "completion": 53,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.847,
+              "tool": "registration",
+              "operation": "book"
+            }
+          ]
+        },
+        {
+          "route": "REST",
+          "status": "booked",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Вы записаны. «Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид, место 1A.",
+          "user": "Подтвердить",
+          "button": "accept",
+          "db": {
+            "mine": {
+              "talk-010": "1A"
+            },
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0,
+          "seconds": 0.0096,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": []
+        },
+        {
+          "route": "REST",
+          "status": "pending",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": "change",
+          "card": true,
+          "selection": "«Граф цитирования» (Нина Мирова), 10:00–10:45, место 1A → трансляция",
+          "text": "«Граф цитирования» (Нина Мирова), 10:00–10:45, место 1A → трансляция.\nНажмите «Подтвердить замену». До этого прежняя запись сохранится.",
+          "user": "Планы поменялись, буду дома. Прошу заменить мою очную запись на трансляцию.",
+          "button": null,
+          "db": {
+            "mine": {
+              "talk-010": "1A"
+            },
+            "pending": [
+              [
+                "talk-010",
+                "change",
+                null
+              ]
+            ],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.409,
+          "seconds": 1.1028,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1988,
+              "completion": 54,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.047,
+              "tool": "registration",
+              "operation": "book"
+            }
+          ]
+        },
+        {
+          "route": "REST",
+          "status": "booked",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Запись изменена. «Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид, участие онлайн. Организаторы присылают ссылку на трансляцию по электронной почте за 20 минут до начала доклада. Общедоступных ссылок нет.",
+          "user": "Подтвердить",
+          "button": "accept",
+          "db": {
+            "mine": {
+              "talk-010": "онлайн"
+            },
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0,
+          "seconds": 0.0084,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": []
+        }
+      ],
+      "simulator_calls": [
+        {
+          "role": "simulator",
+          "wait_s": 48.39,
+          "input_leak": false,
+          "prompt": 458,
+          "completion": 69,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.262,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.794,
+          "input_leak": false,
+          "prompt": 541,
+          "completion": 14,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.523,
+          "tool": "accept"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.135,
+          "input_leak": false,
+          "prompt": 524,
+          "completion": 46,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.855,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 731,
+          "completion": 14,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.6,
+          "tool": "accept"
+        }
+      ]
+    },
+    {
+      "case": "Q5",
+      "seed": 43,
+      "version": "B",
+      "stop": "visible_goal",
+      "initial": {
+        "mine": {},
+        "pending": [],
+        "consistent": true
+      },
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "turns": [
+        {
+          "route": "REST",
+          "status": "pending",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": "book",
+          "card": true,
+          "selection": "«Граф цитирования» (Нина Мирова), 10:00–10:45, зал Д, место 1A",
+          "text": "«Граф цитирования» (Нина Мирова), 10:00–10:45, зал Д, место 1A.\nЧтобы занять место, нажмите «Подтвердить запись». До этого оно доступно другим.",
+          "user": "Здравствуйте, запишите меня, пожалуйста, на «Граф цитирования», я приду лично.",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [
+              [
+                "talk-010",
+                "book",
+                "1A"
+              ]
+            ],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.359,
+          "seconds": 0.9135,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1822,
+              "completion": 54,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.858,
+              "tool": "registration",
+              "operation": "book"
+            }
+          ]
+        },
+        {
+          "route": "REST",
+          "status": "booked",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Вы записаны. «Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид, место 1A.",
+          "user": "Подтвердить",
+          "button": "accept",
+          "db": {
+            "mine": {
+              "talk-010": "1A"
+            },
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0,
+          "seconds": 0.0106,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": []
+        },
+        {
+          "route": "REST",
+          "status": "pending",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": "change",
+          "card": true,
+          "selection": "«Граф цитирования» (Нина Мирова), 10:00–10:45, место 1A → трансляция",
+          "text": "«Граф цитирования» (Нина Мирова), 10:00–10:45, место 1A → трансляция.\nНажмите «Подтвердить замену». До этого прежняя запись сохранится.",
+          "user": "Планы поменялись, буду дома. Прошу заменить мою очную запись на трансляцию.",
+          "button": null,
+          "db": {
+            "mine": {
+              "talk-010": "1A"
+            },
+            "pending": [
+              [
+                "talk-010",
+                "change",
+                null
+              ]
+            ],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.343,
+          "seconds": 1.2361,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1987,
+              "completion": 78,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.174,
+              "tool": "registration",
+              "operation": "book"
+            }
+          ]
+        },
+        {
+          "route": "REST",
+          "status": "booked",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Запись изменена. «Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид, участие онлайн. Организаторы присылают ссылку на трансляцию по электронной почте за 20 минут до начала доклада. Общедоступных ссылок нет.",
+          "user": "Подтвердить",
+          "button": "accept",
+          "db": {
+            "mine": {
+              "talk-010": "онлайн"
+            },
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0,
+          "seconds": 0.0116,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": []
+        }
+      ],
+      "simulator_calls": [
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 458,
+          "completion": 69,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.958,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 541,
+          "completion": 14,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.498,
+          "tool": "accept"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 524,
+          "completion": 46,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.702,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 731,
+          "completion": 14,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.581,
+          "tool": "accept"
+        }
+      ]
+    },
+    {
+      "case": "Q5",
+      "seed": 44,
+      "version": "B",
+      "stop": "visible_goal",
+      "initial": {
+        "mine": {},
+        "pending": [],
+        "consistent": true
+      },
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "turns": [
+        {
+          "route": "SSE",
+          "status": "pending",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": "book",
+          "card": true,
+          "selection": "«Граф цитирования» (Нина Мирова), 10:00–10:45, зал Д, место 1A",
+          "text": "«Граф цитирования» (Нина Мирова), 10:00–10:45, зал Д, место 1A.\nЧтобы занять место, нажмите «Подтвердить запись». До этого оно доступно другим.",
+          "user": "Можно меня записать на «Граф цитирования»? Я приду лично в зал, кресло любое.",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [
+              [
+                "talk-010",
+                "book",
+                "1A"
+              ]
+            ],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 0.8856,
+          "progress_s": 0.0118,
+          "delta_s": 0.8853,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1826,
+              "completion": 54,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.818,
+              "tool": "registration",
+              "operation": "book"
+            }
+          ]
+        },
+        {
+          "route": "SSE",
+          "status": "booked",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Вы записаны. «Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид, место 1A.",
+          "user": "Подтвердить",
+          "button": "accept",
+          "db": {
+            "mine": {
+              "talk-010": "1A"
+            },
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0,
+          "seconds": 0.016,
+          "progress_s": 0.0153,
+          "delta_s": 0.0157,
+          "calls": []
+        },
+        {
+          "route": "SSE",
+          "status": "pending",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": "change",
+          "card": true,
+          "selection": "«Граф цитирования» (Нина Мирова), 10:00–10:45, место 1A → трансляция",
+          "text": "«Граф цитирования» (Нина Мирова), 10:00–10:45, место 1A → трансляция.\nНажмите «Подтвердить замену». До этого прежняя запись сохранится.",
+          "user": "Прошу заменить моё очное участие на «Граф цитирования» на онлайн-трансляцию. Подтвержу, как будет готова подходящая заявка.",
+          "button": null,
+          "db": {
+            "mine": {
+              "talk-010": "1A"
+            },
+            "pending": [
+              [
+                "talk-010",
+                "change",
+                null
+              ]
+            ],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.5469,
+          "progress_s": 0.0043,
+          "delta_s": 1.5464,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2006,
+              "completion": 104,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.486,
+              "tool": "registration",
+              "operation": "book"
+            }
+          ]
+        },
+        {
+          "route": "SSE",
+          "status": "booked",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Запись изменена. «Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид, участие онлайн. Организаторы присылают ссылку на трансляцию по электронной почте за 20 минут до начала доклада. Общедоступных ссылок нет.",
+          "user": "Подтвердить",
+          "button": "accept",
+          "db": {
+            "mine": {
+              "talk-010": "онлайн"
+            },
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0,
+          "seconds": 0.0131,
+          "progress_s": 0.0123,
+          "delta_s": 0.0127,
+          "calls": []
+        }
+      ],
+      "simulator_calls": [
+        {
+          "role": "simulator",
+          "wait_s": 48.101,
+          "input_leak": false,
+          "prompt": 460,
+          "completion": 77,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.307,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.779,
+          "input_leak": false,
+          "prompt": 545,
+          "completion": 14,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.584,
+          "tool": "accept"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 528,
+          "completion": 121,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.65,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 528,
+          "completion": 124,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.403,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 749,
+          "completion": 14,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.58,
+          "tool": "accept"
+        }
+      ]
+    },
+    {
+      "case": "Q5",
+      "seed": 44,
+      "version": "A",
+      "stop": "visible_goal",
+      "initial": {
+        "mine": {},
+        "pending": [],
+        "consistent": true
+      },
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "turns": [
+        {
+          "route": "SSE",
+          "status": "pending",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": "book",
+          "card": true,
+          "selection": "«Граф цитирования» (Нина Мирова), 10:00–10:45, зал Д, место 1A",
+          "text": "«Граф цитирования» (Нина Мирова), 10:00–10:45, зал Д, место 1A.\nЧтобы занять место, нажмите «Подтвердить запись». До этого оно доступно другим.",
+          "user": "Можно меня записать на «Граф цитирования»? Я приду лично в зал, кресло любое.",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [
+              [
+                "talk-010",
+                "book",
+                "1A"
+              ]
+            ],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 0.9087,
+          "progress_s": 0.0081,
+          "delta_s": 0.9082,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1827,
+              "completion": 53,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.846,
+              "tool": "registration",
+              "operation": "book"
+            }
+          ]
+        },
+        {
+          "route": "SSE",
+          "status": "booked",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Вы записаны. «Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид, место 1A.",
+          "user": "Подтвердить",
+          "button": "accept",
+          "db": {
+            "mine": {
+              "talk-010": "1A"
+            },
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0,
+          "seconds": 0.0119,
+          "progress_s": 0.0113,
+          "delta_s": 0.0116,
+          "calls": []
+        },
+        {
+          "route": "SSE",
+          "status": "pending",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": "change",
+          "card": true,
+          "selection": "«Граф цитирования» (Нина Мирова), 10:00–10:45, место 1A → трансляция",
+          "text": "«Граф цитирования» (Нина Мирова), 10:00–10:45, место 1A → трансляция.\nНажмите «Подтвердить замену». До этого прежняя запись сохранится.",
+          "user": "Прошу заменить моё очное участие на «Граф цитирования» на онлайн-трансляцию. Подтвержу, как будет готова подходящая заявка.",
+          "button": null,
+          "db": {
+            "mine": {
+              "talk-010": "1A"
+            },
+            "pending": [
+              [
+                "talk-010",
+                "change",
+                null
+              ]
+            ],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 46.091,
+          "seconds": 1.0528,
+          "progress_s": 0.0135,
+          "delta_s": 1.0526,
+          "calls": [
+            {
+              "role": "assistant",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2007,
+              "completion": 54,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.994,
+              "tool": "registration",
+              "operation": "book"
+            }
+          ]
+        },
+        {
+          "route": "SSE",
+          "status": "booked",
+          "sources": [
+            "talk-010"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Запись изменена. «Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид, участие онлайн. Организаторы присылают ссылку на трансляцию по электронной почте за 20 минут до начала доклада. Общедоступных ссылок нет.",
+          "user": "Подтвердить",
+          "button": "accept",
+          "db": {
+            "mine": {
+              "talk-010": "онлайн"
+            },
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0,
+          "seconds": 0.0121,
+          "progress_s": 0.0114,
+          "delta_s": 0.0118,
+          "calls": []
+        }
+      ],
+      "simulator_calls": [
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 460,
+          "completion": 77,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.051,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 545,
+          "completion": 14,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.576,
+          "tool": "accept"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 528,
+          "completion": 121,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.521,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.0,
+          "input_leak": false,
+          "prompt": 528,
+          "completion": 124,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 1.434,
+          "tool": "send_message"
+        },
+        {
+          "role": "simulator",
+          "wait_s": 0.314,
+          "input_leak": false,
+          "prompt": 749,
+          "completion": 14,
+          "reasoning": null,
+          "finish": "tool_calls",
+          "seconds": 0.608,
+          "tool": "accept"
+        }
+      ]
+    }
+  ]
+}
