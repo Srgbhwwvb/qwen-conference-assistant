@@ -125,7 +125,9 @@ ANSWER = """Ты консультант научной конференции. �
 Включай только использованные источники. Если ответа в материалах нет, верни {"sources":[],"text":"Нет сведений"}."""
 MOTIVATION = """Ты консультант научной конференции. Поиск уже отфильтровал доклады по формату и времени.
 По вопросу и тезисам выбери один самый подходящий доклад или максимум два, если просят несколько.
-Сравни конкретную задачу и объект исследования во всех кандидатах. Общей темы недостаточно.
+Кандидаты уже ранжированы по запросу участника. Сначала проверь первый результат.
+Сравни конкретную задачу и объект исследования с исходным вопросом. Общей темы недостаточно.
+Если первый доклад подходит по существу, предпочти его. Не приписывай источникам чужие методы.
 Для каждого дай по-русски одну короткую содержательную причину выбора. Свяжи интерес участника
 с конкретным методом или задачей из тезисов. Сервер сам добавляет название, автора, время,
 место и способ участия. Не пиши их, не обсуждай посещение и запись. Гибрид допускает оба формата.
@@ -203,7 +205,24 @@ def dialogue(message, history):
     return [dict(role="system", content=PLAN), dict(role="user", content=content)]
 
 
-def find(args, talks, rules, previous, allowed=None):
+def original_topic(hits, question, talks, rules, eligible):
+    """Сохранить точное совпадение исходной темы, даже когда Qwen обобщила запрос."""
+    if not question.strip():
+        return hits
+    lexical=retrieve(SearchQuery(query=safe(question)[:500],method="lexical",k=2),
+                     talks,rules,eligible=eligible)
+    if not lexical or (len(lexical)>1 and lexical[0].score<2*lexical[1].score):
+        return hits
+    top=lexical[0]
+    matches=set(terms(question)) & set(terms(top.text))
+    if sum(w.isalpha() and len(w)>=4 for w in matches)<2:
+        return hits
+    # Явное совпадение по нескольким словам. Остальные кандидаты остаются
+    # в порядке гибридного поиска, для уточнений эта эвристика отключена.
+    return [top]+[h for h in hits if h.source!=top.source]
+
+
+def find(args, talks, rules, previous, allowed=None, original=""):
     req = SearchQuery(query=safe(args.query), method="hybrid", k=10)
     eligible = set(rules) if args.scope != "talks" and allowed is None else set()
     if allowed is not None:
@@ -213,6 +232,9 @@ def find(args, talks, rules, previous, allowed=None):
                         if args.after <= row["start"] < args.before
                         and (args.attendance == "любой" or row["format"] in (args.attendance, "гибрид")))
     hits = retrieve(req, talks, rules, eligible=eligible)
+    if (args.attendance!="любой" and not args.follow_up and not args.title
+            and not args.position and original):
+        hits=original_topic(hits,original,talks,rules,eligible)
     candidates = []
     for h in hits:
         if h.source in rules:
@@ -508,7 +530,7 @@ async def consult(message, history, talks, rules, notify):
             allowed = agenda.subset(args, talks, previous)
             if isinstance(allowed, Result):
                 return {"result": allowed}
-        docs = await asyncio.to_thread(find, args, talks, rules, previous, allowed)
+        docs = await asyncio.to_thread(find, args, talks, rules, previous, allowed, message)
         return {"docs": docs} if docs else {"result": MISSING}
 
     async def answer(state):

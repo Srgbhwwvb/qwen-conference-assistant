@@ -354,3 +354,20 @@ def test_comparison_does_not_copy_inserted_material():
     from rag import start_comparison, UnsupportedTime
     evidence={"rule-005":dict(text="Объявление секретного слова, доступ с 12:00.")}
     assert start_comparison(UnsupportedTime({"11:58"},["rule-005"]),evidence) is None
+
+
+def test_original_topic_is_scoped_and_never_uses_reference_ids(api):
+    from rag import original_topic
+    from retrieval import Hit
+    with storage.connect() as db:
+        ts=venue.talks(db)
+    query="Почему клики не всегда показывают релевантность выдачи?"
+    initial=[Hit("talk-009","Пример",1.0),Hit("talk-059","Укороченный фрагмент",0.9)]
+    # Без ограничения времени есть второй близкий кандидат, порядок сохраняется.
+    assert original_topic(initial,query,ts,{},set(ts))==initial
+    eligible={k for k,t in ts.items() if t["start"]>="16:00" and t["format"]!="онлайн"}
+    result=original_topic(initial,query,ts,{},eligible)
+    assert [r.source for r in result]==["talk-059","talk-009"]
+    assert "клики" in result[0].text.lower()
+    assert original_topic(initial[:1],query,ts,{},{"talk-009"})==initial[:1]
+    assert original_topic(initial,"клики",ts,{},set(ts))==initial
