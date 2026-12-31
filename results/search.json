@@ -1,0 +1,708 @@
+{
+  "variant": 12,
+  "dataset_revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+  "sha256": {
+    "agent.py": "bd649ab89df44fcad7dea87a02967083a117c6e1ecafc4656ff056e05966c7d5",
+    "retrieval.py": "af19f4f269c46e741f593deb6e54e05a4ef7bcb2e724d7926718fc74b3826a78",
+    "search_e5.py": "80186f69f04245ce4b371fd58935b257dcdbe975e2111072ed211bcfc6c291e1",
+    "app.py": "2eae552150b32444d55d9419d6bc2c1c9b83b7a63b5203f232f839f5dad9520e",
+    "evaluate_search.py": "ceccdd772720a8f92323be91f432181ed1b61fe93f942b505283925d9fb43da2",
+    "requirements.txt": "5c17af3f725845f833eeae03b6315c59d1003d9324f9731eeb6260f937d5f6b0",
+    "examples.json": "8e2cd5959e15f3f9659799fec5b58e08399147b89409b94d60e1fb37bdda2e9e"
+  },
+  "encoder": "https://huggingface.co/Xenova/multilingual-e5-small/resolve/761b726dd34fb83930e26aab4e9ac3899aa1fa78/",
+  "runtime": "Python 3.12.16, Darwin arm64, CPU",
+  "timing": "FastAPI TestClient POST /search, включая чтение SQLite, без прогрева и сети",
+  "warmup_ms": 2778.13,
+  "summary": {
+    "lexical": {
+      "n": 15,
+      "hit@1": 0.9333333333333333,
+      "hit@5": 0.9333333333333333,
+      "mrr@5": 0.9333333333333333,
+      "mean_ms": 2.0050866666666667,
+      "median_ms": 1.9408
+    },
+    "vector": {
+      "n": 15,
+      "hit@1": 0.7333333333333333,
+      "hit@5": 0.9333333333333333,
+      "mrr@5": 0.8333333333333334,
+      "mean_ms": 4.807113333333334,
+      "median_ms": 4.7531
+    },
+    "hybrid": {
+      "n": 15,
+      "hit@1": 0.9333333333333333,
+      "hit@5": 0.9333333333333333,
+      "mrr@5": 0.9333333333333333,
+      "mean_ms": 4.981573333333333,
+      "median_ms": 4.801
+    }
+  },
+  "rows": [
+    {
+      "query": "Где получить бейдж?",
+      "method": "lexical",
+      "k": 5,
+      "expected": "rule-001",
+      "ids": [
+        "rule-001",
+        "rule-011",
+        "rule-016",
+        "talk-005",
+        "talk-010"
+      ],
+      "rank": 1,
+      "ms": 2.7571
+    },
+    {
+      "query": "Где получить бейдж?",
+      "method": "vector",
+      "k": 5,
+      "expected": "rule-001",
+      "ids": [
+        "rule-001",
+        "rule-016",
+        "rule-011",
+        "rule-002",
+        "talk-003"
+      ],
+      "rank": 1,
+      "ms": 5.5469
+    },
+    {
+      "query": "Где получить бейдж?",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "rule-001",
+      "ids": [
+        "rule-001",
+        "rule-016",
+        "rule-011",
+        "talk-005",
+        "talk-003"
+      ],
+      "rank": 1,
+      "ms": 4.801
+    },
+    {
+      "query": "Выдадут ли ноутбук?",
+      "method": "vector",
+      "k": 5,
+      "expected": "rule-002",
+      "ids": [
+        "rule-002",
+        "talk-011",
+        "talk-014",
+        "talk-009",
+        "rule-011"
+      ],
+      "rank": 1,
+      "ms": 4.7129
+    },
+    {
+      "query": "Выдадут ли ноутбук?",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "rule-002",
+      "ids": [
+        "rule-002",
+        "talk-014",
+        "talk-011",
+        "talk-006",
+        "talk-009"
+      ],
+      "rank": 1,
+      "ms": 4.7648
+    },
+    {
+      "query": "Выдадут ли ноутбук?",
+      "method": "lexical",
+      "k": 5,
+      "expected": "rule-002",
+      "ids": [
+        "rule-002",
+        "talk-006",
+        "talk-014",
+        "talk-033",
+        "talk-003"
+      ],
+      "rank": 1,
+      "ms": 1.9862
+    },
+    {
+      "query": "Можно пересмотреть выступления?",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "rule-003",
+      "ids": [
+        "talk-003",
+        "talk-034",
+        "talk-033",
+        "talk-008",
+        "rule-008"
+      ],
+      "rank": null,
+      "ms": 5.37
+    },
+    {
+      "query": "Можно пересмотреть выступления?",
+      "method": "lexical",
+      "k": 5,
+      "expected": "rule-003",
+      "ids": [
+        "talk-003",
+        "talk-034"
+      ],
+      "rank": null,
+      "ms": 1.8633
+    },
+    {
+      "query": "Можно пересмотреть выступления?",
+      "method": "vector",
+      "k": 5,
+      "expected": "rule-003",
+      "ids": [
+        "talk-033",
+        "talk-003",
+        "talk-008",
+        "rule-008",
+        "rule-017"
+      ],
+      "rank": null,
+      "ms": 4.2755
+    },
+    {
+      "query": "Во сколько кофе?",
+      "method": "lexical",
+      "k": 5,
+      "expected": "rule-005",
+      "ids": [
+        "rule-005"
+      ],
+      "rank": 1,
+      "ms": 2.2419
+    },
+    {
+      "query": "Во сколько кофе?",
+      "method": "vector",
+      "k": 5,
+      "expected": "rule-005",
+      "ids": [
+        "rule-005",
+        "talk-004",
+        "talk-001",
+        "rule-015",
+        "talk-009"
+      ],
+      "rank": 1,
+      "ms": 4.1923
+    },
+    {
+      "query": "Во сколько кофе?",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "rule-005",
+      "ids": [
+        "rule-005",
+        "talk-004",
+        "talk-001",
+        "rule-015",
+        "talk-009"
+      ],
+      "rank": 1,
+      "ms": 4.5
+    },
+    {
+      "query": "Как получить ссылку на трансляцию?",
+      "method": "vector",
+      "k": 5,
+      "expected": "rule-006",
+      "ids": [
+        "rule-008",
+        "rule-006",
+        "rule-017",
+        "rule-009",
+        "rule-016"
+      ],
+      "rank": 2,
+      "ms": 4.3623
+    },
+    {
+      "query": "Как получить ссылку на трансляцию?",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "rule-006",
+      "ids": [
+        "rule-006",
+        "rule-008",
+        "rule-009",
+        "rule-016",
+        "rule-017"
+      ],
+      "rank": 1,
+      "ms": 4.5578
+    },
+    {
+      "query": "Как получить ссылку на трансляцию?",
+      "method": "lexical",
+      "k": 5,
+      "expected": "rule-006",
+      "ids": [
+        "rule-006",
+        "talk-010",
+        "rule-009",
+        "rule-016",
+        "rule-008"
+      ],
+      "rank": 1,
+      "ms": 2.0842
+    },
+    {
+      "query": "Где оставить куртку?",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "rule-014",
+      "ids": [
+        "rule-014",
+        "rule-008",
+        "talk-010",
+        "rule-002",
+        "talk-060"
+      ],
+      "rank": 1,
+      "ms": 4.5464
+    },
+    {
+      "query": "Где оставить куртку?",
+      "method": "lexical",
+      "k": 5,
+      "expected": "rule-014",
+      "ids": [
+        "rule-014",
+        "talk-010",
+        "talk-060"
+      ],
+      "rank": 1,
+      "ms": 1.9323
+    },
+    {
+      "query": "Где оставить куртку?",
+      "method": "vector",
+      "k": 5,
+      "expected": "rule-014",
+      "ids": [
+        "rule-008",
+        "rule-014",
+        "rule-002",
+        "rule-012",
+        "rule-001"
+      ],
+      "rank": 2,
+      "ms": 3.7591
+    },
+    {
+      "query": "У меня нет истории просмотров. Как посоветовать статью?",
+      "method": "lexical",
+      "k": 5,
+      "expected": "talk-014",
+      "ids": [
+        "talk-014",
+        "talk-013",
+        "talk-008",
+        "rule-006",
+        "talk-050"
+      ],
+      "rank": 1,
+      "ms": 2.0438
+    },
+    {
+      "query": "У меня нет истории просмотров. Как посоветовать статью?",
+      "method": "vector",
+      "k": 5,
+      "expected": "talk-014",
+      "ids": [
+        "talk-014",
+        "rule-012",
+        "rule-016",
+        "talk-009",
+        "rule-001"
+      ],
+      "rank": 1,
+      "ms": 5.0587
+    },
+    {
+      "query": "У меня нет истории просмотров. Как посоветовать статью?",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "talk-014",
+      "ids": [
+        "talk-014",
+        "talk-008",
+        "talk-013",
+        "talk-050",
+        "rule-006"
+      ],
+      "rank": 1,
+      "ms": 5.6695
+    },
+    {
+      "query": "Сегментация строк в старых рукописях",
+      "method": "vector",
+      "k": 5,
+      "expected": "talk-006",
+      "ids": [
+        "talk-006",
+        "talk-001",
+        "talk-009",
+        "talk-013",
+        "talk-045"
+      ],
+      "rank": 1,
+      "ms": 4.2694
+    },
+    {
+      "query": "Сегментация строк в старых рукописях",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "talk-006",
+      "ids": [
+        "talk-006",
+        "talk-013",
+        "rule-004",
+        "talk-045",
+        "talk-009"
+      ],
+      "rank": 1,
+      "ms": 5.04
+    },
+    {
+      "query": "Сегментация строк в старых рукописях",
+      "method": "lexical",
+      "k": 5,
+      "expected": "talk-006",
+      "ids": [
+        "talk-006",
+        "rule-004",
+        "talk-013",
+        "talk-100",
+        "talk-045"
+      ],
+      "rank": 1,
+      "ms": 1.8861
+    },
+    {
+      "query": "Поиск по структуре формул LaTeX",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "talk-012",
+      "ids": [
+        "talk-012",
+        "talk-064",
+        "talk-011",
+        "talk-001",
+        "talk-005"
+      ],
+      "rank": 1,
+      "ms": 5.4994
+    },
+    {
+      "query": "Поиск по структуре формул LaTeX",
+      "method": "lexical",
+      "k": 5,
+      "expected": "talk-012",
+      "ids": [
+        "talk-012",
+        "talk-011",
+        "talk-045",
+        "talk-060",
+        "talk-064"
+      ],
+      "rank": 1,
+      "ms": 1.867
+    },
+    {
+      "query": "Поиск по структуре формул LaTeX",
+      "method": "vector",
+      "k": 5,
+      "expected": "talk-012",
+      "ids": [
+        "talk-012",
+        "talk-062",
+        "talk-001",
+        "talk-064",
+        "talk-052"
+      ],
+      "rank": 1,
+      "ms": 4.774
+    },
+    {
+      "query": "PageRank и библиографическое сопряжение",
+      "method": "lexical",
+      "k": 5,
+      "expected": "talk-010",
+      "ids": [
+        "talk-010",
+        "talk-008"
+      ],
+      "rank": 1,
+      "ms": 1.9408
+    },
+    {
+      "query": "PageRank и библиографическое сопряжение",
+      "method": "vector",
+      "k": 5,
+      "expected": "talk-010",
+      "ids": [
+        "talk-010",
+        "talk-011",
+        "talk-001",
+        "talk-018",
+        "talk-002"
+      ],
+      "rank": 1,
+      "ms": 4.7531
+    },
+    {
+      "query": "PageRank и библиографическое сопряжение",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "talk-010",
+      "ids": [
+        "talk-010",
+        "talk-008",
+        "talk-011",
+        "talk-001",
+        "talk-018"
+      ],
+      "rank": 1,
+      "ms": 4.4192
+    },
+    {
+      "query": "Как удалять повторяющиеся части веб-страницы?",
+      "method": "vector",
+      "k": 5,
+      "expected": "talk-009",
+      "ids": [
+        "talk-009",
+        "talk-004",
+        "talk-006",
+        "talk-013",
+        "talk-052"
+      ],
+      "rank": 1,
+      "ms": 4.6075
+    },
+    {
+      "query": "Как удалять повторяющиеся части веб-страницы?",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "talk-009",
+      "ids": [
+        "talk-009",
+        "talk-013",
+        "talk-006",
+        "talk-004",
+        "talk-052"
+      ],
+      "rank": 1,
+      "ms": 5.2032
+    },
+    {
+      "query": "Как удалять повторяющиеся части веб-страницы?",
+      "method": "lexical",
+      "k": 5,
+      "expected": "talk-009",
+      "ids": [
+        "talk-009",
+        "talk-086",
+        "talk-013",
+        "talk-049",
+        "talk-052"
+      ],
+      "rank": 1,
+      "ms": 2.0089
+    },
+    {
+      "query": "У какого метода поиска на оценку влияет длина документа?",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "talk-001",
+      "ids": [
+        "talk-001",
+        "talk-002",
+        "talk-011",
+        "talk-006",
+        "talk-005"
+      ],
+      "rank": 1,
+      "ms": 4.3569
+    },
+    {
+      "query": "У какого метода поиска на оценку влияет длина документа?",
+      "method": "lexical",
+      "k": 5,
+      "expected": "talk-001",
+      "ids": [
+        "talk-001",
+        "talk-011",
+        "talk-002",
+        "talk-067",
+        "talk-065"
+      ],
+      "rank": 1,
+      "ms": 1.7809
+    },
+    {
+      "query": "У какого метода поиска на оценку влияет длина документа?",
+      "method": "vector",
+      "k": 5,
+      "expected": "talk-001",
+      "ids": [
+        "talk-002",
+        "talk-001",
+        "talk-005",
+        "talk-006",
+        "talk-058"
+      ],
+      "rank": 2,
+      "ms": 5.4677
+    },
+    {
+      "query": "Оценка полезности списка с помощью nDCG",
+      "method": "lexical",
+      "k": 5,
+      "expected": "talk-002",
+      "ids": [
+        "talk-002",
+        "talk-097",
+        "talk-080",
+        "talk-079",
+        "talk-065"
+      ],
+      "rank": 1,
+      "ms": 2.0278
+    },
+    {
+      "query": "Оценка полезности списка с помощью nDCG",
+      "method": "vector",
+      "k": 5,
+      "expected": "talk-002",
+      "ids": [
+        "talk-002",
+        "talk-005",
+        "talk-018",
+        "rule-004",
+        "talk-013"
+      ],
+      "rank": 1,
+      "ms": 4.9686
+    },
+    {
+      "query": "Оценка полезности списка с помощью nDCG",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "talk-002",
+      "ids": [
+        "talk-002",
+        "talk-005",
+        "talk-097",
+        "talk-013",
+        "talk-018"
+      ],
+      "rank": 1,
+      "ms": 4.4586
+    },
+    {
+      "query": "Четыре читателя и общий префикс, сколько нужно памяти для ключей и значений?",
+      "method": "vector",
+      "k": 5,
+      "expected": "talk-004",
+      "ids": [
+        "talk-004",
+        "talk-003",
+        "talk-013",
+        "talk-040",
+        "talk-006"
+      ],
+      "rank": 1,
+      "ms": 5.7387
+    },
+    {
+      "query": "Четыре читателя и общий префикс, сколько нужно памяти для ключей и значений?",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "talk-004",
+      "ids": [
+        "talk-004",
+        "talk-003",
+        "talk-009",
+        "talk-013",
+        "talk-007"
+      ],
+      "rank": 1,
+      "ms": 5.8847
+    },
+    {
+      "query": "Четыре читателя и общий префикс, сколько нужно памяти для ключей и значений?",
+      "method": "lexical",
+      "k": 5,
+      "expected": "talk-004",
+      "ids": [
+        "talk-004",
+        "talk-007",
+        "talk-003",
+        "talk-009",
+        "rule-013"
+      ],
+      "rank": 1,
+      "ms": 1.8865
+    },
+    {
+      "query": "Как посчитать объём повторно записанных байтов при слиянии сегментов?",
+      "method": "hybrid",
+      "k": 5,
+      "expected": "talk-013",
+      "ids": [
+        "talk-013",
+        "talk-004",
+        "talk-002",
+        "talk-050",
+        "talk-012"
+      ],
+      "rank": 1,
+      "ms": 5.6521
+    },
+    {
+      "query": "Как посчитать объём повторно записанных байтов при слиянии сегментов?",
+      "method": "lexical",
+      "k": 5,
+      "expected": "talk-013",
+      "ids": [
+        "talk-013",
+        "talk-004",
+        "talk-038",
+        "talk-099",
+        "talk-050"
+      ],
+      "rank": 1,
+      "ms": 1.7695
+    },
+    {
+      "query": "Как посчитать объём повторно записанных байтов при слиянии сегментов?",
+      "method": "vector",
+      "k": 5,
+      "expected": "talk-013",
+      "ids": [
+        "talk-013",
+        "talk-062",
+        "talk-002",
+        "talk-008",
+        "talk-100"
+      ],
+      "rank": 1,
+      "ms": 5.62
+    }
+  ]
+}
