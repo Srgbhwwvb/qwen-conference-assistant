@@ -157,10 +157,19 @@ def regression():
     print("Диагностика",sum(r["passed"] for r in runs),"/",len(runs))
 
 
-def rewrites():
+def clock_answer(text):
+    """Фраза с правильной цифрой и противоположным выводом не проходит."""
+    text=text.casefold().replace("ё","е")
+    return bool("13:15" in text and re.search(r"четыре|\b4\b",text)
+                and re.search("до начала|раньше|подожд|через ",text)
+                and not re.search(r"не успе|опозда|слишком поздно|не хватит времени",text))
+
+
+def rewrites(name="rewrites"):
     from check_rewrites import readable
-    data=load("results/rewrites.json")
-    assert data["settings"]==reference("check_rewrites.py","regression.py","final_check.py")
+    data=load("results/"+name+".json")
+    version=reference if name=="rewrites" else settings
+    assert data["settings"]==version("check_rewrites.py","regression.py","final_check.py")
     assert [r["case"] for r in data["runs"]]==["D1","D2"]
     for r in data["runs"]:
         assert all(r[k]==v for k,v in totals(r["turns"]).items())
@@ -170,12 +179,18 @@ def rewrites():
             assert t["unchanged"]
             if r["passed"]:
                 assert readable(t["text"]) and t["status"]=="answer"
-        print(r["case"],r["passed"],r["issues"])
+        print(name,r["case"],"исходный критерий",r["passed"],r["issues"])
+        if r["case"]=="D2":
+            check=clock_answer(r["turns"][-1]["text"])
+            print("Учитывает интервал и не отрицает возможность дождаться начала",check)
+            if name=="time_final":
+                assert check
 
 
 if __name__=="__main__":
     regression()
     rewrites()
+    rewrites("time_final")
     print("Первое прохождение новых целей")
     release()
     print("Повторная проверка поставляемого приложения на уже известных целях")

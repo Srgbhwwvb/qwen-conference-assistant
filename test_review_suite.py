@@ -66,3 +66,10 @@ def test_log_audit_finds_invalid_denial(bad):
     check_trace(t)
     with pytest.raises(AssertionError):
         check_trace(t|bad)
+
+
+def test_wrong_conclusion_despite_valid_numbers():
+    from audit_release import clock_answer
+    assert clock_answer("Кофе с 13:15. До начала останется 4 мин.")
+    assert not clock_answer("Начало в 13:15. На четыре минуты раньше, поэтому вы не успеете.")
+    assert not clock_answer("Начало в 13:15. Вы опоздаете.")
