@@ -1,0 +1,15 @@
+.venv/
+.env*
+__pycache__/
+*.db*
+.ipynb_checkpoints/
+.pytest_cache/
+*.bundle
+encoder/
+*.onnx
+*.npz
+*.safetensors
+*.gguf
+*.sqlite*
+*.zip
+.DS_Store
