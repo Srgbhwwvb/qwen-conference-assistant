@@ -142,3 +142,54 @@ def test_key_precedence_and_opt_out(monkeypatch):
     monkeypatch.setenv("QWEN_NO_KEYCHAIN", "1")
     with pytest.raises(RuntimeError, match="QWEN_API_KEY"):
         model.api_key()
+
+
+@pytest.mark.parametrize("stream", [False, True])
+def test_time_conflict_has_evidence(api, monkeypatch, stream):
+    calls = stub(monkeypatch, ("search", dict(query="Выступления", scope="talks",
+                                              after="23:00", attendance="онлайн")))
+    response = api.post("/chat/stream" if stream else "/chat", json=REQUEST | dict(message="Онлайн с 23:00"))
+    result, _ = read_response(response, stream)
+    assert len(calls) == 1 and result["status"] == "clarify"
+    assert "23:00" in result["text"] and "17:20" in result["text"]
+    assert result["sources"] == ["talk-060"]
+
+
+def test_format_conflict_and_complete_section(api, monkeypatch):
+    stub(monkeypatch, ("search", dict(query="Поиск", scope="talks", list_track=True, track="Поиск")))
+    result = api.post("/chat", json=REQUEST | dict(message="Все доклады секции поиска")).json()
+    with storage.connect() as db:
+        rows = [t for t in venue.talks(db).values() if t["track"] == "Поиск"]
+    assert len(rows) > 10 and set(result["sources"]) == {t["id"] for t in rows}
+    assert all(t["speaker"] in result["text"] for t in rows)
+    stub(monkeypatch, ("search", dict(query="Первый онлайн", position=1, attendance="онлайн")))
+    result = api.post("/chat", json=REQUEST | dict(message="А первый онлайн?", request_id="2")).json()
+    assert result["status"] == "clarify" and "онлайн" in result["text"] and "очно" in result["text"]
+    assert result["sources"] == ["talk-001"]
+
+
+def test_empty_interval_between_sessions(api, monkeypatch):
+    stub(monkeypatch, ("search", dict(query="Любой", scope="talks", after="09:55",
+                                     before="09:59", attendance="онлайн", track="Поиск")))
+    result = api.post("/chat", json=REQUEST).json()
+    assert "нельзя посетить онлайн" in result["text"] and "10:00" in result["text"]
+    assert result["sources"] == ["talk-001", "talk-010"]
+
+
+def test_followup_does_not_cite_discarded_talk(api, monkeypatch):
+    stub(monkeypatch, ("search", dict(query="Поиск без разметки", scope="talks")),
+         line("Поиск без разметки", "talk-001"))
+    api.post("/chat", json=REQUEST | dict(message="Что послушать про поиск?"))
+    calls = stub(monkeypatch, ("search", dict(query="Поиск по формулам", scope="talks",
+                                              follow_up=True, attendance="онлайн")),
+                 line("Поиск по формулам", "talk-012"))
+    response = api.post("/chat", json=REQUEST | dict(request_id="again", message="Только онлайн")).json()
+    assert response["sources"] == ["talk-012"]
+    assert "talk-001" in str(calls[0]["messages"]) and "talk-001" not in str(calls[-1]["messages"])
+    assert "Что послушать про поиск?" in str(calls[-1]["messages"])
+
+
+def test_recover_exact_reference_without_guessing_duplicate():
+    docs = {"a": {"title": "Первый"}, "b": {"title": "Второй"},
+            "c": {"title": "Другой"}, "d": {"title": "Другой"}}
+    assert validated(line("«Первый» и «Второй», «Другой»", "a"), docs).sources == ["a", "b"]
