@@ -270,3 +270,26 @@ def test_coffee_verifier_rejects_lost_user_time():
     assert coffee_comparison("Кофе в 13:15, нужно будет подождать четыре минуты.")
     assert not coffee_comparison("Вы не указали конкретное время. В 13:15 или позже успеете.")
     assert not coffee_comparison("Начало в 13:15.")
+
+
+@pytest.mark.parametrize("next_action,status", [("load","answer"),("book","clarify"),("cancel","clarify")])
+def test_two_calls_discarded_before_replanning(api, monkeypatch, next_action, status):
+    import inference
+    title="Граф цитирования"
+    calls=stub(monkeypatch, SEARCH, ("registration", dict(action=next_action,title=title,seat="2A")))
+    ask=inference.request
+
+    async def ambiguous(*args,**kwargs):
+        result=await ask(*args,**kwargs)
+        if len(calls)==1:
+            tools=result.choices[0].message.tool_calls
+            tools.append(SimpleNamespace(function=SimpleNamespace(
+                name="registration",arguments=json.dumps(dict(action="load",title=title)))))
+        return result
+
+    monkeypatch.setattr(inference,"request",ambiguous)
+    row=api.post("/chat",json=REQUEST | dict(message="Покажи загрузку «Граф цитирования»"),
+                 headers={"Authorization":"Bearer demo-staff"}).json()
+    assert len(calls)==2 and not row["token"] and row["status"]==status
+    with storage.connect() as db:
+        assert not db.execute("SELECT * FROM decisions").fetchall()

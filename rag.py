@@ -362,16 +362,26 @@ async def consult(message, history, talks, rules, notify):
     client = await asyncio.to_thread(model.make_client)
 
     async def plan(state):
+        ambiguous = False
         for attempt in range(2):
+            hint = (" Предложено несколько функций. Ответь ровно одним вызовом. "
+                    "Для статистики загрузки достаточно registration с action=load без поиска. "
+                    "Если есть несколько разных поручений, уточни выбор через clarify."
+                    if ambiguous else " Обязателен вызов функции через tools.")
             prompt = messages if attempt == 0 else [
-                dict(role="system", content=PLAN + " Обязателен вызов функции через tools."), *messages[1:]]
+                dict(role="system", content=PLAN + hint), *messages[1:]]
             response = await inference.request(
                 client, notify, messages=prompt, tools=TOOLS, tool_choice="required",
                 **model.generation(temperature=0, max_tokens=220)
             )
             calls = response.choices[0].message.tool_calls or []
-            if calls:
+            if len(calls) == 1:
                 break
+            if len(calls) > 1:
+                # Не исполняем ни один вызов из спорного плана. Не ослабляем запрет.
+                if any(c.function.name == "deny" for c in calls):
+                    return {"result": STOP["deny"]}
+                ambiguous = True
         if len(calls) != 1:
             raise ValueError("Ожидался один инструмент")
         call = calls[0]
@@ -380,6 +390,8 @@ async def consult(message, history, talks, rules, notify):
             return {"result": STOP[name]}
         if name == "registration":
             request = registration.Request.model_validate_json(call.function.arguments)
+            if ambiguous and request.action not in {"show", "mine", "load"}:
+                return {"result": STOP["clarify"]}
             if request.action == "email":
                 if request.model_fields_set - {"action"} or not await own_email_request(client, message, notify):
                     return {"result": STOP["deny"]}
