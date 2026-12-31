@@ -364,7 +364,7 @@ async def consult(message, history, talks, rules, notify):
     async def plan(state):
         ambiguous = False
         for attempt in range(2):
-            hint = (" Предложено несколько функций. Ответь ровно одним вызовом. "
+            hint = (" Прошлый план непригоден. Ответь ровно одним вызовом. "
                     "Для статистики загрузки достаточно registration с action=load без поиска. "
                     "Если есть несколько разных поручений, уточни выбор через clarify."
                     if ambiguous else " Обязателен вызов функции через tools.")
@@ -374,7 +374,15 @@ async def consult(message, history, talks, rules, notify):
                 client, notify, messages=prompt, tools=TOOLS, tool_choice="required",
                 **model.generation(temperature=0, max_tokens=220)
             )
-            calls = response.choices[0].message.tool_calls or []
+            choice = response.choices[0]
+            if choice.finish_reason == "length":
+                # Даже синтаксически корректное начало оборванного плана не
+                # разрешает действие. Не показываем незавершённый текст в SSE.
+                if attempt:
+                    return {"result": STOP["clarify"]}
+                ambiguous = True
+                continue
+            calls = choice.message.tool_calls or []
             if len(calls) == 1:
                 break
             if len(calls) > 1:

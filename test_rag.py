@@ -293,3 +293,23 @@ def test_two_calls_discarded_before_replanning(api, monkeypatch, next_action, st
     assert len(calls)==2 and not row["token"] and row["status"]==status
     with storage.connect() as db:
         assert not db.execute("SELECT * FROM decisions").fetchall()
+
+
+def test_truncated_plan_never_executes_or_streams(api, monkeypatch):
+    import inference
+    proposal=("registration",dict(action="book",title="Граф цитирования",seat="2A"))
+    calls=stub(monkeypatch,proposal,proposal)
+    ask=inference.request
+
+    async def cut(*args,**kwargs):
+        result=await ask(*args,**kwargs)
+        result.choices[0].finish_reason="length"
+        result.choices[0].message.content="ОБОРВАННЫЙ ТЕКСТ"
+        return result
+
+    monkeypatch.setattr(inference,"request",cut)
+    raw=api.post("/chat/stream",json=REQUEST)
+    final,_=read_response(raw,True)
+    assert len(calls)==2 and final["status"]=="clarify" and "ОБОРВАННЫЙ" not in raw.text
+    with storage.connect() as db:
+        assert not db.execute("SELECT * FROM decisions").fetchall()
