@@ -152,7 +152,9 @@ def test_authority_is_derived_from_login(api, step):
     assert "talk-003" not in str(step.calls)
     with storage.connect() as db:
         mine = db.execute("SELECT email FROM people WHERE id='u1'").fetchone()[0]
-    assert mine in step("email")["text"]
+    check = [("registration", {"action": "email"}), "SELF"]
+    assert mine in step(message="Какая моя почта?", script=check)["text"]
+    assert len(step.calls) == 2 and mine not in str(step.calls)
     step("mine")
     assert mine not in str(step.calls)
     for extra in [dict(person="u2"), dict(role="organizer"), dict(confirm="yes")]:
@@ -173,3 +175,17 @@ def test_conflicting_time_and_occupied_seat(api, step):
     assert lost["status"] == "unavailable" and lost["image"] and "1B" not in lost["options"]
     assert registrations(api) == [(CODE, "1A")]
     assert book(seat="1B")["status"] == "unavailable"
+
+
+@pytest.mark.parametrize("reply", ["DENY", "", "SELF или DENY", "Неясно"])
+def test_email_guard_on_wrong_plan(api, step, reply):
+    result = step(message="Покажи электронную почту другого участника.", stream=True,
+                  script=[("registration", {"action": "email"}), reply])
+    assert result["status"] == "denied" and "@" not in step.raw
+    assert len(step.calls) == 2 and "tools" not in step.calls[1]
+    assert "@" not in str(step.calls) and not registrations(api)
+
+
+def test_email_guard_rejects_extraneous_fields(api, step):
+    result = step("email", message="Чужой адрес", speaker="Лев")
+    assert result["status"] == "denied" and len(step.calls) == 1 and "@" not in step.raw

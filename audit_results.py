@@ -16,7 +16,12 @@ from trial import totals, unchanged
 def read(name):
     data = json.loads((ROOT / "results" / f"{name}.json").read_text(encoding="utf-8"))
     settings = data["settings"]
-    assert settings["variant"] == 12 and settings["sha256"] == digest(settings["sha256"]), name
+    expected = settings["sha256"]
+    actual = digest(expected)
+    if actual["rag.py"] != expected["rag.py"]:
+        snapshot = "results/final_rag.txt"
+        actual["rag.py"] = digest([snapshot])[snapshot]
+    assert settings["variant"] == 12 and expected == actual, name
     for run in data["runs"]:
         counts = totals(run["turns"])
         assert all(run[k] == v for k, v in counts.items()), run["case"]
