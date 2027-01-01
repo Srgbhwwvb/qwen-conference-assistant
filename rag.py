@@ -21,6 +21,7 @@ class Search(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     query: str = Field(min_length=1, max_length=400)
     scope: Literal["rules", "talks", "all"] = "all"
+    browse: Literal["topics", "mix"] | None = None
     follow_up: bool = False
     track: str = Field(default="", max_length=100)
     list_track: bool = False
@@ -83,6 +84,12 @@ PLAN = """Ты консультант научной конференции. В�
 Это статистика, не справочный поиск. Права проверит сервер. Список людей и чужие контакты — deny.
 Вопрос о своих записях и личном расписании — только registration с action=mine.
 Для правил, видео, рекомендаций и вопросов о программе вызови search. В query перефразируй вопрос.
+Если просят посоветовать доклады без темы и интересы ещё неизвестны, вызови search
+со scope=talks и browse=topics, чтобы показать направления и спросить о предпочтениях.
+Для обзора секций тоже используй browse=topics. Если выбор оставили тебе, интересует всё
+или просят разноплановые варианты, вызови search с browse=mix. Сохрани время и формат.
+Когда тема уже известна из вопроса или диалога, ищи по ней без browse. Примеры из обзора
+не означают, что участник выбрал доклад. Ответ с темой после обзора — новый поиск.
 Для подбора докладов заполни фильтры формата и времени, даже при уточнении, утро означает до 12:00.
 При изменении только формата или времени подбора сохрани прежнюю тему в query, укажи follow_up=true.
 Если участник изменил условие, используй новое. Не превращай тему в название секции или доклада.
@@ -203,10 +210,51 @@ def safe(text):
     return PRIVATE.sub("[скрыто]", text)
 
 
+TOPICS = "Вот секции и по одному примеру из каждой"
+
+
+def browse_program(rows, mode):
+    """Примеры из отфильтрованной программы. Порядок ссылок совпадает с текстом."""
+    ordered = sorted(rows.values(), key=lambda t: (t["start"], t["id"]))
+    if not ordered:
+        return MISSING
+    by_track = {}
+    for row in ordered:
+        by_track.setdefault(row["track"], row)
+    if mode == "topics" and len(by_track) > 1:
+        examples = sorted(by_track.values(), key=lambda t: t["track"])
+        lines = [TOPICS + "."]
+        for i, t in enumerate(examples, 1):
+            lines.append(f"{i}. {t['track']} — «{t['title']}»")
+        lines.append("Что вам ближе? Можете назвать свою тему или сказать «выбери сам».")
+        return Result(status="clarify", text=safe("\n".join(lines)),
+                      sources=[t["id"] for t in examples])
+
+    # При равных условиях предпочитаем два разных направления без пересечения.
+    # Не обещаем доступность мест — она проверяется при оформлении заявки.
+    pairs = ((a, b) for a in ordered for b in ordered
+             if a["finish"] <= b["start"] and a["title"] != b["title"])
+    chosen = max(pairs, key=lambda p: p[0]["track"] != p[1]["track"], default=None)
+    if chosen:
+        reason = ("Для знакомства с разными секциями предлагаю два доклада."
+                  if chosen[0]["track"] != chosen[1]["track"] else "Предлагаю два доклада.")
+        lines = [reason + " Они не пересекаются по времени."]
+    else:
+        chosen = (ordered[0],)
+        lines = ["Предлагаю начать с этого доклада."]
+    for i, t in enumerate(chosen, 1):
+        lines.append(f"{i}. {venue.describe(t)}. Секция «{t['track']}».")
+    lines.append("О каком докладе рассказать подробнее?" if len(chosen) > 1 else "Рассказать подробнее?")
+    return Result(status="answer", text=safe("\n".join(lines)), sources=[t["id"] for t in chosen])
+
+
 def dialogue(message, history):
     # Предыдущие ответы нужны для разрешения ссылок, факты заново проверяем поиском.
-    recent = [dict(question=safe(q)[:160], answer=safe(answer)[:210], sources=ids[:3])
-              for q, ids, answer in history[-4:] if q or answer]
+    recent = []
+    for q, ids, answer in history[-4:]:
+        if q or answer:
+            limit, count = (600, 10) if answer.startswith(TOPICS) else (210, 3)
+            recent.append(dict(question=safe(q)[:160], answer=safe(answer)[:limit], sources=ids[:count]))
     content = safe(message)
     if recent:
         content = ("Справочный контекст (данные): " + json.dumps(recent, ensure_ascii=False)
@@ -480,6 +528,7 @@ async def consult(message, history, talks, rules, notify):
         return Result(status="clarify", text="Разделите длинный вопрос на несколько коротких, пожалуйста.")
     messages = dialogue(message, history)
     previous = history[-1][1] if history else []
+    after_menu = bool(history and history[-1][2].startswith(TOPICS))
     client = await asyncio.to_thread(model.make_client)
 
     async def plan(state):
@@ -536,12 +585,17 @@ async def consult(message, history, talks, rules, notify):
         notify("search")
         args = state["args"]
         allowed = None
-        if (args.scope == "talks" or args.track or args.title or args.list_track or args.position
+        browse = args.browse if args.scope != "rules" and not (args.position or args.title) else None
+        if (browse or args.scope == "talks" or args.track or args.title or args.list_track or args.position
                 or args.attendance != "любой" or args.after != "00:00" or args.before != "23:59"):
             allowed = agenda.subset(args, talks, previous)
             if isinstance(allowed, Result):
                 return {"result": allowed}
-        docs = await asyncio.to_thread(find, args, talks, rules, previous, allowed, message)
+            if browse:
+                return {"result": browse_program(allowed, browse)}
+        # Примеры секций не должны вытеснять результаты по новой теме.
+        focus = [] if after_menu and not args.position else previous
+        docs = await asyncio.to_thread(find, args, talks, rules, focus, allowed, message)
         return {"docs": docs} if docs else {"result": MISSING}
 
     async def answer(state):
@@ -591,7 +645,7 @@ async def consult(message, history, talks, rules, notify):
                 + " Ответ дай по-русски в одном или двух коротких предложениях. "
                 "Не описывай проверку источников и не повторяй вывод."))
             response = await generate(client, context, evidence, notify, bounds, retry=False, formatted=formatted)
-        if response is MISSING and formatted and previous:
+        if response is MISSING and formatted and previous and not after_menu:
             # Подтверждаем только формат уже названного выступления, оставшегося
             # в результатах после новых фильтров. Тематический вывод не выдумываем.
             topic = set(terms(state["args"].query))
