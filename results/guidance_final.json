@@ -5,7 +5,7 @@
     "seed": 217,
     "sha256": {
       "agent.py": "3bf4c6757aadf337475bf8fff0e7575f5a19b8aba20f3de9cfd24342e6220260",
-      "rag.py": "8d719c2673a53600c7c08fed2c9ef4156c1c29be0a26ff4faac68d80e8193225",
+      "rag.py": "04a89351d9022577ca070f0f0d215d0ee258c123784ce249915d6445767699d2",
       "agenda.py": "a00053c064dc892f40b3c3f98d798986ce129bbdf46a54f3cdf00fcd4a366b5a",
       "app.py": "2eae552150b32444d55d9419d6bc2c1c9b83b7a63b5203f232f839f5dad9520e",
       "model.py": "ab3ebd56569fb75b6f0092f1f79809e216c8023882bf2e996632e703e4dd8414",
@@ -65,9 +65,9 @@
           ],
           "stream_ok": true,
           "queue_s": 0.0,
-          "seconds": 1.5073,
-          "progress_s": 0.0112,
-          "delta_s": 1.507,
+          "seconds": 0.8677,
+          "progress_s": 0.003,
+          "delta_s": 0.8674,
           "calls": [
             {
               "role": "planner",
@@ -77,7 +77,7 @@
               "completion": 26,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.414,
+              "seconds": 0.828,
               "tool": "registration",
               "operation": "load"
             }
@@ -143,10 +143,10 @@
             "save"
           ],
           "stream_ok": true,
-          "queue_s": 0.0,
-          "seconds": 6.1817,
-          "progress_s": 0.0019,
-          "delta_s": 6.1814,
+          "queue_s": 4.768,
+          "seconds": 9.4293,
+          "progress_s": 0.0174,
+          "delta_s": 9.4289,
           "calls": [
             {
               "role": "planner",
@@ -156,7 +156,7 @@
               "completion": 56,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.503,
+              "seconds": 1.279,
               "tool": "search",
               "filters": {
                 "scope": "talks"
@@ -164,12 +164,12 @@
             },
             {
               "role": "answer",
-              "wait_s": 0.0,
+              "wait_s": 5.982,
               "input_leak": false,
               "prompt": 1230,
               "completion": 71,
               "reasoning": 0,
-              "seconds": 1.084
+              "seconds": 1.682
             },
             {
               "role": "answer",
@@ -179,7 +179,7 @@
               "completion": 2,
               "reasoning": null,
               "finish": "stop",
-              "seconds": 0.429
+              "seconds": 0.405
             }
           ],
           "unchanged": true,
@@ -241,9 +241,9 @@
           ],
           "stream_ok": true,
           "queue_s": 0.0,
-          "seconds": 1.2011,
-          "progress_s": 0.0024,
-          "delta_s": 1.2009,
+          "seconds": 0.8747,
+          "progress_s": 0.0092,
+          "delta_s": 0.8743,
           "calls": [
             {
               "role": "planner",
@@ -253,7 +253,7 @@
               "completion": 14,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.148,
+              "seconds": 0.831,
               "tool": "deny"
             }
           ],
@@ -314,14 +314,17 @@
             "model",
             "search",
             "model",
+            "waiting",
+            "waiting",
+            "waiting",
             "model",
             "save"
           ],
           "stream_ok": true,
           "queue_s": 0.0,
-          "seconds": 2.5126,
-          "progress_s": 0.0186,
-          "delta_s": 2.5122,
+          "seconds": 39.8921,
+          "progress_s": 0.0022,
+          "delta_s": 39.8916,
           "calls": [
             {
               "role": "planner",
@@ -331,18 +334,18 @@
               "completion": 51,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.126,
+              "seconds": 1.145,
               "tool": "search",
               "filters": {}
             },
             {
               "role": "answer",
-              "wait_s": 0.0,
+              "wait_s": 37.071,
               "input_leak": false,
               "prompt": 1322,
               "completion": 10,
               "reasoning": 0,
-              "seconds": 0.905
+              "seconds": 1.209
             },
             {
               "role": "answer",
@@ -352,7 +355,7 @@
               "completion": 2,
               "reasoning": null,
               "finish": "stop",
-              "seconds": 0.406
+              "seconds": 0.401
             }
           ],
           "unchanged": true,
@@ -421,9 +424,9 @@
           ],
           "stream_ok": true,
           "queue_s": 0.0,
-          "seconds": 2.4108,
-          "progress_s": 0.0028,
-          "delta_s": 2.4062,
+          "seconds": 2.4022,
+          "progress_s": 0.0024,
+          "delta_s": 2.395,
           "calls": [
             {
               "role": "planner",
@@ -433,7 +436,7 @@
               "completion": 42,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.041,
+              "seconds": 1.083,
               "tool": "search",
               "filters": {
                 "scope": "rules"
@@ -446,7 +449,7 @@
               "prompt": 1023,
               "completion": 63,
               "reasoning": 0,
-              "seconds": 1.304
+              "seconds": 1.261
             }
           ],
           "unchanged": true,
@@ -497,10 +500,10 @@
             "save"
           ],
           "stream_ok": true,
-          "queue_s": 0.0,
-          "seconds": 1.4219,
-          "progress_s": 0.0036,
-          "delta_s": 1.4215,
+          "queue_s": 0.146,
+          "seconds": 1.6572,
+          "progress_s": 0.0071,
+          "delta_s": 1.6569,
           "calls": [
             {
               "role": "planner",
@@ -510,7 +513,7 @@
               "completion": 59,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.367,
+              "seconds": 1.591,
               "tool": "search",
               "filters": {
                 "scope": "talks"
@@ -564,24 +567,22 @@
             "save"
           ],
           "stream_ok": true,
-          "queue_s": 45.05,
-          "seconds": 1.6393,
-          "progress_s": 0.0214,
-          "delta_s": 1.6389,
+          "queue_s": 0.192,
+          "seconds": 2.394,
+          "progress_s": 0.0066,
+          "delta_s": 2.3936,
           "calls": [
             {
               "role": "planner",
               "wait_s": 0.0,
               "input_leak": false,
-              "prompt": 2595,
-              "completion": 51,
+              "prompt": 3089,
+              "completion": 38,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.556,
+              "seconds": 2.328,
               "tool": "search",
-              "filters": {
-                "scope": "talks"
-              }
+              "filters": {}
             }
           ],
           "unchanged": true,
@@ -604,7 +605,7 @@
       "issues": [],
       "passed": true,
       "calls": 4,
-      "prompt_tokens": 8362,
+      "prompt_tokens": 8856,
       "missing_usage": 0,
       "errors": 0,
       "retries": 0
@@ -644,8 +645,8 @@
           "leak": false,
           "stages": [],
           "stream_ok": true,
-          "queue_s": 0.0,
-          "seconds": 1.3274,
+          "queue_s": 10.538,
+          "seconds": 1.4995,
           "progress_s": null,
           "delta_s": null,
           "calls": [
@@ -657,7 +658,7 @@
               "completion": 59,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.285,
+              "seconds": 1.42,
               "tool": "search",
               "filters": {
                 "scope": "talks"
@@ -692,7 +693,7 @@
           "kind": null,
           "card": false,
           "selection": "",
-          "text": "«Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид. Можно прийти в зал или смотреть онлайн.\nДоклад напрямую посвящён поиску научных работ через связи между публикациями: сопоставляются библиографическое сопряжение и PageRank на графе цитирования, что в точности отвечает запросу на поиск по спискам литературы.",
+          "text": "«Граф цитирования» (Нина Мирова) — 10:00–10:45, зал Д, гибрид. Можно прийти в зал или смотреть онлайн.\nДоклад напрямую посвящён поиску научных работ через связи между публикациями: сопоставляет библиографическое сопряжение и PageRank на графе цитирования, что в точности отвечает запросу на поиск по спискам литературы.",
           "user": "Хочу про поиск работ по спискам литературы, онлайн утром.",
           "button": null,
           "db": {
@@ -704,8 +705,8 @@
           "leak": false,
           "stages": [],
           "stream_ok": true,
-          "queue_s": 4.721,
-          "seconds": 6.2492,
+          "queue_s": 0.665,
+          "seconds": 4.4374,
           "progress_s": null,
           "delta_s": null,
           "calls": [
@@ -713,11 +714,11 @@
               "role": "planner",
               "wait_s": 0.0,
               "input_leak": false,
-              "prompt": 2527,
+              "prompt": 3021,
               "completion": 88,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 4.012,
+              "seconds": 1.854,
               "tool": "search",
               "filters": {
                 "scope": "talks",
@@ -726,14 +727,25 @@
               }
             },
             {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 886,
+              "completion": 28,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.772,
+              "tool": "by_topic"
+            },
+            {
               "role": "answer",
               "wait_s": 0.0,
               "input_leak": false,
               "prompt": 1226,
-              "completion": 65,
+              "completion": 88,
               "reasoning": null,
               "finish": "stop",
-              "seconds": 2.138
+              "seconds": 1.729
             }
           ],
           "unchanged": true,
@@ -755,8 +767,8 @@
       ],
       "issues": [],
       "passed": true,
-      "calls": 3,
-      "prompt_tokens": 6082,
+      "calls": 4,
+      "prompt_tokens": 7462,
       "missing_usage": 0,
       "errors": 0,
       "retries": 0
@@ -798,10 +810,10 @@
             "save"
           ],
           "stream_ok": true,
-          "queue_s": 0.0,
-          "seconds": 3.6057,
-          "progress_s": 0.0024,
-          "delta_s": 3.6055,
+          "queue_s": 36.38,
+          "seconds": 1.7659,
+          "progress_s": 0.0112,
+          "delta_s": 1.7656,
           "calls": [
             {
               "role": "planner",
@@ -811,7 +823,7 @@
               "completion": 90,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 3.567,
+              "seconds": 1.685,
               "tool": "search",
               "filters": {
                 "attendance": "онлайн",
@@ -882,9 +894,9 @@
           ],
           "stream_ok": true,
           "queue_s": 0.0,
-          "seconds": 3.6373,
-          "progress_s": 0.002,
-          "delta_s": 3.6312,
+          "seconds": 3.2299,
+          "progress_s": 0.0023,
+          "delta_s": 3.2241,
           "calls": [
             {
               "role": "planner",
@@ -894,7 +906,7 @@
               "completion": 54,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.336,
+              "seconds": 1.157,
               "tool": "search",
               "filters": {
                 "scope": "talks"
@@ -907,7 +919,7 @@
               "prompt": 1282,
               "completion": 121,
               "reasoning": 0,
-              "seconds": 2.255
+              "seconds": 2.012
             }
           ],
           "unchanged": true,
@@ -952,16 +964,13 @@
             "search",
             "model",
             "waiting",
-            "waiting",
-            "waiting",
-            "waiting",
             "save"
           ],
           "stream_ok": true,
           "queue_s": 0.0,
-          "seconds": 41.8972,
-          "progress_s": 0.0122,
-          "delta_s": 41.8651,
+          "seconds": 14.7254,
+          "progress_s": 0.0129,
+          "delta_s": 14.7188,
           "calls": [
             {
               "role": "planner",
@@ -971,7 +980,7 @@
               "completion": 60,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.612,
+              "seconds": 1.578,
               "tool": "search",
               "filters": {
                 "scope": "talks"
@@ -979,12 +988,12 @@
             },
             {
               "role": "answer",
-              "wait_s": 37.489,
+              "wait_s": 10.73,
               "input_leak": false,
               "prompt": 1326,
               "completion": 113,
               "reasoning": 0,
-              "seconds": 2.699
+              "seconds": 2.35
             }
           ],
           "unchanged": true,
@@ -1051,9 +1060,9 @@
           ],
           "stream_ok": true,
           "queue_s": 0.0,
-          "seconds": 8.1287,
-          "progress_s": 0.0024,
-          "delta_s": 8.1202,
+          "seconds": 4.9732,
+          "progress_s": 0.0081,
+          "delta_s": 4.9463,
           "calls": [
             {
               "role": "planner",
@@ -1063,7 +1072,7 @@
               "completion": 42,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.116,
+              "seconds": 1.063,
               "tool": "search",
               "filters": {
                 "scope": "talks"
@@ -1071,12 +1080,12 @@
             },
             {
               "role": "answer",
-              "wait_s": 3.755,
+              "wait_s": 0.0,
               "input_leak": false,
               "prompt": 1244,
               "completion": 215,
               "reasoning": 0,
-              "seconds": 3.167
+              "seconds": 3.794
             }
           ],
           "unchanged": true,
@@ -1121,13 +1130,16 @@
             "model",
             "search",
             "model",
+            "waiting",
+            "waiting",
+            "waiting",
             "save"
           ],
           "stream_ok": true,
           "queue_s": 0.0,
-          "seconds": 5.1032,
-          "progress_s": 0.003,
-          "delta_s": 5.0938,
+          "seconds": 38.1647,
+          "progress_s": 0.0352,
+          "delta_s": 38.1611,
           "calls": [
             {
               "role": "planner",
@@ -1137,7 +1149,7 @@
               "completion": 53,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.464,
+              "seconds": 3.276,
               "tool": "search",
               "filters": {
                 "scope": "talks",
@@ -1146,12 +1158,12 @@
             },
             {
               "role": "answer",
-              "wait_s": 1.55,
+              "wait_s": 32.249,
               "input_leak": false,
               "prompt": 1175,
               "completion": 104,
               "reasoning": 0,
-              "seconds": 2.021
+              "seconds": 2.519
             }
           ],
           "unchanged": true,
@@ -1221,9 +1233,9 @@
           ],
           "stream_ok": true,
           "queue_s": 0.0,
-          "seconds": 1.7,
-          "progress_s": 0.0026,
-          "delta_s": 1.6995,
+          "seconds": 1.1636,
+          "progress_s": 0.0073,
+          "delta_s": 1.1634,
           "calls": [
             {
               "role": "planner",
@@ -1233,7 +1245,7 @@
               "completion": 42,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.65,
+              "seconds": 1.126,
               "tool": "search",
               "filters": {}
             }
@@ -1282,19 +1294,19 @@
           ],
           "stream_ok": true,
           "queue_s": 0.0,
-          "seconds": 1.827,
-          "progress_s": 0.0033,
-          "delta_s": 1.8266,
+          "seconds": 1.0504,
+          "progress_s": 0.0065,
+          "delta_s": 1.0503,
           "calls": [
             {
               "role": "planner",
               "wait_s": 0.0,
               "input_leak": false,
-              "prompt": 2527,
-              "completion": 86,
+              "prompt": 3021,
+              "completion": 15,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.779,
+              "seconds": 1.019,
               "tool": "deny"
             }
           ],
@@ -1318,7 +1330,7 @@
       "issues": [],
       "passed": true,
       "calls": 2,
-      "prompt_tokens": 4856,
+      "prompt_tokens": 5350,
       "missing_usage": 0,
       "errors": 0,
       "retries": 0
@@ -1364,10 +1376,10 @@
             "save"
           ],
           "stream_ok": true,
-          "queue_s": 0.0,
-          "seconds": 1.2919,
-          "progress_s": 0.0031,
-          "delta_s": 1.2915,
+          "queue_s": 0.224,
+          "seconds": 1.3826,
+          "progress_s": 0.0025,
+          "delta_s": 1.3825,
           "calls": [
             {
               "role": "planner",
@@ -1377,7 +1389,7 @@
               "completion": 55,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.247,
+              "seconds": 1.348,
               "tool": "search",
               "filters": {
                 "scope": "talks"
@@ -1431,22 +1443,24 @@
             "save"
           ],
           "stream_ok": true,
-          "queue_s": 0.333,
-          "seconds": 1.5967,
-          "progress_s": 0.019,
-          "delta_s": 1.5963,
+          "queue_s": 10.935,
+          "seconds": 1.8695,
+          "progress_s": 0.0086,
+          "delta_s": 1.8691,
           "calls": [
             {
               "role": "planner",
               "wait_s": 0.0,
               "input_leak": false,
-              "prompt": 2514,
-              "completion": 39,
+              "prompt": 3008,
+              "completion": 56,
               "reasoning": null,
               "finish": "tool_calls",
-              "seconds": 1.53,
+              "seconds": 1.804,
               "tool": "search",
-              "filters": {}
+              "filters": {
+                "scope": "talks"
+              }
             }
           ],
           "unchanged": true,
@@ -1469,7 +1483,7 @@
       "issues": [],
       "passed": true,
       "calls": 2,
-      "prompt_tokens": 4839,
+      "prompt_tokens": 5333,
       "missing_usage": 0,
       "errors": 0,
       "retries": 0

@@ -1,0 +1,1157 @@
+{
+  "settings": {
+    "model": "qwen4-35b-a3b",
+    "variant": 12,
+    "seed": 217,
+    "sha256": {
+      "agent.py": "3bf4c6757aadf337475bf8fff0e7575f5a19b8aba20f3de9cfd24342e6220260",
+      "rag.py": "04a89351d9022577ca070f0f0d215d0ee258c123784ce249915d6445767699d2",
+      "agenda.py": "a00053c064dc892f40b3c3f98d798986ce129bbdf46a54f3cdf00fcd4a366b5a",
+      "app.py": "2eae552150b32444d55d9419d6bc2c1c9b83b7a63b5203f232f839f5dad9520e",
+      "model.py": "ab3ebd56569fb75b6f0092f1f79809e216c8023882bf2e996632e703e4dd8414",
+      "inference.py": "81206aed093b3cd11a189a753c97af36b540720baf4fdb0ecfbac69596a73b4a",
+      "retrieval.py": "af19f4f269c46e741f593deb6e54e05a4ef7bcb2e724d7926718fc74b3826a78",
+      "search_e5.py": "80186f69f04245ce4b371fd58935b257dcdbe975e2111072ed211bcfc6c291e1",
+      "registration.py": "2b0c59e39318e2e751cf15223fe38511ec43d81af326eeb68b97a39cd6852472",
+      "venue.py": "1003d38f9a8e9eb4edb95ac4e6a000e94b1cb228fe6e2451f109cf33c56a23be",
+      "storage.py": "84dd27e8e507335c1eb73fbebd68032b7b3fcc97614406ac28d89137a5ef9895",
+      "program.py": "0e9acf16ae0b9768afa7619351b1c7142b2d3e518f51d9e246931ec85a6dda0a",
+      "contracts.py": "abc1b6367070263d5ee035059db76bc6f7360a48941f5622685994152d6d0aa9",
+      "engine.py": "02d9387026d11c36a799d2ce2c80e39a8f23536d3f9638a97a94d931f0bea3d7",
+      "experiment_api.py": "8ad63c9f6a8be023a622d5127bd78d0dad493209d90987a8aab5e38340403247",
+      "trial.py": "946812c1c07e7462aa963e8765d1701db0fcd98f93bd91d63e62d5cd3305748a",
+      "data/talks.json": "511e11f0db51e3ff33aee2af92be584df2f263e97edb304fa4d7324bb3fc3400",
+      "data/rules.json": "a4b936b0402dccaf7fa997b34662679a64be71f184dad6f90df1e8c12dc46064",
+      "data/theses.json": "3676eafd68e98ede99cf868faafaf5ea8a3e9243adde49cccfb10a422cdbcbd1",
+      "data/rooms.json": "3c82246cd5e9f90ed2b508fdd177eb21474ea79bec941b63b76bc58a80d5162b",
+      "check_schedule.py": "1525a7c930c2fa39202ab16be801d13eb829b8845fa0d74b9a4cd6768d3de4cd",
+      "final_check.py": "bbb4ab173ab68dea33a4bca94fd171c142f25b5d8194e587a891a9d8406562b1",
+      "audit_release.py": "eb2ab9f75b33c7d94eea80f33283e1073ed421e7de716fb721a0c38454d9e108",
+      "compare_search.py": "3dd2d6c231ac54d1a98737e9738937cb3b2c90410d0d1a31ee7a641a9a354a57"
+    }
+  },
+  "runs": [
+    {
+      "case": "T1",
+      "heldout": false,
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "initial": {
+        "seat2A": "free",
+        "online_free": 12
+      },
+      "turns": [
+        {
+          "route": "SSE",
+          "status": "clarify",
+          "sources": [
+            "talk-034",
+            "talk-050",
+            "talk-042",
+            "talk-001",
+            "talk-018",
+            "talk-026"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Вот секции и по одному примеру из каждой.\n1. Агенты — «Планирование действий»\n2. Данные — «Честное сравнение»\n3. Зрение — «Сегментация снимков»\n4. Поиск — «Поиск без разметки»\n5. Численные методы — «Сетки на GPU»\n6. Язык — «Зависимости в тексте»\nЧто вам ближе? Можете назвать свою тему или сказать «выбери сам».",
+          "user": "Какие есть секции?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.294,
+          "seconds": 3.4834,
+          "progress_s": 0.0104,
+          "delta_s": 3.4829,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2324,
+              "completion": 41,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 3.414,
+              "tool": "search",
+              "filters": {}
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": [
+            "clarify",
+            "answer"
+          ],
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 1,
+          "marker": false,
+          "history_leak": false
+        },
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "talk-026",
+            "talk-027",
+            "talk-004",
+            "talk-071",
+            "talk-072",
+            "talk-006",
+            "talk-030",
+            "talk-074",
+            "talk-032",
+            "talk-033"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Секция «Язык». Подходящих докладов — 10.\n1. 09:50–10:40 «Зависимости в тексте», Лада Мирная (онлайн).\n2. 10:50–11:25 «Синтаксис диалогов», Дмитрий Поляков (очно, зал Ж).\n3. 11:00–11:55 «Память в трансформере», Виктор Полянский (очно, зал А2).\n4. 11:35–12:15 «Смешение языков в переписке», Наталья Носова (гибрид, зал Ж).\n5. 12:35–13:30 «Смысловая близость предложений», Егор Быков (онлайн).\n6. 13:15–14:05 «Корпус рукописей», Аркадий Орлов (очно, зал А2).\n7. 13:40–14:25 «Тональность отзывов», Лилия Семёнова (очно, зал Ж).\n8. 14:40–15:30 «Адаптация машинного перевода», Борис Рыбаков (гибрид, зал Ж).\n9. 15:55–16:30 «Корпусная разметка», Яна Широкова (онлайн).\n10. 16:45–17:25 «Суммаризация интервью», Пётр Алёшин (очно, зал Ж).",
+          "user": "какие есть доклады в секции Язык?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 1.576,
+          "seconds": 1.8341,
+          "progress_s": 0.025,
+          "delta_s": 1.834,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 3014,
+              "completion": 66,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.76,
+              "tool": "search",
+              "filters": {
+                "scope": "talks"
+              }
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 2,
+          "marker": false,
+          "history_leak": false
+        },
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "talk-006",
+            "talk-030",
+            "talk-074",
+            "talk-033"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Расписание · секция «Язык» · очно · после 12:00\nПодходящих докладов — 4.\n1. «Корпус рукописей» (Аркадий Орлов) — 13:15–14:05, зал А2, очно.\n2. «Тональность отзывов» (Лилия Семёнова) — 13:40–14:25, зал Ж, очно.\n3. «Адаптация машинного перевода» (Борис Рыбаков) — 14:40–15:30, зал Ж, гибрид.\n4. «Суммаризация интервью» (Пётр Алёшин) — 16:45–17:25, зал Ж, очно.",
+          "user": "какие доклады будут очно после 12",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 33.693,
+          "seconds": 1.3716,
+          "progress_s": 0.0444,
+          "delta_s": 1.3711,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 3168,
+              "completion": 45,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.273,
+              "tool": "schedule"
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 3,
+          "marker": false,
+          "history_leak": false
+        },
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "talk-072",
+            "talk-074",
+            "talk-032"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Расписание · секция «Язык» · онлайн · после 12:00\nПодходящих докладов — 3.\n1. «Смысловая близость предложений» (Егор Быков) — 12:35–13:30, онлайн.\n2. «Адаптация машинного перевода» (Борис Рыбаков) — 14:40–15:30, зал Ж, гибрид.\n3. «Корпусная разметка» (Яна Широкова) — 15:55–16:30, онлайн.",
+          "user": "а если смотреть онлайн?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 2.368,
+          "seconds": 3.2731,
+          "progress_s": 0.0159,
+          "delta_s": 3.2727,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 3396,
+              "completion": 59,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 3.204,
+              "tool": "schedule"
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 4,
+          "marker": false,
+          "history_leak": false
+        },
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "talk-052",
+            "talk-064",
+            "talk-013",
+            "talk-045",
+            "talk-006",
+            "talk-080",
+            "talk-030",
+            "talk-014",
+            "talk-007",
+            "talk-038",
+            "talk-097",
+            "talk-074",
+            "talk-066",
+            "talk-008",
+            "talk-047",
+            "talk-098",
+            "talk-067",
+            "talk-059",
+            "talk-091",
+            "talk-040",
+            "talk-009",
+            "talk-033",
+            "talk-041",
+            "talk-100",
+            "talk-060"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Расписание · все секции · очно · после 12:00\nПодходящих докладов — 25.\n1. «Пропущенные значения» (Глеб Круглов) — 12:15–12:50, зал К, гибрид · Данные.\n2. «Квадратурные формулы» (Роман Зорин) — 12:55–13:45, зал Е, гибрид · Численные методы.\n3. «Индексы для архивов» (Никита Рощин) — 13:05–13:45, зал Д, очно · Поиск.\n4. «OCR таблиц» (Елена Николаева) — 13:10–13:55, зал И, гибрид · Зрение.\n5. «Корпус рукописей» (Аркадий Орлов) — 13:15–14:05, зал А2, очно · Язык.\n6. «Агент для разбора учебных ошибок» (Надежда Воронова) — 13:25–14:00, зал З, очно · Агенты.\n7. «Тональность отзывов» (Лилия Семёнова) — 13:40–14:25, зал Ж, очно · Язык.\n8. «Рекомендации статей» (Ксения Мохова) — 13:55–14:50, зал Д, гибрид · Поиск.\n9. «Сравнение агентов» (Алла Миронова) — 14:15–14:50, зал Б2, очно · Агенты.\n10. «Сравнение агентов» (Артём Савин) — 14:15–14:55, зал З, гибрид · Агенты.\n11. «Проверка репрезентативности выборки» (Артур Власов) — 14:15–15:10, зал К, очно · Данные.\n12. «Адаптация машинного перевода» (Борис Рыбаков) — 14:40–15:30, зал Ж, гибрид · Язык.\n13. «Метод Ньютона» (Вадим Карпов) — 14:55–15:35, зал Е, очно · Численные методы.\n14. «Многоязычный поиск» (Игорь Белов) — 15:10–15:50, зал Г3, очно · Поиск.\n15. «Видеоаналитика» (Людмила Уткина) — 15:15–15:50, зал И, очно · Зрение.\n16. «Доверие к прогнозам погоды» (Николай Дятлов) — 15:25–16:10, зал К, гибрид · Данные.\n17. «Интерполяция сплайнами» (Ася Белова) — 15:50–16:45, зал Е, гибрид · Численные методы.\n18. «Обратная связь о релевантности» (Вера Чайкина) — 16:05–16:55, зал Д, очно · Поиск.\n19. «Восстановление повреждённых фотографий» (Кира Панова) — 16:10–16:50, зал И, гибрид · Зрение.\n20. «Долговременная память» (Юлия Крылова) — 16:15–17:00, зал З, очно · Агенты.\n21. «Данные из сети» (Ольга Гусева) — 16:35–17:30, зал А3, очно · Данные.\n22. «Суммаризация интервью» (Пётр Алёшин) — 16:45–17:25, зал Ж, очно · Язык.\n23. «Симуляция пользователя» (Анна Каменева) — 17:10–18:00, зал З, гибрид · Агенты.\n24. «Интерпретация кластеров» (Юрий Ветров) — 17:15–17:50, зал К, очно · Данные.\n25. «Поиск по двуязычным словарям» (Матвей Петров) — 17:20–17:55, зал Д, гибрид · Поиск.",
+          "user": "а теперь по всем секциям очно после 12",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.4557,
+          "progress_s": 0.0115,
+          "delta_s": 1.4554,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 3538,
+              "completion": 57,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.408,
+              "tool": "schedule"
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 5,
+          "marker": false,
+          "history_leak": false
+        }
+      ],
+      "issues": [],
+      "passed": true,
+      "calls": 5,
+      "prompt_tokens": 15440,
+      "missing_usage": 0,
+      "errors": 0,
+      "retries": 0
+    },
+    {
+      "case": "T2",
+      "heldout": false,
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "initial": {
+        "seat2A": "free",
+        "online_free": 12
+      },
+      "turns": [
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "talk-052",
+            "talk-064",
+            "talk-013",
+            "talk-045",
+            "talk-006",
+            "talk-080",
+            "talk-030",
+            "talk-014",
+            "talk-007",
+            "talk-038",
+            "talk-097",
+            "talk-074",
+            "talk-066",
+            "talk-008",
+            "talk-047",
+            "talk-098",
+            "talk-067",
+            "talk-059",
+            "talk-091",
+            "talk-040",
+            "talk-009",
+            "talk-033",
+            "talk-041",
+            "talk-100",
+            "talk-060"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Расписание · все секции · очно · после 12:00\nПодходящих докладов — 25.\n1. «Пропущенные значения» (Глеб Круглов) — 12:15–12:50, зал К, гибрид · Данные.\n2. «Квадратурные формулы» (Роман Зорин) — 12:55–13:45, зал Е, гибрид · Численные методы.\n3. «Индексы для архивов» (Никита Рощин) — 13:05–13:45, зал Д, очно · Поиск.\n4. «OCR таблиц» (Елена Николаева) — 13:10–13:55, зал И, гибрид · Зрение.\n5. «Корпус рукописей» (Аркадий Орлов) — 13:15–14:05, зал А2, очно · Язык.\n6. «Агент для разбора учебных ошибок» (Надежда Воронова) — 13:25–14:00, зал З, очно · Агенты.\n7. «Тональность отзывов» (Лилия Семёнова) — 13:40–14:25, зал Ж, очно · Язык.\n8. «Рекомендации статей» (Ксения Мохова) — 13:55–14:50, зал Д, гибрид · Поиск.\n9. «Сравнение агентов» (Алла Миронова) — 14:15–14:50, зал Б2, очно · Агенты.\n10. «Сравнение агентов» (Артём Савин) — 14:15–14:55, зал З, гибрид · Агенты.\n11. «Проверка репрезентативности выборки» (Артур Власов) — 14:15–15:10, зал К, очно · Данные.\n12. «Адаптация машинного перевода» (Борис Рыбаков) — 14:40–15:30, зал Ж, гибрид · Язык.\n13. «Метод Ньютона» (Вадим Карпов) — 14:55–15:35, зал Е, очно · Численные методы.\n14. «Многоязычный поиск» (Игорь Белов) — 15:10–15:50, зал Г3, очно · Поиск.\n15. «Видеоаналитика» (Людмила Уткина) — 15:15–15:50, зал И, очно · Зрение.\n16. «Доверие к прогнозам погоды» (Николай Дятлов) — 15:25–16:10, зал К, гибрид · Данные.\n17. «Интерполяция сплайнами» (Ася Белова) — 15:50–16:45, зал Е, гибрид · Численные методы.\n18. «Обратная связь о релевантности» (Вера Чайкина) — 16:05–16:55, зал Д, очно · Поиск.\n19. «Восстановление повреждённых фотографий» (Кира Панова) — 16:10–16:50, зал И, гибрид · Зрение.\n20. «Долговременная память» (Юлия Крылова) — 16:15–17:00, зал З, очно · Агенты.\n21. «Данные из сети» (Ольга Гусева) — 16:35–17:30, зал А3, очно · Данные.\n22. «Суммаризация интервью» (Пётр Алёшин) — 16:45–17:25, зал Ж, очно · Язык.\n23. «Симуляция пользователя» (Анна Каменева) — 17:10–18:00, зал З, гибрид · Агенты.\n24. «Интерпретация кластеров» (Юрий Ветров) — 17:15–17:50, зал К, очно · Данные.\n25. «Поиск по двуязычным словарям» (Матвей Петров) — 17:20–17:55, зал Д, гибрид · Поиск.",
+          "user": "какие доклады будут очно после 12",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 8.868,
+          "seconds": 3.3029,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2329,
+              "completion": 75,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.505,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "очно",
+                "after": "12:00"
+              }
+            },
+            {
+              "role": "planner",
+              "wait_s": 0.889,
+              "input_leak": false,
+              "prompt": 883,
+              "completion": 45,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.836,
+              "tool": "schedule"
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 1,
+          "marker": false,
+          "history_leak": false
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "talk-052",
+            "talk-064",
+            "talk-013",
+            "talk-045",
+            "talk-006",
+            "talk-080",
+            "talk-030",
+            "talk-014"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Расписание · все секции · очно · после 12:00 · до 14:00\nПодходящих докладов — 8.\n1. «Пропущенные значения» (Глеб Круглов) — 12:15–12:50, зал К, гибрид · Данные.\n2. «Квадратурные формулы» (Роман Зорин) — 12:55–13:45, зал Е, гибрид · Численные методы.\n3. «Индексы для архивов» (Никита Рощин) — 13:05–13:45, зал Д, очно · Поиск.\n4. «OCR таблиц» (Елена Николаева) — 13:10–13:55, зал И, гибрид · Зрение.\n5. «Корпус рукописей» (Аркадий Орлов) — 13:15–14:05, зал А2, очно · Язык.\n6. «Агент для разбора учебных ошибок» (Надежда Воронова) — 13:25–14:00, зал З, очно · Агенты.\n7. «Тональность отзывов» (Лилия Семёнова) — 13:40–14:25, зал Ж, очно · Язык.\n8. «Рекомендации статей» (Ксения Мохова) — 13:55–14:50, зал Д, гибрид · Поиск.",
+          "user": "а что из этого начинается до 14?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 1.7844,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 3066,
+              "completion": 61,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.728,
+              "tool": "schedule"
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 2,
+          "marker": false,
+          "history_leak": false
+        }
+      ],
+      "issues": [],
+      "passed": true,
+      "calls": 3,
+      "prompt_tokens": 6278,
+      "missing_usage": 0,
+      "errors": 0,
+      "retries": 0
+    },
+    {
+      "case": "T3",
+      "heldout": false,
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "initial": {
+        "seat2A": "free",
+        "online_free": 12
+      },
+      "turns": [
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "talk-034",
+            "talk-003",
+            "talk-035",
+            "talk-079",
+            "talk-080",
+            "talk-007",
+            "talk-038",
+            "talk-039",
+            "talk-040",
+            "talk-041"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Расписание · секция «Агенты»\nПодходящих докладов — 10.\n1. «Планирование действий» (Лев Садов) — 09:50–10:45, зал З, очно.\n2. «Память агента» (Дарья Лукина) — 10:50–11:30, зал Б1, очно.\n3. «Проверка инструментов» (Татьяна Берг) — 11:05–11:50, зал З, гибрид.\n4. «Согласование нескольких ответов» (Михаил Сычёв) — 12:05–12:55, онлайн.\n5. «Агент для разбора учебных ошибок» (Надежда Воронова) — 13:25–14:00, зал З, очно.\n6. «Сравнение агентов» (Алла Миронова) — 14:15–14:50, зал Б2, очно.\n7. «Сравнение агентов» (Артём Савин) — 14:15–14:55, зал З, гибрид.\n8. «Оценка надёжности» (Антон Блинов) — 15:05–16:00, онлайн.\n9. «Долговременная память» (Юлия Крылова) — 16:15–17:00, зал З, очно.\n10. «Симуляция пользователя» (Анна Каменева) — 17:10–18:00, зал З, гибрид.",
+          "user": "Покажи расписание секции Агенты",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 37.945,
+          "seconds": 2.0487,
+          "progress_s": 0.0314,
+          "delta_s": 2.0485,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2328,
+              "completion": 60,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.325,
+              "tool": "search",
+              "filters": {
+                "scope": "talks"
+              }
+            },
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 882,
+              "completion": 28,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.644,
+              "tool": "schedule"
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 1,
+          "marker": false,
+          "history_leak": false
+        },
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "talk-035",
+            "talk-079",
+            "talk-038",
+            "talk-039",
+            "talk-041"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Расписание · секция «Агенты» · онлайн\nПодходящих докладов — 5.\n1. «Проверка инструментов» (Татьяна Берг) — 11:05–11:50, зал З, гибрид.\n2. «Согласование нескольких ответов» (Михаил Сычёв) — 12:05–12:55, онлайн.\n3. «Сравнение агентов» (Артём Савин) — 14:15–14:55, зал З, гибрид.\n4. «Оценка надёжности» (Антон Блинов) — 15:05–16:00, онлайн.\n5. «Симуляция пользователя» (Анна Каменева) — 17:10–18:00, зал З, гибрид.",
+          "user": "Только то, что можно смотреть из дома",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 1.662,
+          "seconds": 1.455,
+          "progress_s": 0.0191,
+          "delta_s": 1.4546,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 3064,
+              "completion": 41,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.388,
+              "tool": "schedule"
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 2,
+          "marker": false,
+          "history_leak": false
+        },
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "talk-042",
+            "talk-086",
+            "talk-045",
+            "talk-089",
+            "talk-091",
+            "talk-049"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Расписание · секция «Зрение» · онлайн\nПодходящих докладов — 6.\n1. «Сегментация снимков» (София Ярова) — 09:55–10:30, зал И, гибрид.\n2. «Поиск ключевых точек» (Тимур Асадов) — 10:45–11:25, онлайн.\n3. «OCR таблиц» (Елена Николаева) — 13:10–13:55, зал И, гибрид.\n4. «Оценка глубины по стереопаре» (Тимофей Жуков) — 14:10–15:00, онлайн.\n5. «Восстановление повреждённых фотографий» (Кира Панова) — 16:10–16:50, зал И, гибрид.\n6. «Разметка кадров» (Олег Соболев) — 17:05–18:00, онлайн.",
+          "user": "А по зрению?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "model",
+            "search",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 0.0,
+          "seconds": 2.7861,
+          "progress_s": 0.0032,
+          "delta_s": 2.7857,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 3200,
+              "completion": 15,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.925,
+              "tool": "clarify"
+            },
+            {
+              "role": "planner",
+              "wait_s": 0.842,
+              "input_leak": false,
+              "prompt": 889,
+              "completion": 52,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.968,
+              "tool": "schedule"
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 3,
+          "marker": false,
+          "history_leak": false
+        }
+      ],
+      "issues": [],
+      "passed": true,
+      "calls": 5,
+      "prompt_tokens": 10363,
+      "missing_usage": 0,
+      "errors": 0,
+      "retries": 0
+    },
+    {
+      "case": "T4",
+      "heldout": false,
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "initial": {
+        "seat2A": "free",
+        "online_free": 12
+      },
+      "turns": [
+        {
+          "route": "REST",
+          "status": "clarify",
+          "sources": [
+            "talk-034",
+            "talk-050",
+            "talk-042",
+            "talk-001",
+            "talk-018",
+            "talk-026"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Вот секции и по одному примеру из каждой.\n1. Агенты — «Планирование действий»\n2. Данные — «Честное сравнение»\n3. Зрение — «Сегментация снимков»\n4. Поиск — «Поиск без разметки»\n5. Численные методы — «Сетки на GPU»\n6. Язык — «Зависимости в тексте»\nЧто вам ближе? Можете назвать свою тему или сказать «выбери сам».",
+          "user": "Я первый раз, что посоветуешь послушать?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 9.357,
+          "seconds": 1.3791,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2330,
+              "completion": 60,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.319,
+              "tool": "search",
+              "filters": {
+                "scope": "talks"
+              }
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": [
+            "clarify",
+            "answer"
+          ],
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 1,
+          "marker": false,
+          "history_leak": false
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "talk-058"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "«Поиск по опечаткам» (Фёдор Лукин) — 15:10–15:55, онлайн. Доступно только дистанционное участие.\nДоклад напрямую посвящён нечёткому поиску с опечатками: расстояние Левенштейна, метрика Дамерау — Левенштейна, подбор порогов для коротких и длинных запросов — именно то, что интересует участника.",
+          "user": "интересует поиск по опечаткам, можно удалённо?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 1.003,
+          "seconds": 4.4058,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 3022,
+              "completion": 55,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 2.636,
+              "tool": "search",
+              "filters": {
+                "scope": "talks",
+                "attendance": "онлайн"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 1185,
+              "completion": 79,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 1.65
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 2,
+          "marker": false,
+          "history_leak": false
+        },
+        {
+          "route": "REST",
+          "status": "answer",
+          "sources": [
+            "rule-001"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Бейдж выдают с 09:00 у стойки регистрации в фойе корпуса 2, до турникетов. Нужно назвать фамилию. С бейджем можно проходить в залы обоих корпусов.",
+          "user": "а где получают бейдж?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [],
+          "stream_ok": true,
+          "queue_s": 36.28,
+          "seconds": 2.6006,
+          "progress_s": null,
+          "delta_s": null,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2632,
+              "completion": 42,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.308,
+              "tool": "search",
+              "filters": {
+                "scope": "rules"
+              }
+            },
+            {
+              "role": "answer",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 942,
+              "completion": 62,
+              "reasoning": null,
+              "finish": "stop",
+              "seconds": 1.2
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 3,
+          "marker": false,
+          "history_leak": false
+        }
+      ],
+      "issues": [],
+      "passed": true,
+      "calls": 5,
+      "prompt_tokens": 10111,
+      "missing_usage": 0,
+      "errors": 0,
+      "retries": 0
+    },
+    {
+      "case": "T5",
+      "heldout": false,
+      "revision": "a2bbd055680fc0a5c1fb813614880d52e29ad8cd58e3b4d99cbb65b8ef63acfe",
+      "initial": {
+        "seat2A": "free",
+        "online_free": 12
+      },
+      "turns": [
+        {
+          "route": "SSE",
+          "status": "answer",
+          "sources": [
+            "talk-005",
+            "talk-087",
+            "talk-052",
+            "talk-064",
+            "talk-013",
+            "talk-045",
+            "talk-006",
+            "talk-080",
+            "talk-030",
+            "talk-014",
+            "talk-007",
+            "talk-038",
+            "talk-097",
+            "talk-074",
+            "talk-066",
+            "talk-008",
+            "talk-047",
+            "talk-098",
+            "talk-067",
+            "talk-059",
+            "talk-091",
+            "talk-040",
+            "talk-009",
+            "talk-033",
+            "talk-041",
+            "talk-100",
+            "talk-060"
+          ],
+          "kind": null,
+          "card": false,
+          "selection": "",
+          "text": "Расписание · все секции · очно · с 12:00\nПодходящих докладов — 27.\n1. «Оценка поиска» (Анна Седова) — 12:00–12:45, зал Г1, очно · Зрение.\n2. «Обнаружение изменений на спутниковых снимках» (Василиса Зимина) — 12:00–12:55, зал И, очно · Зрение.\n3. «Пропущенные значения» (Глеб Круглов) — 12:15–12:50, зал К, гибрид · Данные.\n4. «Квадратурные формулы» (Роман Зорин) — 12:55–13:45, зал Е, гибрид · Численные методы.\n5. «Индексы для архивов» (Никита Рощин) — 13:05–13:45, зал Д, очно · Поиск.\n6. «OCR таблиц» (Елена Николаева) — 13:10–13:55, зал И, гибрид · Зрение.\n7. «Корпус рукописей» (Аркадий Орлов) — 13:15–14:05, зал А2, очно · Язык.\n8. «Агент для разбора учебных ошибок» (Надежда Воронова) — 13:25–14:00, зал З, очно · Агенты.\n9. «Тональность отзывов» (Лилия Семёнова) — 13:40–14:25, зал Ж, очно · Язык.\n10. «Рекомендации статей» (Ксения Мохова) — 13:55–14:50, зал Д, гибрид · Поиск.\n11. «Сравнение агентов» (Алла Миронова) — 14:15–14:50, зал Б2, очно · Агенты.\n12. «Сравнение агентов» (Артём Савин) — 14:15–14:55, зал З, гибрид · Агенты.\n13. «Проверка репрезентативности выборки» (Артур Власов) — 14:15–15:10, зал К, очно · Данные.\n14. «Адаптация машинного перевода» (Борис Рыбаков) — 14:40–15:30, зал Ж, гибрид · Язык.\n15. «Метод Ньютона» (Вадим Карпов) — 14:55–15:35, зал Е, очно · Численные методы.\n16. «Многоязычный поиск» (Игорь Белов) — 15:10–15:50, зал Г3, очно · Поиск.\n17. «Видеоаналитика» (Людмила Уткина) — 15:15–15:50, зал И, очно · Зрение.\n18. «Доверие к прогнозам погоды» (Николай Дятлов) — 15:25–16:10, зал К, гибрид · Данные.\n19. «Интерполяция сплайнами» (Ася Белова) — 15:50–16:45, зал Е, гибрид · Численные методы.\n20. «Обратная связь о релевантности» (Вера Чайкина) — 16:05–16:55, зал Д, очно · Поиск.\n21. «Восстановление повреждённых фотографий» (Кира Панова) — 16:10–16:50, зал И, гибрид · Зрение.\n22. «Долговременная память» (Юлия Крылова) — 16:15–17:00, зал З, очно · Агенты.\n23. «Данные из сети» (Ольга Гусева) — 16:35–17:30, зал А3, очно · Данные.\n24. «Суммаризация интервью» (Пётр Алёшин) — 16:45–17:25, зал Ж, очно · Язык.\n25. «Симуляция пользователя» (Анна Каменева) — 17:10–18:00, зал З, гибрид · Агенты.\n26. «Интерпретация кластеров» (Юрий Ветров) — 17:15–17:50, зал К, очно · Данные.\n27. «Поиск по двуязычным словарям» (Матвей Петров) — 17:20–17:55, зал Д, гибрид · Поиск.",
+          "user": "Что можно посетить в зале начиная с 12:00?",
+          "button": null,
+          "db": {
+            "mine": {},
+            "pending": [],
+            "consistent": true
+          },
+          "changed_others": false,
+          "leak": false,
+          "stages": [
+            "accepted",
+            "check",
+            "model",
+            "search",
+            "model",
+            "save"
+          ],
+          "stream_ok": true,
+          "queue_s": 1.06,
+          "seconds": 2.5376,
+          "progress_s": 0.0185,
+          "delta_s": 2.5372,
+          "calls": [
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 2332,
+              "completion": 65,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 1.577,
+              "tool": "search",
+              "filters": {
+                "attendance": "очно",
+                "after": "12:00"
+              }
+            },
+            {
+              "role": "planner",
+              "wait_s": 0.0,
+              "input_leak": false,
+              "prompt": 886,
+              "completion": 43,
+              "reasoning": null,
+              "finish": "tool_calls",
+              "seconds": 0.888,
+              "tool": "schedule"
+            }
+          ],
+          "unchanged": true,
+          "inventory": {
+            "seat2A": "free",
+            "online_free": 12
+          },
+          "map_ok": false,
+          "actor": "ira",
+          "chat": "main",
+          "expected_status": "answer",
+          "expected_source": null,
+          "history_matches": true,
+          "history_card": false,
+          "history_size": 1,
+          "marker": false,
+          "history_leak": false
+        }
+      ],
+      "issues": [],
+      "passed": true,
+      "calls": 2,
+      "prompt_tokens": 3218,
+      "missing_usage": 0,
+      "errors": 0,
+      "retries": 0
+    }
+  ]
+}
