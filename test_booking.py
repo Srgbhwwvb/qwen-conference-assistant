@@ -41,7 +41,10 @@ def step(api, monkeypatch):
             monkeypatch.setattr(model, "make_client", reject)
             send.calls = []
         else:
-            server, send.calls = scripted_client(*(script or [("registration", dict(action=action, **params))]))
+            default = [("registration", dict(action=action, **params))]
+            if action == "mine":
+                default.append("SELF")
+            server, send.calls = scripted_client(*(script or default))
             monkeypatch.setattr(model, "make_client", lambda: server)
         response = api.post("/chat/stream" if stream else "/chat", json=body,
                             headers={"Authorization": f"Bearer demo-{user}"})

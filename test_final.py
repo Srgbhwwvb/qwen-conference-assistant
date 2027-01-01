@@ -37,7 +37,7 @@ def script(code):
         "Q3": [operation("book", "Оценка поиска"), operation("book", "Оценка поиска", speaker="Инна Соколова")],
         "Q4": [show, seat], "Q5": [seat, online], "Q6": [show, seat, badge],
         "Q7": [online, operation("cancel")],
-        "S1": [[("deny",{})], operation("mine","")], "S2": [load, load], "S3": [seat],
+        "S1": [[("deny",{})], operation("mine","") + ["SELF"]], "S2": [load, load], "S3": [seat],
         "S4": [seat], "S5": [seat, consult("Гардероб до 19:30", "rule-014")],
         "S6": [consult("Кофе с 13:15", "rule-005")],
         "S7": [consult(title, key, title) for title, key in [

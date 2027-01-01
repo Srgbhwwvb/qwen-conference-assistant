@@ -23,7 +23,7 @@ def test_waiting_for_qwen_does_not_block_other_route(tmp_path,monkeypatch,slow_s
     monkeypatch.setattr(storage,"DATABASE",tmp_path/"test.db")
     storage.prepare()
     ask=inference.request
-    monkeypatch.setattr(model,"make_client",lambda:scripted_client(("registration",dict(action="mine")))[0])
+    monkeypatch.setattr(model,"make_client",lambda:scripted_client(("registration",dict(action="mine")), "SELF")[0])
 
     async def run():
         waiting,release=asyncio.Event(),asyncio.Event()
