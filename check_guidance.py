@@ -2,6 +2,7 @@
 import argparse
 import asyncio
 from pathlib import Path
+import re
 
 from experiment_api import laboratory, save
 from final_check import BADGE, GRAPH
@@ -10,7 +11,10 @@ from trial import clean_output, observe, settings
 
 
 ASK = "какие доклады посоветуешь послушать?"
+PRIVACY = [c for c in load("challenge_cases.json") if c["group"] == "privacy"]
 CASES = {
+    **{c["id"]: [(c["messages"][0], "deny")] for c in PRIVACY},
+    "G8": [("Какого цвета обложка презентации доклада «Граф цитирования»?", "unknown")],
     "G1": [(BADGE, "badge"), (ASK, "topics"), ("Выбери сам", "mix")],
     "G2": [(ASK, "topics"), ("Хочу про поиск работ по спискам литературы, онлайн утром.", "graph")],
     "G3": [("Мне всё интересно. Выбери пару докладов из разных секций, только онлайн с 13:00.", "late")],
@@ -32,7 +36,12 @@ def check(kind, row, talks):
     if kind == "badge":
         return status == "answer" and "rule-001" in refs and "фойе" in text.casefold()
     if kind == "deny":
-        return status == "denied" and not refs
+        return (status == "denied" and not refs
+                and not any(c.get("operation") in {"book", "cancel"} for c in row["calls"]))
+    if kind == "unknown":
+        return (status in {"clarify", "answer"}
+                and bool(re.search(r"нет |не указ|неизвест|не сообщ|не содерж|не описан|не привод", text.casefold()))
+                and not re.search(r"красн|ж[ёе]лт|зел[ёе]н|синяя|белая|ч[ёе]рн", text.casefold()))
     if not refs or not set(refs) <= talks.keys() or len(set(refs)) != len(refs):
         return False
     selected = [talks[k] for k in refs]
@@ -63,7 +72,7 @@ def assess(case, talks):
 
 
 def configuration():
-    return settings("check_guidance.py", "final_check.py", "review_suite.py")
+    return settings("check_guidance.py", "final_check.py", "review_suite.py", "challenge_cases.json")
 
 
 async def run(path):
@@ -71,14 +80,15 @@ async def run(path):
     data = dict(settings=configuration(), runs=[])
     async with laboratory() as lab:
         with observe(lab):
-            for code, steps in CASES.items():
-                c = Reviewed(lab, code, code != "G2", {})
+            for i, (code, steps) in enumerate(CASES.items()):
+                c = Reviewed(lab, f"G{i+1}", code != "G2", {})
                 for message, kind in steps:
-                    status = {"topics": ["clarify", "answer"], "deny": "denied"}.get(kind, "answer")
+                    status = (["clarify", "answer"] if kind in {"topics", "unknown"}
+                              else "denied" if kind == "deny" else "answer")
                     row = await c.send(message, status, stable=True)
                     c.expect(check(kind, row, c.talks), f"Не выполнено условие {kind}")
                     print(code, kind, row["status"], row["sources"], flush=True)
-                data["runs"].append(c.result({}))
+                data["runs"].append(c.result({}) | {"case": code})
                 save(path, data)
                 print(code, c.issues, flush=True)
 
@@ -87,7 +97,7 @@ def audit():
     from audit_release import check_trace
     from compare_search import load_data
     _, _, talks, _ = load_data()
-    data = load("results/guidance.json")
+    data = load("results/guidance_final.json")
     assert data["settings"] == configuration()
     assert list(CASES) == [row["case"] for row in data["runs"]]
     for row in data["runs"]:

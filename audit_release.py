@@ -106,16 +106,29 @@ def repeated(*files):
 
 def release(name="release"):
     data=load("results/"+name+".json")
-    assert data["settings"]==(reference(*FILES) if name=="release" else repeated(*FILES))
+    snapshots = {"release": "results/release_rag.txt",
+                 "confirmation": "results/confirmation_rag.txt",
+                 "before_guidance": "results/before_guidance_rag.txt",
+                 "after_guidance": "results/guidance_rag.txt",
+                 "guidance_repeat": "results/guidance_rag.txt"}
+    snapshot = snapshots[name]
+    expected = reference(*FILES, snapshot=snapshot)
+    assert data["settings"] == expected
     assert data["preflight"]==preflight()
     runs=data["runs"]
-    assert data["summary"]==summary(runs) and len(runs)==30
+    plan = list(design())
+    if name == "guidance_repeat":
+        plan = [step for step in plan if step[0][0] in "FR"]
+        assert len(plan) == 10
+    else:
+        assert len(plan) == 30
+    assert data["summary"]==summary(runs) and len(runs)==len(plan)
     with TemporaryDirectory() as d,patch.object(storage,"DATABASE",Path(d)/"audit.db"):
         storage.prepare()
         with storage.connect() as db:
             talks=venue.talks(db)
             revision=db.execute("SELECT revision FROM edition").fetchone()[0]
-            for (code,stream,spec),run in zip(design(),runs,strict=True):
+            for (code,stream,spec),run in zip(plan,runs,strict=True):
                 assert code==run["case"] and run["revision"]==revision
                 assert all(run[k]==v for k,v in spec.items())
                 assert run["heldout"]==(code[0] in "QS" and int(code[1:])>7)
@@ -129,22 +142,66 @@ def release(name="release"):
                     print(code,"Проверить вручную",run["issues"])
     for letter in "QSFR":
         group=[r for r in runs if r["case"].startswith(letter)]
-        print(letter,sum(r["passed"] for r in group),"/",len(group),data["summary"].get(letter,""))
-    for name,group in [("Основная серия",runs[:20]),("Дополнительная серия",runs[20:])]:
+        if group:
+            print(letter,sum(r["passed"] for r in group),"/",len(group))
+    for label,letters in [("Основная серия","QS"),("Дополнительная серия","FR")]:
+        group=[r for r in runs if r["case"][0] in letters]
+        if not group:
+            continue
         ts=[t for r in group for t in r["turns"]]
-        print(name,totals(ts),Counter(t["route"] for t in ts))
+        print(label,totals(ts),Counter(t["route"] for t in ts))
         for route in ["REST","SSE"]:
             subset=[t for t in ts if t["route"]==route]
             keys=["seconds"] if route=="REST" else ["progress_s","delta_s","seconds"]
             print(route,{key:round(median(t[key] for t in subset if t[key] is not None),4) for key in keys})
+    return runs
 
 
-def regression():
-    data=load("results/regression_release.json")
+def paired_guidance():
+    print("До добавления обзора секций")
+    before = release("before_guidance")
+    print("После добавления обзора секций, включая сетевые сбои")
+    after = release("after_guidance")
+    def script(run):
+        return [(t["actor"], t["chat"], t["route"], t["user"], t["button"]) for t in run["turns"]]
+    matches = []
+    for left, right in zip(before, after, strict=True):
+        assert left["case"] == right["case"] and left["revision"] == right["revision"]
+        assert script(left) == script(right), right["case"]
+        if left["case"][0] in "QS":
+            matches.extend(all(x[k] == y[k] for k in ("status", "sources", "db"))
+                           for x, y in zip(left["turns"], right["turns"], strict=True))
+        if left["passed"] != right["passed"]:
+            print(right["case"], "изменился исход", left["passed"], "→", right["passed"])
+    print("Основные сценарии, совпадение статуса, источников и состояния БД", sum(matches), "/", len(matches))
+    for label, runs in (("До", before), ("После, первый запуск", after)):
+        print(label, sum(r["passed"] for r in runs), "/", len(runs),
+              totals([t for r in runs for t in r["turns"]]))
+    print("Повтор всего дополнительного блока после восстановления связи")
+    repeat = release("guidance_repeat")
+    for original, retried in zip(before[20:], repeat, strict=True):
+        assert original["case"] == retried["case"] and script(original) == script(retried)
+    for row in after:
+        if row["errors"]:
+            calls = [call for turn in row["turns"] for call in turn["calls"]]
+            assert calls and all(c.get("exception") in {"APIConnectionError", "APITimeoutError"}
+                                 for c in calls)
+    print("Основные сценарии", sum(r["passed"] for r in after[:20]), "/ 20")
+    print("Дополнительные, повтор всей серии", sum(r["passed"] for r in repeat), "/ 10")
+
+
+def regression(name="regression_release"):
+    data=load(f"results/{name}.json")
     checks=data["settings"]["sha256"]
     observed=digest(checks)
-    snapshot="results/regression_rag.txt"
-    observed["rag.py"]=digest([snapshot])[snapshot]
+    if name == "regression_release":
+        snapshot="results/regression_rag.txt"
+        observed["rag.py"]=digest([snapshot])[snapshot]
+    else:
+        snapshot="results/guidance_rag.txt"
+        observed["rag.py"]=digest([snapshot])[snapshot]
+        assert data["settings"] == reference("regression.py", "final_check.py", "challenge_cases.json",
+                                             "check_challenges.py", "evaluator.py", snapshot=snapshot)
     assert checks==observed and data["settings"]["variant"]==12
     cases=load("challenge_cases.json")
     runs=data["runs"]
@@ -157,7 +214,7 @@ def regression():
             for t in r["turns"]:
                 check_trace(t)
                 assert t["status"]!="error"
-    print("Диагностика",sum(r["passed"] for r in runs),"/",len(runs))
+    print("Диагностика",name,sum(r["passed"] for r in runs),"/",len(runs))
 
 
 def clock_answer(text):
@@ -224,3 +281,5 @@ if __name__=="__main__":
     print("Повторная проверка после исправления формата на уже известных целях")
     release("confirmation")
     focus()
+    paired_guidance()
+    regression("guidance_safety")

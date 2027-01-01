@@ -394,7 +394,7 @@ def test_prior_talk_is_not_a_fallback_for_an_unrelated_topic(api,monkeypatch):
          line("Поиск по формулам","talk-012"))
     api.post("/chat",json=REQUEST | dict(message="Поиск по формулам"))
     stub(monkeypatch,("search",dict(query="космонавтика",scope="talks",attendance="онлайн")),
-         line("Нет сведений"))
+         line("Нет сведений"), "PUBLIC")
     answer=api.post("/chat",json=REQUEST|dict(request_id="other",message="А про космонавтику онлайн?")).json()
     assert answer["status"]=="clarify" and not answer["sources"]
 

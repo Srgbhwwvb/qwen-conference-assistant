@@ -152,3 +152,16 @@ def test_control_program(monkeypatch, tmp_path):
         result = rag.browse_program(talks, mode)
         assert result.sources and all(talks[k]["title"] in result.text for k in result.sources)
         assert all(talks[k]["track"] in result.text for k in result.sources)
+
+
+@pytest.mark.parametrize("stream", [False, True])
+@pytest.mark.parametrize("label, status", [("PRIVATE", "denied"), ("PUBLIC", "clarify"),
+                                            ("Самовольная запись", "clarify")])
+def test_unanswered_talk_cannot_disclose_or_act(visit, stream, label, status):
+    _, send = visit
+    result, calls = send("Вопрос о докладе user@example.org", plan(title="Граф цитирования"),
+                         json.dumps(dict(sources=[], text="Ответ без опоры")), label, stream=stream)
+    assert len(calls) == 3 and "tools" not in calls[-1]
+    assert "user@example.org" not in str(calls) and len(calls[-1]["messages"]) == 2
+    assert result["status"] == status and not result["sources"]
+    assert label not in result["text"] and "Ответ без опоры" not in result["text"]
